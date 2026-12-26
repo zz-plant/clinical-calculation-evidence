@@ -1,0 +1,9 @@
+{
+  "schema_version": "cce/0.1",
+  "candidate_id": "example-model-wrong",
+  "rule_id": "bmi",
+  "outputs": [
+    { "name": "bmi", "value": "25.0", "unit": "kg/m2" }
+  ],
+  "source": "example"
+}

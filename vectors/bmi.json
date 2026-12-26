@@ -1,0 +1,511 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "bmi",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:c146a7e7da1e7b78087c6f318fef8843745bdfe1426d5524c6991d49c4c65a36",
+  "cases": [
+    {
+      "case_id": "bmi-typical",
+      "description": "70 kg, 175 cm",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "22.9",
+            "unit": "kg/m2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-lb-m",
+      "description": "Exact unit conversion from pounds and metres",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "154.3235835",
+          "unit": "[lb_av]"
+        },
+        {
+          "name": "height_cm",
+          "value": "1.75",
+          "unit": "m"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "22.9",
+            "unit": "kg/m2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-tie-20.05",
+      "description": "20.05 rounds half-even to 20.0",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "80.2",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "200",
+          "unit": "cm"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "20.0",
+            "unit": "kg/m2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-tie-20.15",
+      "description": "20.15 rounds half-even to 20.2",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "80.6",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "200",
+          "unit": "cm"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "20.2",
+            "unit": "kg/m2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-domain-min",
+      "description": "Lower domain boundary",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "1",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "30",
+          "unit": "cm"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "11.1",
+            "unit": "kg/m2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "22.9",
+            "unit": "kg/m2"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-fail",
+      "description": "Wrong candidate value yields a replayable witness",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "25.0",
+            "unit": "kg/m2"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bmi-precision",
+      "description": "Candidate reports the unrounded value",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "22.857142857142857",
+            "unit": "kg/m2"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "precision_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bmi-unit-mismatch",
+      "description": "Candidate uses a unit of the wrong dimension",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "22.9",
+            "unit": "kg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "unit_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bmi-missing-unit",
+      "description": "Candidate omits the unit",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "22.9"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "missing_unit"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bmi-candidate-unknown-unit",
+      "description": "Candidate uses an unknown UCUM code",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "22.9",
+            "unit": "furlong"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "unknown_unit"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bmi-missing-output",
+      "description": "Candidate omits the output",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "candidate": {
+        "outputs": []
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "missing_output"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bmi-candidate-invalid-value",
+      "description": "Candidate value is not a number",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bmi",
+            "value": "normal",
+            "unit": "kg/m2"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "invalid_value"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bmi-out-of-domain",
+      "description": "Weight above the domain maximum",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "600",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-missing-input",
+      "description": "Required input missing",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "missing_input"
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-unknown-unit",
+      "description": "Unknown input unit",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "stone"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "unknown_unit"
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-invalid-value",
+      "description": "Input value is not a number",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "seventy",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "invalid_value"
+        ]
+      }
+    },
+    {
+      "case_id": "bmi-unknown-input",
+      "description": "Unexpected input name",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        },
+        {
+          "name": "age_years",
+          "value": "40",
+          "unit": "a"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "unknown_input"
+        ]
+      }
+    }
+  ]
+}

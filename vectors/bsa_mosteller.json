@@ -1,0 +1,212 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "bsa_mosteller",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:ae791e40f30196f8e9b6a740b2e635d7f7c7fa813f786c42dbb30ae88fe8b8f2",
+  "cases": [
+    {
+      "case_id": "bsa-typical",
+      "description": "175 cm, 70 kg",
+      "inputs": [
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        },
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "bsa",
+            "value": "1.84",
+            "unit": "m2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bsa-domain-min",
+      "description": "Lower domain boundaries",
+      "inputs": [
+        {
+          "name": "height_cm",
+          "value": "30",
+          "unit": "cm"
+        },
+        {
+          "name": "weight_kg",
+          "value": "1",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "bsa",
+            "value": "0.09",
+            "unit": "m2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bsa-lb-m",
+      "description": "Exact unit conversion",
+      "inputs": [
+        {
+          "name": "height_cm",
+          "value": "1.75",
+          "unit": "m"
+        },
+        {
+          "name": "weight_kg",
+          "value": "154.3235835",
+          "unit": "[lb_av]"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "bsa",
+            "value": "1.84",
+            "unit": "m2"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bsa-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        },
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bsa",
+            "value": "1.84",
+            "unit": "m2"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "bsa-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        },
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bsa",
+            "value": "1.85",
+            "unit": "m2"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bsa-precision",
+      "description": "Candidate reports the unrounded square root",
+      "inputs": [
+        {
+          "name": "height_cm",
+          "value": "175",
+          "unit": "cm"
+        },
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "bsa",
+            "value": "1.84466",
+            "unit": "m2"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "precision_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "bsa-out-of-domain",
+      "description": "Height below domain minimum",
+      "inputs": [
+        {
+          "name": "height_cm",
+          "value": "20",
+          "unit": "cm"
+        },
+        {
+          "name": "weight_kg",
+          "value": "70",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

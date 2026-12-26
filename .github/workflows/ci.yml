@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Schema and tests
+        run: pytest -q
+      - name: Conformance vectors
+        run: cce vectors
+      - name: Seeded property tests
+        run: cce self-check --trials 200 --seeds 3
+      - name: Vectors are up to date
+        run: |
+          python scripts/generate_vectors.py
+          git diff --exit-code -- vectors rules/manifest.json
+
+  inspect-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install with Inspect AI
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,inspect]"
+      - name: Inspect AI scorer tests
+        run: pytest -q tests/test_inspect.py

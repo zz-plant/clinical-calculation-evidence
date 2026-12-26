@@ -1,0 +1,474 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "wells_dvt",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:85941c3f0ac2e6630ccb675861efd7448a9bd41c4b717b85d3ed080cf29adc35",
+  "cases": [
+    {
+      "case_id": "wells-zero",
+      "description": "No criteria",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "value": false
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "value": false
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "value": false
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "value": false
+        },
+        {
+          "name": "entire_leg_swollen",
+          "value": false
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "value": false
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "value": false
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "value": false
+        },
+        {
+          "name": "previously_documented_dvt",
+          "value": false
+        },
+        {
+          "name": "alternative_diagnosis_at_least_as_likely",
+          "value": false
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "0",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "wells-mixed-zero",
+      "description": "Cancer + prior DVT - alternative diagnosis = 0",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "value": true
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "value": false
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "value": false
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "value": false
+        },
+        {
+          "name": "entire_leg_swollen",
+          "value": false
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "value": false
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "value": false
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "value": false
+        },
+        {
+          "name": "previously_documented_dvt",
+          "value": true
+        },
+        {
+          "name": "alternative_diagnosis_at_least_as_likely",
+          "value": true
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "0",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "wells-max",
+      "description": "All criteria positive including alternative diagnosis: 9 - 2 = 7",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "value": true
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "value": true
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "value": true
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "value": true
+        },
+        {
+          "name": "entire_leg_swollen",
+          "value": true
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "value": true
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "value": true
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "value": true
+        },
+        {
+          "name": "previously_documented_dvt",
+          "value": true
+        },
+        {
+          "name": "alternative_diagnosis_at_least_as_likely",
+          "value": true
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "7",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "wells-nine",
+      "description": "Nine positive criteria, alternative false",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "value": true
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "value": true
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "value": true
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "value": true
+        },
+        {
+          "name": "entire_leg_swollen",
+          "value": true
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "value": true
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "value": true
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "value": true
+        },
+        {
+          "name": "previously_documented_dvt",
+          "value": true
+        },
+        {
+          "name": "alternative_diagnosis_at_least_as_likely",
+          "value": false
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "9",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "wells-min",
+      "description": "Only alternative diagnosis: -2",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "value": false
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "value": false
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "value": false
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "value": false
+        },
+        {
+          "name": "entire_leg_swollen",
+          "value": false
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "value": false
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "value": false
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "value": false
+        },
+        {
+          "name": "previously_documented_dvt",
+          "value": false
+        },
+        {
+          "name": "alternative_diagnosis_at_least_as_likely",
+          "value": true
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "-2",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "wells-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "value": false
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "value": false
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "value": false
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "value": false
+        },
+        {
+          "name": "entire_leg_swollen",
+          "value": false
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "value": false
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "value": false
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "value": false
+        },
+        {
+          "name": "previously_documented_dvt",
+          "value": false
+        },
+        {
+          "name": "alternative_diagnosis_at_least_as_likely",
+          "value": false
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "score",
+            "value": "0",
+            "unit": "1"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "wells-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "value": false
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "value": false
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "value": false
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "value": false
+        },
+        {
+          "name": "entire_leg_swollen",
+          "value": false
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "value": false
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "value": false
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "value": false
+        },
+        {
+          "name": "previously_documented_dvt",
+          "value": false
+        },
+        {
+          "name": "alternative_diagnosis_at_least_as_likely",
+          "value": false
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "score",
+            "value": "2",
+            "unit": "1"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "wells-missing-input",
+      "description": "One criterion missing",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "value": false
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "value": false
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "value": false
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "value": false
+        },
+        {
+          "name": "entire_leg_swollen",
+          "value": false
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "value": false
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "value": false
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "value": false
+        },
+        {
+          "name": "previously_documented_dvt",
+          "value": false
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "missing_input"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "anion_gap",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:ba992326e53724cb5852d5d5349f7e2c1826cc2f734d412fc59c127abd34877f",
+  "cases": [
+    {
+      "case_id": "ag-typical",
+      "description": "Na 140, Cl 104, HCO3 24",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "anion_gap",
+            "value": "12.0",
+            "unit": "meq/L"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ag-hypoalbuminemia-example",
+      "description": "Na 140, Cl 100, HCO3 20",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "100",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "20",
+          "unit": "meq/L"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "anion_gap",
+            "value": "20.0",
+            "unit": "meq/L"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ag-negative",
+      "description": "Mathematically valid but low anion gap",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "100",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "130",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "40",
+          "unit": "meq/L"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "anion_gap",
+            "value": "-70.0",
+            "unit": "meq/L"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ag-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "anion_gap",
+            "value": "12.0",
+            "unit": "meq/L"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "ag-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "anion_gap",
+            "value": "10.0",
+            "unit": "meq/L"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "ag-out-of-domain",
+      "description": "Sodium below domain minimum",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "90",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

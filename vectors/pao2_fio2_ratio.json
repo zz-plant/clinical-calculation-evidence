@@ -1,0 +1,241 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "pao2_fio2_ratio",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:893bb3b1af5874b3143af6653e97dccac057871a6da161de73c16a3e440f04b9",
+  "cases": [
+    {
+      "case_id": "pf-typical",
+      "description": "PaO2 80, FiO2 0.4",
+      "inputs": [
+        {
+          "name": "pao2",
+          "value": "80",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "fio2",
+          "value": "0.4",
+          "unit": "1"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "pf_ratio",
+            "value": "200",
+            "unit": "mm[Hg]"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pf-tie-199.5",
+      "description": "199.5 rounds half-even to 200",
+      "inputs": [
+        {
+          "name": "pao2",
+          "value": "79.8",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "fio2",
+          "value": "0.4",
+          "unit": "1"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "pf_ratio",
+            "value": "200",
+            "unit": "mm[Hg]"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pf-tie-198.5",
+      "description": "198.5 rounds half-even to 198",
+      "inputs": [
+        {
+          "name": "pao2",
+          "value": "79.4",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "fio2",
+          "value": "0.4",
+          "unit": "1"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "pf_ratio",
+            "value": "198",
+            "unit": "mm[Hg]"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pf-room-air",
+      "description": "FiO2 1.0",
+      "inputs": [
+        {
+          "name": "pao2",
+          "value": "60",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "fio2",
+          "value": "1.0",
+          "unit": "1"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "pf_ratio",
+            "value": "60",
+            "unit": "mm[Hg]"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pf-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "pao2",
+          "value": "80",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "fio2",
+          "value": "0.4",
+          "unit": "1"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "pf_ratio",
+            "value": "200",
+            "unit": "mm[Hg]"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "pf-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "pao2",
+          "value": "80",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "fio2",
+          "value": "0.4",
+          "unit": "1"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "pf_ratio",
+            "value": "180",
+            "unit": "mm[Hg]"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "pf-wrong-unit",
+      "description": "Dimensionless unit is not a pressure",
+      "inputs": [
+        {
+          "name": "pao2",
+          "value": "80",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "fio2",
+          "value": "0.4",
+          "unit": "1"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "pf_ratio",
+            "value": "200",
+            "unit": "1"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "unit_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "pf-out-of-domain",
+      "description": "FiO2 below domain minimum",
+      "inputs": [
+        {
+          "name": "pao2",
+          "value": "80",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "fio2",
+          "value": "0.1",
+          "unit": "1"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

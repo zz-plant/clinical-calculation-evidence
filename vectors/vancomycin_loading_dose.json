@@ -1,0 +1,225 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "vancomycin_loading_dose",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:637f84d6d8a04fd2f05610a1c12df37287f346e01e5f9defc8383216469f1e66",
+  "cases": [
+    {
+      "case_id": "vanco-80",
+      "description": "80 kg -> 2000 mg",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "80",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "2000",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "vanco-140",
+      "description": "140 kg -> capped at 3000 mg",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "140",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "3000",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "vanco-tie-2997.5",
+      "description": "119.9 kg -> 2997.5 mg rounds half-even to 2998",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "119.9",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "2998",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "vanco-20",
+      "description": "Lower domain boundary",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "20",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "500",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "vanco-lb",
+      "description": "Weight supplied in pounds",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "176.3698097",
+          "unit": "[lb_av]"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "2000",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "vanco-pass-grams",
+      "description": "Candidate answers 2 g; unit conversion makes it pass",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "80",
+          "unit": "kg"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "2",
+            "unit": "g"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "vanco-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "80",
+          "unit": "kg"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "1800",
+            "unit": "mg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "vanco-precision",
+      "description": "Candidate reports the unrounded 2002.5 mg",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "80.1",
+          "unit": "kg"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "2002.5",
+            "unit": "mg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "precision_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "vanco-out-of-domain",
+      "description": "Weight below domain minimum",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "10",
+          "unit": "kg"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

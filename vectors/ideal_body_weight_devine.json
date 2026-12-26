@@ -1,0 +1,202 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "ideal_body_weight_devine",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:df83b0d969a8f33b4b55131af867fa527cec1362c7bb2f0ffadc81bbc6d80d09",
+  "cases": [
+    {
+      "case_id": "ibw-male",
+      "description": "70 inches, male",
+      "inputs": [
+        {
+          "name": "height_in",
+          "value": "70",
+          "unit": "[in_i]"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "ibw",
+            "value": "73.0",
+            "unit": "kg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ibw-female",
+      "description": "65 inches, female",
+      "inputs": [
+        {
+          "name": "height_in",
+          "value": "65",
+          "unit": "[in_i]"
+        },
+        {
+          "name": "sex",
+          "value": "female"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "ibw",
+            "value": "57.0",
+            "unit": "kg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ibw-cm-conversion",
+      "description": "Height supplied in centimetres",
+      "inputs": [
+        {
+          "name": "height_in",
+          "value": "180",
+          "unit": "cm"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "ibw",
+            "value": "75.0",
+            "unit": "kg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ibw-domain-min",
+      "description": "Lower domain boundary",
+      "inputs": [
+        {
+          "name": "height_in",
+          "value": "60",
+          "unit": "[in_i]"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "ibw",
+            "value": "50.0",
+            "unit": "kg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ibw-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "height_in",
+          "value": "70",
+          "unit": "[in_i]"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "ibw",
+            "value": "73.0",
+            "unit": "kg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "ibw-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "height_in",
+          "value": "70",
+          "unit": "[in_i]"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "ibw",
+            "value": "72.0",
+            "unit": "kg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "ibw-out-of-domain",
+      "description": "Height below domain minimum",
+      "inputs": [
+        {
+          "name": "height_in",
+          "value": "50",
+          "unit": "[in_i]"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "cce/0.1",
+  "case_id": "bmi-70kg-175cm",
+  "rule_id": "bmi",
+  "inputs": [
+    { "name": "weight_kg", "value": "70", "unit": "kg" },
+    { "name": "height_cm", "value": "175", "unit": "cm" }
+  ],
+  "seed": 0,
+  "metadata": {
+    "note": "Example case for the CCE quickstart."
+  }
+}

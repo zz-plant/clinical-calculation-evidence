@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Clinical Calculation Evidence in research, please cite this repository."
+title: "Clinical Calculation Evidence (CCE)"
+abstract: "A deterministic, replayable, provenance-bearing verdict format for clinical calculations."
+type: software
+version: 0.1.0
+license: Apache-2.0
+date-released: 2026-12-26
+authors:
+  - name: "CCE Contributors"
+repository-code: "https://github.com/clinical-calculation-evidence/clinical-calculation-evidence"
+keywords:
+  - clinical calculations
+  - health AI evaluation
+  - UCUM
+  - provenance
+  - reproducibility
+  - FHIR

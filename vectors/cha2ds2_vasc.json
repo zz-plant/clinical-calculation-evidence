@@ -1,0 +1,440 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "cha2ds2_vasc",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:ad488c52b5fd2a907feebee5219fbcb65532b37b62aae2a1f736ef631460a556",
+  "cases": [
+    {
+      "case_id": "cha-76f-htn-dm",
+      "description": "76-year-old female with HTN and diabetes",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "76",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "female"
+        },
+        {
+          "name": "chf",
+          "value": false
+        },
+        {
+          "name": "hypertension",
+          "value": true
+        },
+        {
+          "name": "diabetes",
+          "value": true
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": false
+        },
+        {
+          "name": "vascular_disease",
+          "value": false
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "5",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cha-60m-zero",
+      "description": "60-year-old male with no risk factors",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "60",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        },
+        {
+          "name": "chf",
+          "value": false
+        },
+        {
+          "name": "hypertension",
+          "value": false
+        },
+        {
+          "name": "diabetes",
+          "value": false
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": false
+        },
+        {
+          "name": "vascular_disease",
+          "value": false
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "0",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cha-65m",
+      "description": "Age 65 adds one point",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "65",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        },
+        {
+          "name": "chf",
+          "value": false
+        },
+        {
+          "name": "hypertension",
+          "value": false
+        },
+        {
+          "name": "diabetes",
+          "value": false
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": false
+        },
+        {
+          "name": "vascular_disease",
+          "value": false
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "1",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cha-75m",
+      "description": "Age 75 adds two points",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "75",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        },
+        {
+          "name": "chf",
+          "value": false
+        },
+        {
+          "name": "hypertension",
+          "value": false
+        },
+        {
+          "name": "diabetes",
+          "value": false
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": false
+        },
+        {
+          "name": "vascular_disease",
+          "value": false
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "2",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cha-max",
+      "description": "All components present: 9",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "80",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "female"
+        },
+        {
+          "name": "chf",
+          "value": true
+        },
+        {
+          "name": "hypertension",
+          "value": true
+        },
+        {
+          "name": "diabetes",
+          "value": true
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": true
+        },
+        {
+          "name": "vascular_disease",
+          "value": true
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "value": "9",
+            "unit": "1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cha-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "76",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "female"
+        },
+        {
+          "name": "chf",
+          "value": false
+        },
+        {
+          "name": "hypertension",
+          "value": true
+        },
+        {
+          "name": "diabetes",
+          "value": true
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": false
+        },
+        {
+          "name": "vascular_disease",
+          "value": false
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "score",
+            "value": "5",
+            "unit": "1"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "cha-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "76",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "female"
+        },
+        {
+          "name": "chf",
+          "value": false
+        },
+        {
+          "name": "hypertension",
+          "value": true
+        },
+        {
+          "name": "diabetes",
+          "value": true
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": false
+        },
+        {
+          "name": "vascular_disease",
+          "value": false
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "score",
+            "value": "4",
+            "unit": "1"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "cha-missing-unit",
+      "description": "Score omits dimensionless unit",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "76",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "female"
+        },
+        {
+          "name": "chf",
+          "value": false
+        },
+        {
+          "name": "hypertension",
+          "value": true
+        },
+        {
+          "name": "diabetes",
+          "value": true
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": false
+        },
+        {
+          "name": "vascular_disease",
+          "value": false
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "score",
+            "value": "5"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "missing_unit"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "cha-out-of-domain",
+      "description": "Age above domain maximum",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "130",
+          "unit": "a"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        },
+        {
+          "name": "chf",
+          "value": false
+        },
+        {
+          "name": "hypertension",
+          "value": false
+        },
+        {
+          "name": "diabetes",
+          "value": false
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "value": false
+        },
+        {
+          "name": "vascular_disease",
+          "value": false
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

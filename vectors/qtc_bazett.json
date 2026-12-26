@@ -1,0 +1,180 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "qtc_bazett",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:348ed84dc3fcc848dbdce8c8266f14b61abbe83b98616a0e207f14f79890d51b",
+  "cases": [
+    {
+      "case_id": "qtc-hr60",
+      "description": "QT 400 ms, HR 60",
+      "inputs": [
+        {
+          "name": "qt",
+          "value": "400",
+          "unit": "ms"
+        },
+        {
+          "name": "heart_rate",
+          "value": "60",
+          "unit": "/min"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "qtc",
+            "value": "400.0",
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "qtc-hr100",
+      "description": "QT 400 ms, HR 100",
+      "inputs": [
+        {
+          "name": "qt",
+          "value": "400",
+          "unit": "ms"
+        },
+        {
+          "name": "heart_rate",
+          "value": "100",
+          "unit": "/min"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "qtc",
+            "value": "516.4",
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "qtc-seconds",
+      "description": "QT supplied in seconds",
+      "inputs": [
+        {
+          "name": "qt",
+          "value": "0.4",
+          "unit": "s"
+        },
+        {
+          "name": "heart_rate",
+          "value": "60",
+          "unit": "/min"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "qtc",
+            "value": "400.0",
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "qtc-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "qt",
+          "value": "400",
+          "unit": "ms"
+        },
+        {
+          "name": "heart_rate",
+          "value": "100",
+          "unit": "/min"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "qtc",
+            "value": "516.4",
+            "unit": "ms"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "qtc-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "qt",
+          "value": "400",
+          "unit": "ms"
+        },
+        {
+          "name": "heart_rate",
+          "value": "100",
+          "unit": "/min"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "qtc",
+            "value": "450.0",
+            "unit": "ms"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "qtc-out-of-domain",
+      "description": "Heart rate below domain minimum",
+      "inputs": [
+        {
+          "name": "qt",
+          "value": "400",
+          "unit": "ms"
+        },
+        {
+          "name": "heart_rate",
+          "value": "10",
+          "unit": "/min"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

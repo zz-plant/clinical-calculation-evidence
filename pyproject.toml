@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-calculation-evidence"
+version = "0.1.0"
+description = "Clinical Calculation Evidence (CCE): a deterministic, replayable, provenance-bearing verdict format for clinical calculations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "CCE Contributors" }]
+keywords = ["clinical", "health-ai", "evidence", "ucum", "reproducibility", "fhir", "provenance"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Healthcare Industry",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.22"]
+inspect = ["inspect-ai>=0.3"]
+
+[project.scripts]
+cce = "cce.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/clinical-calculation-evidence/clinical-calculation-evidence"
+Issues = "https://github.com/clinical-calculation-evidence/clinical-calculation-evidence/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

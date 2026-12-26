@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cce:v0:record",
+  "title": "Clinical Calculation Evidence (CCE) v0 artifacts",
+  "description": "Language-independent schema for CCE cases, candidates, verdicts, witnesses, provenance-bearing records, and conformance vector suites.",
+  "$defs": {
+    "SchemaVersion": {
+      "const": "cce/0.1"
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "UnitCode": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "DecimalString": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+    },
+    "InputValue": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" }
+      ]
+    },
+    "Input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "value": { "$ref": "#/$defs/InputValue" },
+        "unit": { "$ref": "#/$defs/UnitCode" }
+      }
+    },
+    "Output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "unit"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "value": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+        "unit": { "$ref": "#/$defs/UnitCode" }
+      }
+    },
+    "CandidateOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "value": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+        "unit": { "$ref": "#/$defs/UnitCode" }
+      }
+    },
+    "ReasonCode": {
+      "enum": [
+        "value_match",
+        "value_mismatch",
+        "precision_mismatch",
+        "unit_mismatch",
+        "missing_unit",
+        "unknown_unit",
+        "missing_input",
+        "unknown_input",
+        "missing_output",
+        "out_of_domain",
+        "invalid_value",
+        "unknown_rule",
+        "rule_version_mismatch",
+        "invariant_violation",
+        "schema_invalid",
+        "internal_error"
+      ]
+    },
+    "Step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "expression", "value"],
+      "properties": {
+        "label": { "type": "string" },
+        "expression": { "type": "string" },
+        "value": { "type": "string" },
+        "unit": { "type": "string" }
+      }
+    },
+    "Case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "case_id", "rule_id", "inputs"],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "case_id": { "type": "string", "minLength": 1 },
+        "rule_id": { "type": "string", "minLength": 1 },
+        "rule_version": { "type": "string" },
+        "rule_digest": { "$ref": "#/$defs/Digest" },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Input" }
+        },
+        "seed": { "type": "integer" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "Candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "candidate_id", "rule_id", "outputs"],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "candidate_id": { "type": "string", "minLength": 1 },
+        "rule_id": { "type": "string", "minLength": 1 },
+        "rule_version": { "type": "string" },
+        "rule_digest": { "$ref": "#/$defs/Digest" },
+        "outputs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CandidateOutput" }
+        },
+        "source": { "type": "string" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "ShrinkInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["steps"],
+      "properties": {
+        "steps": { "type": "integer", "minimum": 0 },
+        "evaluations": { "type": "integer", "minimum": 0 },
+        "original_inputs_digest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "Witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "rule_id",
+        "rule_digest",
+        "inputs",
+        "seed",
+        "replay_token"
+      ],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "kind": {
+          "enum": ["mismatch", "invalid_input", "invariant_violation"]
+        },
+        "rule_id": { "type": "string", "minLength": 1 },
+        "rule_digest": { "$ref": "#/$defs/Digest" },
+        "inputs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Input" }
+        },
+        "expected": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Output" }
+        },
+        "candidate": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CandidateOutput" }
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ReasonCode" }
+        },
+        "invariant": { "type": "string" },
+        "seed": { "type": "integer" },
+        "trial": { "type": "integer", "minimum": 0 },
+        "replay_token": {
+          "type": "string",
+          "pattern": "^cce1_[A-Za-z0-9_-]+$"
+        },
+        "shrink": { "$ref": "#/$defs/ShrinkInfo" }
+      }
+    },
+    "Checker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "toolchain_digest"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "toolchain_digest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "Verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "status",
+        "reason_codes",
+        "rule_id",
+        "case_digest",
+        "candidate_digest",
+        "seed",
+        "explanation",
+        "checker"
+      ],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "status": { "enum": ["pass", "fail", "invalid", "error"] },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ReasonCode" }
+        },
+        "rule_id": { "type": ["string", "null"] },
+        "rule_version": { "type": "string" },
+        "rule_digest": { "$ref": "#/$defs/Digest" },
+        "case_digest": { "$ref": "#/$defs/Digest" },
+        "candidate_digest": { "$ref": "#/$defs/Digest" },
+        "seed": { "type": "integer" },
+        "expected": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Output" }
+        },
+        "candidate": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CandidateOutput" }
+        },
+        "steps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Step" }
+        },
+        "explanation": { "type": "string" },
+        "checker": { "$ref": "#/$defs/Checker" }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "case_digest",
+        "candidate_digest",
+        "rule_id",
+        "rule_version",
+        "rule_digest",
+        "toolchain_digest",
+        "seed",
+        "verdict_digest",
+        "witness_digest",
+        "standards"
+      ],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "case_digest": { "$ref": "#/$defs/Digest" },
+        "candidate_digest": { "$ref": "#/$defs/Digest" },
+        "rule_id": { "type": ["string", "null"] },
+        "rule_version": { "type": ["string", "null"] },
+        "rule_digest": {
+          "oneOf": [{ "$ref": "#/$defs/Digest" }, { "type": "null" }]
+        },
+        "toolchain_digest": { "$ref": "#/$defs/Digest" },
+        "seed": { "type": "integer" },
+        "verdict_digest": { "$ref": "#/$defs/Digest" },
+        "witness_digest": {
+          "oneOf": [{ "$ref": "#/$defs/Digest" }, { "type": "null" }]
+        },
+        "standards": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "Record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "case", "candidate", "verdict", "provenance"],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "case": { "$ref": "#/$defs/Case" },
+        "candidate": { "$ref": "#/$defs/Candidate" },
+        "verdict": { "$ref": "#/$defs/Verdict" },
+        "witness": { "$ref": "#/$defs/Witness" },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "recorded_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "VectorExpect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason_codes"],
+      "properties": {
+        "status": { "enum": ["computed", "pass", "fail", "invalid", "error"] },
+        "reason_codes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ReasonCode" }
+        },
+        "outputs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Output" }
+        },
+        "witness_kind": { "enum": ["mismatch", "invalid_input"] }
+      }
+    },
+    "VectorCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outputs"],
+      "properties": {
+        "outputs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CandidateOutput" }
+        }
+      }
+    },
+    "VectorCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "inputs", "expect"],
+      "properties": {
+        "case_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Input" }
+        },
+        "candidate": { "$ref": "#/$defs/VectorCandidate" },
+        "seed": { "type": "integer" },
+        "expect": { "$ref": "#/$defs/VectorExpect" }
+      }
+    },
+    "VectorSuite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "rule_id", "cases"],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "rule_id": { "type": "string", "minLength": 1 },
+        "rule_version": { "type": "string" },
+        "rule_digest": { "$ref": "#/$defs/Digest" },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/VectorCase" }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/Case" },
+    { "$ref": "#/$defs/Candidate" },
+    { "$ref": "#/$defs/Record" },
+    { "$ref": "#/$defs/Verdict" },
+    { "$ref": "#/$defs/Witness" },
+    { "$ref": "#/$defs/VectorSuite" }
+  ]
+}

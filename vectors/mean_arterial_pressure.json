@@ -1,0 +1,173 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "mean_arterial_pressure",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:dc31e6ecec5aede0ea2d79aeaa8444e04c93abc7d17ce8be63b8a2ebd474a185",
+  "cases": [
+    {
+      "case_id": "map-typical",
+      "description": "120/80",
+      "inputs": [
+        {
+          "name": "sbp",
+          "value": "120",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "dbp",
+          "value": "80",
+          "unit": "mm[Hg]"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "map",
+            "value": "93.3",
+            "unit": "mm[Hg]"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "map-90-60",
+      "description": "90/60",
+      "inputs": [
+        {
+          "name": "sbp",
+          "value": "90",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "dbp",
+          "value": "60",
+          "unit": "mm[Hg]"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "map",
+            "value": "70.0",
+            "unit": "mm[Hg]"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "map-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "sbp",
+          "value": "120",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "dbp",
+          "value": "80",
+          "unit": "mm[Hg]"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "map",
+            "value": "93.3",
+            "unit": "mm[Hg]"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "map-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "sbp",
+          "value": "120",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "dbp",
+          "value": "80",
+          "unit": "mm[Hg]"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "map",
+            "value": "95.0",
+            "unit": "mm[Hg]"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "map-cross-field",
+      "description": "SBP must exceed DBP",
+      "inputs": [
+        {
+          "name": "sbp",
+          "value": "80",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "dbp",
+          "value": "90",
+          "unit": "mm[Hg]"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    },
+    {
+      "case_id": "map-out-of-domain",
+      "description": "SBP above domain maximum",
+      "inputs": [
+        {
+          "name": "sbp",
+          "value": "300",
+          "unit": "mm[Hg]"
+        },
+        {
+          "name": "dbp",
+          "value": "80",
+          "unit": "mm[Hg]"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

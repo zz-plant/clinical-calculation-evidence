@@ -1,0 +1,273 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "egfr_ckd_epi_2021",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:0cbb0aeb7e7d19a3de0dee60eba378133efef8492fc24149860131d12caf6133",
+  "cases": [
+    {
+      "case_id": "egfr-60m",
+      "description": "60-year-old male, SCr 1.0",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "60",
+          "unit": "a"
+        },
+        {
+          "name": "serum_creatinine",
+          "value": "1.0",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "egfr",
+            "value": "86.2",
+            "unit": "mL/min/{1.73_m2}"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "egfr-50f",
+      "description": "50-year-old female, SCr 0.8",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "50",
+          "unit": "a"
+        },
+        {
+          "name": "serum_creatinine",
+          "value": "0.8",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "sex",
+          "value": "female"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "egfr",
+            "value": "89.7",
+            "unit": "mL/min/{1.73_m2}"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "egfr-70m-scr1.2",
+      "description": "70-year-old male, SCr 1.2",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "70",
+          "unit": "a"
+        },
+        {
+          "name": "serum_creatinine",
+          "value": "1.2",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "egfr",
+            "value": "65.1",
+            "unit": "mL/min/{1.73_m2}"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "egfr-g-dl",
+      "description": "SCr expressed in g/dL converts exactly",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "60",
+          "unit": "a"
+        },
+        {
+          "name": "serum_creatinine",
+          "value": "0.001",
+          "unit": "g/dL"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "egfr",
+            "value": "86.2",
+            "unit": "mL/min/{1.73_m2}"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "egfr-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "60",
+          "unit": "a"
+        },
+        {
+          "name": "serum_creatinine",
+          "value": "1.0",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "egfr",
+            "value": "86.2",
+            "unit": "mL/min/{1.73_m2}"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "egfr-fail",
+      "description": "Wrong candidate",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "60",
+          "unit": "a"
+        },
+        {
+          "name": "serum_creatinine",
+          "value": "1.0",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "egfr",
+            "value": "90.0",
+            "unit": "mL/min/{1.73_m2}"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "egfr-wrong-unit",
+      "description": "Candidate uses mL/min instead of the indexed unit",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "60",
+          "unit": "a"
+        },
+        {
+          "name": "serum_creatinine",
+          "value": "1.0",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "egfr",
+            "value": "86.2",
+            "unit": "mL/min"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "unit_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "egfr-out-of-domain",
+      "description": "Serum creatinine below domain minimum",
+      "inputs": [
+        {
+          "name": "age_years",
+          "value": "60",
+          "unit": "a"
+        },
+        {
+          "name": "serum_creatinine",
+          "value": "0",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "sex",
+          "value": "male"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

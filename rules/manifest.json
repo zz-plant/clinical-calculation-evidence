@@ -1,0 +1,663 @@
+{
+  "schema_version": "cce/0.1",
+  "rules": [
+    {
+      "rule_digest": "sha256:ba992326e53724cb5852d5d5349f7e2c1826cc2f734d412fc59c127abd34877f",
+      "rule_id": "anion_gap",
+      "rule_version": "1.0.0",
+      "title": "Serum Anion Gap",
+      "formula": "sodium - (chloride + bicarbonate)",
+      "citation": {
+        "title": "Clinical use of the anion gap",
+        "authors": "Emmett M, Narins RG",
+        "source": "Medicine (Baltimore) 1977;56(1):38-54",
+        "year": 1977,
+        "doi": "10.1097/00005792-197701000-00002"
+      },
+      "parameters": {},
+      "rounding_policy": "House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "sodium",
+          "kind": "decimal",
+          "description": "Serum sodium",
+          "unit": "meq/L",
+          "minimum": "100",
+          "maximum": "180",
+          "quantum": "1"
+        },
+        {
+          "name": "chloride",
+          "kind": "decimal",
+          "description": "Serum chloride",
+          "unit": "meq/L",
+          "minimum": "70",
+          "maximum": "130",
+          "quantum": "1"
+        },
+        {
+          "name": "bicarbonate",
+          "kind": "decimal",
+          "description": "Serum bicarbonate",
+          "unit": "meq/L",
+          "minimum": "5",
+          "maximum": "40",
+          "quantum": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "anion_gap",
+          "unit": "meq/L",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Serum anion gap"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:c146a7e7da1e7b78087c6f318fef8843745bdfe1426d5524c6991d49c4c65a36",
+      "rule_id": "bmi",
+      "rule_version": "1.0.0",
+      "title": "Body Mass Index (BMI)",
+      "formula": "weight_kg / (height_cm / 100)^2",
+      "citation": {
+        "title": "Body mass index (BMI)",
+        "authors": "World Health Organization",
+        "source": "WHO",
+        "year": 2024,
+        "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/body-mass-index-(bmi)"
+      },
+      "parameters": {
+        "height_divisor": "100"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place; WHO does not specify a rounding rule.",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "kind": "decimal",
+          "description": "Body weight",
+          "unit": "kg",
+          "minimum": "1",
+          "maximum": "500",
+          "quantum": "0.1"
+        },
+        {
+          "name": "height_cm",
+          "kind": "decimal",
+          "description": "Height",
+          "unit": "cm",
+          "minimum": "30",
+          "maximum": "300",
+          "quantum": "0.1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bmi",
+          "unit": "kg/m2",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Body mass index"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:ae791e40f30196f8e9b6a740b2e635d7f7c7fa813f786c42dbb30ae88fe8b8f2",
+      "rule_id": "bsa_mosteller",
+      "rule_version": "1.0.0",
+      "title": "Body Surface Area (Mosteller)",
+      "formula": "sqrt(height_cm * weight_kg / 3600)",
+      "citation": {
+        "title": "Simplified calculation of body-surface area",
+        "authors": "Mosteller RD",
+        "source": "New England Journal of Medicine 1987;317(17):1098",
+        "year": 1987,
+        "doi": "10.1056/NEJM198710223171717"
+      },
+      "parameters": {
+        "divisor": "3600"
+      },
+      "rounding_policy": "House policy: round-half-even to 2 decimal places; the source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "height_cm",
+          "kind": "decimal",
+          "description": "Height",
+          "unit": "cm",
+          "minimum": "30",
+          "maximum": "300",
+          "quantum": "0.1"
+        },
+        {
+          "name": "weight_kg",
+          "kind": "decimal",
+          "description": "Body weight",
+          "unit": "kg",
+          "minimum": "1",
+          "maximum": "500",
+          "quantum": "0.1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bsa",
+          "unit": "m2",
+          "places": 2,
+          "rounding": "half_even",
+          "description": "Body surface area"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:ad488c52b5fd2a907feebee5219fbcb65532b37b62aae2a1f736ef631460a556",
+      "rule_id": "cha2ds2_vasc",
+      "rule_version": "1.0.0",
+      "title": "CHA2DS2-VASc Score",
+      "formula": "CHF 1 + hypertension 1 + age>=75 2 (age 65-74: 1) + diabetes 1 + stroke/TIA/TE 2 + vascular disease 1 + female sex 1",
+      "citation": {
+        "title": "Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation using a novel risk factor-based approach: the euro heart survey on atrial fibrillation",
+        "authors": "Lip GYH, Nieuwlaat R, Pisters R, Lane DA, Crijns HJGM",
+        "source": "Chest 2010;137(2):263-272",
+        "year": 2010,
+        "doi": "10.1378/chest.09-1584"
+      },
+      "parameters": {
+        "max_score": "9"
+      },
+      "rounding_policy": "Integer score; no rounding.",
+      "inputs": [
+        {
+          "name": "age_years",
+          "kind": "decimal",
+          "description": "Age in years",
+          "unit": "a",
+          "minimum": "18",
+          "maximum": "120",
+          "quantum": "1"
+        },
+        {
+          "name": "sex",
+          "kind": "enum",
+          "description": "Sex used by the score",
+          "choices": [
+            "male",
+            "female"
+          ]
+        },
+        {
+          "name": "chf",
+          "kind": "bool",
+          "description": "Congestive heart failure"
+        },
+        {
+          "name": "hypertension",
+          "kind": "bool",
+          "description": "Hypertension"
+        },
+        {
+          "name": "diabetes",
+          "kind": "bool",
+          "description": "Diabetes mellitus"
+        },
+        {
+          "name": "stroke_tia_thromboembolism",
+          "kind": "bool",
+          "description": "Prior stroke, TIA, or thromboembolism"
+        },
+        {
+          "name": "vascular_disease",
+          "kind": "bool",
+          "description": "Vascular disease"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "score",
+          "unit": "1",
+          "places": 0,
+          "rounding": "half_even",
+          "description": "CHA2DS2-VASc score"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:d124d82e3a4ac165cd661c2e761c4fdfcd50825445c8c1859dd3dae92c293fc2",
+      "rule_id": "cockcroft_gault",
+      "rule_version": "1.0.0",
+      "title": "Creatinine Clearance (Cockcroft-Gault)",
+      "formula": "((140 - age_years) * weight_kg) / (72 * serum_creatinine_mg_dL) * (0.85 if female else 1)",
+      "citation": {
+        "title": "Prediction of creatinine clearance from serum creatinine",
+        "authors": "Cockcroft DW, Gault MH",
+        "source": "Nephron 1976;16(1):31-41",
+        "year": 1976,
+        "doi": "10.1159/000180580"
+      },
+      "parameters": {
+        "age_constant": "140",
+        "divisor": "72",
+        "female_factor": "0.85"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "age_years",
+          "kind": "decimal",
+          "description": "Age in years",
+          "unit": "a",
+          "minimum": "18",
+          "maximum": "120",
+          "quantum": "1"
+        },
+        {
+          "name": "weight_kg",
+          "kind": "decimal",
+          "description": "Body weight",
+          "unit": "kg",
+          "minimum": "1",
+          "maximum": "500",
+          "quantum": "0.1"
+        },
+        {
+          "name": "serum_creatinine",
+          "kind": "decimal",
+          "description": "Serum creatinine",
+          "unit": "mg/dL",
+          "minimum": "0.1",
+          "maximum": "20",
+          "quantum": "0.01"
+        },
+        {
+          "name": "sex",
+          "kind": "enum",
+          "description": "Sex used by the equation",
+          "choices": [
+            "male",
+            "female"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "crcl",
+          "unit": "mL/min",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Estimated creatinine clearance"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:0cbb0aeb7e7d19a3de0dee60eba378133efef8492fc24149860131d12caf6133",
+      "rule_id": "egfr_ckd_epi_2021",
+      "rule_version": "1.0.0",
+      "title": "eGFR (CKD-EPI 2021 creatinine, race-free)",
+      "formula": "142 * min(Scr/kappa, 1)^alpha * max(Scr/kappa, 1)^-1.200 * 0.9938^age * (1.012 if female else 1); kappa = 0.7 female / 0.9 male; alpha = -0.241 female / -0.302 male",
+      "citation": {
+        "title": "New Creatinine- and Cystatin C-Based Equations to Estimate GFR without Race",
+        "authors": "Inker LA, Eneanya ND, Coresh J, et al.",
+        "source": "New England Journal of Medicine 2021;385(19):1737-1749",
+        "year": 2021,
+        "doi": "10.1056/NEJMoa2102953"
+      },
+      "parameters": {
+        "coefficient": "142",
+        "kappa_male": "0.9",
+        "kappa_female": "0.7",
+        "alpha_male": "-0.302",
+        "alpha_female": "-0.241",
+        "max_exponent": "-1.2",
+        "age_base": "0.9938",
+        "female_factor": "1.012"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place after a single final rounding; transcendental terms are evaluated at 50 significant digits. The source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "age_years",
+          "kind": "decimal",
+          "description": "Age in years",
+          "unit": "a",
+          "minimum": "18",
+          "maximum": "120",
+          "quantum": "1"
+        },
+        {
+          "name": "serum_creatinine",
+          "kind": "decimal",
+          "description": "Serum creatinine",
+          "unit": "mg/dL",
+          "minimum": "0.1",
+          "maximum": "20",
+          "quantum": "0.01"
+        },
+        {
+          "name": "sex",
+          "kind": "enum",
+          "description": "Sex used by the equation",
+          "choices": [
+            "male",
+            "female"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "egfr",
+          "unit": "mL/min/{1.73_m2}",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Estimated glomerular filtration rate"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:df83b0d969a8f33b4b55131af867fa527cec1362c7bb2f0ffadc81bbc6d80d09",
+      "rule_id": "ideal_body_weight_devine",
+      "rule_version": "1.0.0",
+      "title": "Ideal Body Weight (Devine)",
+      "formula": "(50 if male else 45.5) + 2.3 * (height_in - 60)",
+      "citation": {
+        "title": "Gentamicin therapy",
+        "authors": "Devine BJ",
+        "source": "Drug Intelligence and Clinical Pharmacy 1974;8:650-655",
+        "year": 1974,
+        "note": "Formula commonly cited as the Devine ideal body weight equation."
+      },
+      "parameters": {
+        "male_base_kg": "50",
+        "female_base_kg": "45.5",
+        "per_inch_kg": "2.3",
+        "reference_inches": "60"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "height_in",
+          "kind": "decimal",
+          "description": "Height in inches",
+          "unit": "[in_i]",
+          "minimum": "60",
+          "maximum": "100",
+          "quantum": "0.1"
+        },
+        {
+          "name": "sex",
+          "kind": "enum",
+          "description": "Sex used by the equation",
+          "choices": [
+            "male",
+            "female"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ibw",
+          "unit": "kg",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Ideal body weight"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:dc31e6ecec5aede0ea2d79aeaa8444e04c93abc7d17ce8be63b8a2ebd474a185",
+      "rule_id": "mean_arterial_pressure",
+      "rule_version": "1.0.0",
+      "title": "Mean Arterial Pressure (MAP)",
+      "formula": "dbp + (sbp - dbp) / 3",
+      "citation": {
+        "title": "Physiology, Mean Arterial Pressure",
+        "authors": "DeMers D, Wachs D",
+        "source": "StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing",
+        "year": 2023,
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK538226/"
+      },
+      "parameters": {
+        "divisor": "3"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "sbp",
+          "kind": "decimal",
+          "description": "Systolic blood pressure",
+          "unit": "mm[Hg]",
+          "minimum": "60",
+          "maximum": "260",
+          "quantum": "1"
+        },
+        {
+          "name": "dbp",
+          "kind": "decimal",
+          "description": "Diastolic blood pressure",
+          "unit": "mm[Hg]",
+          "minimum": "30",
+          "maximum": "160",
+          "quantum": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "map",
+          "unit": "mm[Hg]",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Mean arterial pressure"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:893bb3b1af5874b3143af6653e97dccac057871a6da161de73c16a3e440f04b9",
+      "rule_id": "pao2_fio2_ratio",
+      "rule_version": "1.0.0",
+      "title": "PaO2/FiO2 Ratio",
+      "formula": "pao2_mmHg / fio2_fraction",
+      "citation": {
+        "title": "Acute Respiratory Distress Syndrome: The Berlin Definition",
+        "authors": "ARDS Definition Task Force; Ranieri VM, Rubenfeld GD, Thompson BT, et al.",
+        "source": "JAMA 2012;307(23):2526-2533",
+        "year": 2012,
+        "doi": "10.1001/jama.2012.5669"
+      },
+      "parameters": {},
+      "rounding_policy": "House policy: round-half-even to 0 decimal places; the source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "pao2",
+          "kind": "decimal",
+          "description": "Arterial oxygen partial pressure",
+          "unit": "mm[Hg]",
+          "minimum": "20",
+          "maximum": "700",
+          "quantum": "1"
+        },
+        {
+          "name": "fio2",
+          "kind": "decimal",
+          "description": "Fraction of inspired oxygen (0.21-1.0)",
+          "unit": "1",
+          "minimum": "0.21",
+          "maximum": "1",
+          "quantum": "0.01"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pf_ratio",
+          "unit": "mm[Hg]",
+          "places": 0,
+          "rounding": "half_even",
+          "description": "PaO2/FiO2 ratio"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:348ed84dc3fcc848dbdce8c8266f14b61abbe83b98616a0e207f14f79890d51b",
+      "rule_id": "qtc_bazett",
+      "rule_version": "1.0.0",
+      "title": "QTc (Bazett)",
+      "formula": "qt_ms / sqrt(60 / heart_rate_per_min)",
+      "citation": {
+        "title": "An analysis of the time-relations of electrocardiograms",
+        "authors": "Bazett HC",
+        "source": "Heart 1920;7:353-370",
+        "year": 1920,
+        "note": "Bazett overcorrects at high heart rates and undercorrects at low heart rates; review before clinical use."
+      },
+      "parameters": {
+        "seconds_per_minute": "60"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place after a single final rounding; the square root is evaluated at 50 significant digits. The source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "qt",
+          "kind": "decimal",
+          "description": "QT interval",
+          "unit": "ms",
+          "minimum": "200",
+          "maximum": "700",
+          "quantum": "1"
+        },
+        {
+          "name": "heart_rate",
+          "kind": "decimal",
+          "description": "Heart rate",
+          "unit": "/min",
+          "minimum": "20",
+          "maximum": "250",
+          "quantum": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "qtc",
+          "unit": "ms",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Corrected QT interval (Bazett)"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:637f84d6d8a04fd2f05610a1c12df37287f346e01e5f9defc8383216469f1e66",
+      "rule_id": "vancomycin_loading_dose",
+      "rule_version": "1.0.0",
+      "title": "Vancomycin Loading Dose (25 mg/kg, max 3000 mg)",
+      "formula": "min(25 * weight_kg, 3000)",
+      "citation": {
+        "title": "Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: A revised consensus guideline and review by ASHP, IDSA, PIDS, and SIDP",
+        "authors": "Rybak MJ, Le J, Lodise TP, et al.",
+        "source": "American Journal of Health-System Pharmacy 2020;77(11):835-864",
+        "year": 2020,
+        "doi": "10.1093/ajhp/zxaa036"
+      },
+      "parameters": {
+        "dose_per_kg_mg": "25",
+        "max_dose_mg": "3000"
+      },
+      "rounding_policy": "House policy: round-half-even to 0 decimal places; the guideline specifies 25 mg/kg with a 3000 mg maximum and does not specify rounding.",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "kind": "decimal",
+          "description": "Actual body weight",
+          "unit": "kg",
+          "minimum": "20",
+          "maximum": "300",
+          "quantum": "0.1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dose",
+          "unit": "mg",
+          "places": 0,
+          "rounding": "half_even",
+          "description": "Loading dose"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:85941c3f0ac2e6630ccb675861efd7448a9bd41c4b717b85d3ed080cf29adc35",
+      "rule_id": "wells_dvt",
+      "rule_version": "1.0.0",
+      "title": "Wells Score for DVT",
+      "formula": "sum of 9 criteria (+1 each) minus 2 if an alternative diagnosis is at least as likely",
+      "citation": {
+        "title": "Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis",
+        "authors": "Wells PS, Anderson DR, Rodger M, et al.",
+        "source": "New England Journal of Medicine 2003;349(13):1227-1235",
+        "year": 2003,
+        "doi": "10.1056/NEJMoa023153"
+      },
+      "parameters": {
+        "max_score": "9",
+        "min_score": "-2"
+      },
+      "rounding_policy": "Integer score; no rounding.",
+      "inputs": [
+        {
+          "name": "active_cancer",
+          "kind": "bool",
+          "description": "Active cancer"
+        },
+        {
+          "name": "paralysis_or_paresis_or_plaster_immobilization",
+          "kind": "bool",
+          "description": "Paralysis, paresis, or recent plaster immobilization"
+        },
+        {
+          "name": "bedridden_ge_3_days_or_major_surgery_within_12_weeks",
+          "kind": "bool",
+          "description": "Bedridden >=3 days or major surgery within 12 weeks"
+        },
+        {
+          "name": "localized_tenderness_deep_venous_system",
+          "kind": "bool",
+          "description": "Localized tenderness along the deep venous system"
+        },
+        {
+          "name": "entire_leg_swollen",
+          "kind": "bool",
+          "description": "Entire leg swollen"
+        },
+        {
+          "name": "calf_swelling_gt_3cm",
+          "kind": "bool",
+          "description": "Calf swelling >3 cm compared with asymptomatic leg"
+        },
+        {
+          "name": "pitting_edema_confined_to_symptomatic_leg",
+          "kind": "bool",
+          "description": "Pitting edema confined to symptomatic leg"
+        },
+        {
+          "name": "collateral_superficial_veins",
+          "kind": "bool",
+          "description": "Collateral superficial veins"
+        },
+        {
+          "name": "previously_documented_dvt",
+          "kind": "bool",
+          "description": "Previously documented DVT"
+        },
+        {
+          "name": "alternative_diagnosis_at_least_as_likely",
+          "kind": "bool",
+          "description": "Alternative diagnosis at least as likely as DVT (-2)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "score",
+          "unit": "1",
+          "places": 0,
+          "rounding": "half_even",
+          "description": "Wells score for DVT"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "candidate": {
+    "candidate_id": "example-model-wrong",
+    "outputs": [
+      {
+        "name": "bmi",
+        "unit": "kg/m2",
+        "value": "25.0"
+      }
+    ],
+    "rule_id": "bmi",
+    "schema_version": "cce/0.1",
+    "source": "example"
+  },
+  "case": {
+    "case_id": "bmi-70kg-175cm",
+    "inputs": [
+      {
+        "name": "weight_kg",
+        "unit": "kg",
+        "value": "70"
+      },
+      {
+        "name": "height_cm",
+        "unit": "cm",
+        "value": "175"
+      }
+    ],
+    "metadata": {
+      "note": "Example case for the CCE quickstart."
+    },
+    "rule_id": "bmi",
+    "schema_version": "cce/0.1",
+    "seed": 0
+  },
+  "provenance": {
+    "candidate_digest": "sha256:90ae881701503a69cf20bb55878c660255014f8b6e32b2007bb34e1e93c2947c",
+    "case_digest": "sha256:a6e634d394d145834fcf00461f6e9456699e87fd908fb169021dc7de4e9bc32c",
+    "rule_digest": "sha256:c146a7e7da1e7b78087c6f318fef8843745bdfe1426d5524c6991d49c4c65a36",
+    "rule_id": "bmi",
+    "rule_version": "1.0.0",
+    "schema_version": "cce/0.1",
+    "seed": 0,
+    "standards": {
+      "provenance": "W3C PROV and FHIR Provenance mappings (see spec/mappings.md)",
+      "units": "UCUM (minimal subset; see spec/mappings.md)"
+    },
+    "toolchain_digest": "sha256:1dffd4353d2691099eac0859c7e0c217bfaaebae7130d354e502b14b07aa960f",
+    "verdict_digest": "sha256:a882baaafbea31d2843358d505a54019b5c42f9917bf9c3d63078e9d78b84a50",
+    "witness_digest": "sha256:2f63d559bb7c677c68893d90e171087a7ef23c3ab2dfcae07a75166335ccfaa4"
+  },
+  "recorded_at": "2026-12-26T00:00:00Z",
+  "schema_version": "cce/0.1",
+  "verdict": {
+    "candidate": [
+      {
+        "name": "bmi",
+        "unit": "kg/m2",
+        "value": "25.0"
+      }
+    ],
+    "candidate_digest": "sha256:90ae881701503a69cf20bb55878c660255014f8b6e32b2007bb34e1e93c2947c",
+    "case_digest": "sha256:a6e634d394d145834fcf00461f6e9456699e87fd908fb169021dc7de4e9bc32c",
+    "checker": {
+      "name": "cce-reference",
+      "toolchain_digest": "sha256:1dffd4353d2691099eac0859c7e0c217bfaaebae7130d354e502b14b07aa960f",
+      "version": "0.1.0"
+    },
+    "expected": [
+      {
+        "name": "bmi",
+        "unit": "kg/m2",
+        "value": "22.9"
+      }
+    ],
+    "explanation": "candidate output 'bmi'=25.0 does not equal expected 22.9 kg/m2",
+    "reason_codes": [
+      "value_mismatch"
+    ],
+    "rule_digest": "sha256:c146a7e7da1e7b78087c6f318fef8843745bdfe1426d5524c6991d49c4c65a36",
+    "rule_id": "bmi",
+    "rule_version": "1.0.0",
+    "schema_version": "cce/0.1",
+    "seed": 0,
+    "status": "fail",
+    "steps": [
+      {
+        "expression": "height_cm / 100",
+        "label": "height_m",
+        "unit": "m",
+        "value": "1.75"
+      },
+      {
+        "expression": "weight_kg / height_m^2",
+        "label": "bmi",
+        "unit": "kg/m2",
+        "value": "22.85714285714285714285714286"
+      }
+    ]
+  },
+  "witness": {
+    "candidate": [
+      {
+        "name": "bmi",
+        "unit": "kg/m2",
+        "value": "25.0"
+      }
+    ],
+    "expected": [
+      {
+        "name": "bmi",
+        "unit": "kg/m2",
+        "value": "22.9"
+      }
+    ],
+    "inputs": [
+      {
+        "name": "height_cm",
+        "unit": "cm",
+        "value": "175"
+      },
+      {
+        "name": "weight_kg",
+        "unit": "kg",
+        "value": "70"
+      }
+    ],
+    "kind": "mismatch",
+    "reason_codes": [
+      "value_mismatch"
+    ],
+    "replay_token": "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ",
+    "rule_digest": "sha256:c146a7e7da1e7b78087c6f318fef8843745bdfe1426d5524c6991d49c4c65a36",
+    "rule_id": "bmi",
+    "schema_version": "cce/0.1",
+    "seed": 0,
+    "shrink": {
+      "steps": 0
+    }
+  }
+}
