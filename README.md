@@ -24,26 +24,25 @@ Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and v
 
 A model or calculator can return `25.0 kg/m2` where the cited BMI rule gives `22.9`, and an answer log cannot show which input, rule version, unit, or rounding step went wrong. Evaluators need to replay the failure; clinicians and auditors need the cited rule and rounding policy attached; FHIR pipelines need provenance. Without a shared format, every calculator, benchmark, and eval harness invents its own scoring and failures cannot be compared across tools.
 
-CCE binds the case, candidate answer, rule version, exact decimal result, UCUM units, rounding policy, verdict, witness, and digests into one record. Failing cases carry a `cce1_` token that replays offline. Rebuilding it means matching the exact arithmetic, UCUM subset, canonical JSON digests, 128 language-independent vectors, witness replay, and provenance mappings across languages.
+CCE binds the case, candidate answer, rule version, exact decimal result, UCUM units, rounding policy, verdict, witness, and digests into one record. Failing cases carry a `cce1_` token that replays offline.
 
 ## Where it fits
 
 | Layer | Role |
 | --- | --- |
-| The calculator or model | A clinical calculator, LLM, or FHIR pipeline returns a candidate answer |
+| Calculator or model | A clinical calculator, LLM, or FHIR pipeline returns a candidate answer |
 | CCE | Rule digest, exact decimal and unit checks, verdict, witness, and a `cce1_` record |
-| Who reads it | Inspect AI scores, FHIR R4 provenance, W3C PROV, CI checks, and audit logs |
-| tear-health | The stateful workflow around the calculation: `HC-01`..`HC-10`, guard intercepts, sealed receipts |
-| Not replaced | Calculator logic, EHR or FHIR server, LLM runtime, eval harness |
+| tear-health | Stateful workflow checks around the calculation (`HC-01`..`HC-10`), guard intercepts, sealed receipts |
+| Downstream consumers | Inspect AI scores, FHIR R4 `Provenance`, W3C PROV, CI checks, and audit logs |
 
-CCE checks the calculation and where it came from. tear-health checks what happens across the tool calls around it. A calculator, agent runtime, or eval harness can emit and consume CCE records without changing its core contract.
+CCE checks the calculation and where it came from; tear-health checks what happens across the tool calls around it. Neither replaces calculator logic, an EHR or FHIR server, an LLM runtime, or an eval harness.
 
 ## Use it when
 
-- **You evaluate model calculations:** score answers with the Inspect AI scorer and attach the verdict, witness, and provenance to `Score.metadata`.
-- **You need to explain a wrong result:** decode a `cce1_` token to see inputs, expected and candidate outputs, rule digest, and witness kind.
-- **You emit FHIR provenance:** map a verdict record to FHIR R4 `Provenance` or W3C PROV without inventing new vocabulary.
-- **You implement a calculator or evaluator:** run the 128 language-independent vectors across 16 rule suites to check conformance.
+- **Evaluating model calculations:** score answers with the Inspect AI scorer and attach the verdict, witness, and provenance to `Score.metadata`.
+- **Explaining a wrong result:** decode a `cce1_` token to see inputs, expected and candidate outputs, rule digest, and witness kind.
+- **Emitting FHIR provenance:** map a verdict record to FHIR R4 `Provenance` or W3C PROV without inventing new vocabulary.
+- **Implementing a calculator or evaluator:** run the 128 language-independent vectors across 16 rule suites to check conformance.
 
 ## Inspect a replay token
 

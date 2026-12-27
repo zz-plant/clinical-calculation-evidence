@@ -90,8 +90,8 @@
         <dd>Evaluators can grade and replay the calculation. Clinicians and auditors can see the cited rule and rounding policy. FHIR systems get provenance they can store. Without a shared format, each calculator, benchmark, and eval harness invents its own scoring and failure records cannot be compared. The format and 128 test vectors are usable now; the 16 example rules are unreviewed clinical content.</dd>
       </div>
       <div>
-        <dt>Why it is hard to replace</dt>
-        <dd>Exact decimal arithmetic, checked UCUM units, cited rounding, canonical JSON with full SHA-256 digests, 128 language-independent test vectors, replayable failure tokens, Inspect AI integration, and FHIR R4 / W3C PROV mappings. Matching it means reproducing the same arithmetic, digests, and replay behavior in any language, plus the shared RunManifest/DiffReceipt contract with tear-health.</dd>
+        <dt>Current status</dt>
+        <dd><strong>Adoptable today:</strong> the format, JSON Schema, 128 conformance vectors, exact-decimal/UCUM evaluator, replay tokens, Inspect AI scorer, and provenance mappings. <strong>Awaiting clinician sign-off:</strong> the 16 reference rules are unreviewed clinical content (<a href="https://github.com/zz-plant/clinical-calculation-evidence/issues/6">issue #6</a>).</dd>
       </div>
     </dl>
   </section>
@@ -99,13 +99,12 @@
   <section class="stack-section" aria-labelledby="stack-title">
     <h2 id="stack-title" class="section">Where it fits</h2>
     <div class="stack">
-      <div class="layer"><span class="layer-label">The calculator or model</span><span class="layer-body">A clinical calculator, LLM, or FHIR pipeline returns a candidate answer</span></div>
+      <div class="layer"><span class="layer-label">Calculator or model</span><span class="layer-body">A clinical calculator, LLM, or FHIR pipeline returns a candidate answer</span></div>
       <div class="layer accent"><span class="layer-label">CCE</span><span class="layer-body">Rule digest, exact decimal and unit checks, verdict, witness, and a <code>cce1_</code> record</span></div>
-      <div class="layer"><span class="layer-label">Who reads it</span><span class="layer-body">Inspect AI scores, FHIR R4 provenance, W3C PROV, CI checks, and audit logs</span></div>
-      <div class="layer"><span class="layer-label">tear-health</span><span class="layer-body">The stateful workflow around the calculation: HC-01..HC-10, guard intercepts, sealed receipts</span></div>
-      <div class="layer"><span class="layer-label">Not replaced</span><span class="layer-body">Calculator logic, EHR or FHIR server, LLM runtime, eval harness</span></div>
+      <div class="layer"><span class="layer-label">tear-health</span><span class="layer-body">Stateful workflow checks around the calculation (HC-01..HC-10), guard intercepts, sealed receipts</span></div>
+      <div class="layer"><span class="layer-label">Downstream consumers</span><span class="layer-body">Inspect AI scores, FHIR R4 provenance, W3C PROV, CI checks, and audit logs</span></div>
     </div>
-    <p class="artifact-foot">CCE checks the calculation and where it came from. tear-health checks what happens across the tool calls around it. A calculator, agent runtime, or eval harness can emit and consume CCE records without changing its core contract.</p>
+    <p class="artifact-foot">CCE checks the calculation and where it came from; tear-health checks what happens across the tool calls around it. Neither replaces calculator logic, an EHR or FHIR server, an LLM runtime, or an eval harness.</p>
   </section>
 
   <section class="use-cases" aria-labelledby="use-cases-title">
@@ -169,7 +168,6 @@
     <p class="artifact-foot">The witness is self-contained: inputs, expected outputs, candidate outputs, rule digest, and witness kind. <a href="replay/">Open this BMI token in the inspector</a> to decode it in the browser.</p>
   </section>
 
-  <p class="note"><strong>Adoptable today:</strong> the format, schema, 128 conformance vectors, exact-decimal/UCUM evaluator, replay tokens, Inspect AI scorer, and provenance mappings. <strong>Awaiting clinician sign-off:</strong> the 16 reference rules are unreviewed clinical content.</p>
 
   <div class="grid">
     <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-decimal"/></svg>EXACT</div><h3>Decimal by construction</h3><p>Measurements are decimal strings, never binary floats. Transcendentals run at 50 significant digits and round once at the declared precision.</p></div>
