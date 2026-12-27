@@ -39,3 +39,7 @@ The `compat` workflow checks out `zz-plant/tear-health` at the SHA pinned in `.g
 2. Update `ref:` in `.github/workflows/compat.yml` to that SHA.
 3. Run `python3 scripts/verify_compat.py` and `bun run ../tear-health/scripts/verify-compat.ts` locally.
 4. Confirm `compat` passes on the PR (or run it via `workflow_dispatch`).
+
+## Social preview
+
+Upload `assets/social-preview.png` (1280×640, rendered from `assets/clinical-calculation-evidence-og-banner.svg`) under GitHub repo Settings → General → Social preview. The landing page at `docs/index.html` is the homepage URL.
