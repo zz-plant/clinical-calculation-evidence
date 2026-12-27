@@ -1,6 +1,6 @@
 # Inspect AI integration
 
-`cce_scorer.py` provides:
+The installed package exposes `cce.inspect_scorer` (registered as an `inspect_ai` entry point). The standalone `cce_scorer.py` helper in this folder mirrors the dependency-free core for use without installing the package. It provides:
 
 - `score_calculation(rule_id, inputs, candidate_outputs)` — dependency-free core
   that returns `{value, status, reason_codes, explanation, record}`.
@@ -24,7 +24,7 @@ Put the case in sample metadata and let the model answer with candidate JSON:
 from inspect_ai import Task, task
 from inspect_ai.dataset import Sample
 from inspect_ai.solver import generate
-from cce_scorer import cce_scorer
+from cce.inspect_scorer import cce_scorer
 
 @task
 def my_task():

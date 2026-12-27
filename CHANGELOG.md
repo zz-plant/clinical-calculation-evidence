@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses semantic versioning for the package, with independent versions for the schema (`cce/0.1`) and rules.
 
+## [Unreleased]
+
+### Added
+
+- Expanded the reference core from 12 to 16 cited rules: added `qtc_fridericia`, `corrected_anion_gap`, `corrected_calcium`, and `pediatric_mg_kg_dose`, with clinical informatics scope notes.
+- Expanded conformance vectors from 101 to 128 cases across 16 suites.
+- Added the Inspect AI `inspect_ai` package entry point, the `inspect_scorer` module, and a 32-case MedCalc-style slice covering all 16 rules.
+- Added strict FHIR R4 `Provenance` output and updated examples/records for the expanded rule set.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

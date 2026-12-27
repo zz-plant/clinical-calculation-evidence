@@ -35,7 +35,7 @@ This adds calculation-level evidence and replayable failure witnesses to rubric 
 
 ## If you implement CCE in another language
 
-1. Read [`spec/spec.md`](spec/spec.md) and [`schema/cce-v0.schema.json`](../schema/cce-v0.schema.json).
+1. Read [`spec.md`](spec.md) and [`schema/cce-v0.schema.json`](../schema/cce-v0.schema.json).
 2. Implement the rule core from the published specs and reproduce each rule digest from its canonical spec.
 3. Run every file in [`vectors/`](../vectors/) and compare outputs, verdict statuses, reason codes, and witness replay.
 4. Report conformance results in your README. No dependency on Python or Blood is required.

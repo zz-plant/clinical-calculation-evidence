@@ -9,7 +9,7 @@ date-released: 2026-12-26
 authors:
   - family-names: "Jain"
     given-names: "Kanav"
-repository-code: "https://github.com/clinical-calculation-evidence/clinical-calculation-evidence"
+repository-code: "https://github.com/zz-plant/clinical-calculation-evidence"
 keywords:
   - clinical calculations
   - health AI evaluation

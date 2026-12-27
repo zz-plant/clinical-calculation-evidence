@@ -140,7 +140,7 @@ Field-by-field mappings are in [`spec/mappings.md`](spec/mappings.md). No new un
 
 ## Companion layer: stateful workflow verification
 
-CCE verifies **computational correctness** (exact decimal math, UCUM units, domain bounds, rounding policies, `cce1_` replay tokens, and FHIR R4 `Provenance`). For the complementary **stateful workflow boundary** layer, see `tear-health` (`zz-plant/tear-health`), built on `@anomaly/tear`: it tests mid-flight consent revocation (`HC-01`), stale pathology addenda (`HC-02`), unlicensed order authority (`HC-03`), hold-state leakage (`HC-04`), out-of-order HIE allergies (`HC-05`), and silent chart coercion (`HC-06`, such as blocking an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs).
+CCE verifies **computational correctness** (exact decimal math, UCUM units, domain bounds, rounding policies, `cce1_` replay tokens, and FHIR R4 `Provenance`). For the complementary **stateful workflow boundary** layer, see `tear-health` (`zz-plant/tear-health`), built on `@anomaly/tear`: it tests ten stateful failures (`HC-01` through `HC-10`) including mid-flight consent revocation, stale pathology addenda, unlicensed order authority, hold-state leakage, out-of-order HIE allergies, silent chart coercion, cross-patient context bleed, pediatric unit swaps, discharge med-rec conflicts, and prior-auth drift. For example, `HC-06` blocks an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs.
 
 ## Non-goals
 

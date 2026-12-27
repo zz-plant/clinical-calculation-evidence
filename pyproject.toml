@@ -34,8 +34,8 @@ cce = "cce.cli:main"
 clinical_calculation_evidence = "cce._registry"
 
 [project.urls]
-Homepage = "https://github.com/clinical-calculation-evidence/clinical-calculation-evidence"
-Issues = "https://github.com/clinical-calculation-evidence/clinical-calculation-evidence/issues"
+Homepage = "https://github.com/zz-plant/clinical-calculation-evidence"
+Issues = "https://github.com/zz-plant/clinical-calculation-evidence/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
