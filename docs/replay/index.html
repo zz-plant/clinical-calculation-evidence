@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspect a CCE replay token</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inspect a CCE replay token">
+<meta property="og:description" content="Decode a cce1_ replay token, compare expected and candidate outputs, and see the cited rule metadata.">
+<meta property="og:image" content="https://zz-plant.github.io/clinical-calculation-evidence/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Decode a cce1_ replay token, compare the expected and candidate outputs, and see the cited rule metadata. No install, no network.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Clinical Calculation Evidence · token inspector</div>
+  <h1>Paste a <em>cce1_</em> token.<br>See what failed.</h1>
+  <p class="sub">A <code>cce1_</code> token is base64url JSON. It carries the rule id, inputs, expected outputs, candidate outputs, rule digest, and witness kind. Decode it here, compare the numbers, and copy the CLI command to re-execute the rule with the reference checker.</p>
+
+  <textarea id="token" spellcheck="false" autocomplete="off" placeholder="cce1_..."></textarea>
+  <div class="row">
+    <button id="inspect">Inspect token</button>
+    <button id="clear" class="alt">Clear</button>
+    <span id="status" class="kicker"></span>
+  </div>
+  <div class="examples" id="examples"></div>
+
+  <div id="result" class="card hidden" aria-live="polite"></div>
+
+  <h2 class="section">Re-execute locally</h2>
+  <pre><span class="c"># install from source (./scripts/bootstrap.sh) or signed release wheel (PyPI pending)</span>
+<span class="c">$</span> .venv/bin/cce replay &lt;token&gt;
+
+<span class="c"># or run the full conformance suite</span>
+cce vectors
+cce compat</pre>
+  <p class="note">This page decodes and compares the witness. Full re-evaluation runs the Python reference checker locally. CCE is a v0 draft, not medical advice, not a medical device, and not clinically validated. Synthetic data only.</p>
+
+  <footer>Apache-2.0 · <a href="../">CCE home</a> · <a href="https://github.com/zz-plant/clinical-calculation-evidence">github.com/zz-plant/clinical-calculation-evidence</a></footer>
+</div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const tokenEl = $("token");
+const resultEl = $("result");
+const statusEl = $("status");
+const inspectBtn = $("inspect");
+
+const EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ";
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+function decodeToken(token) {
+  if (!token.startsWith("cce1_")) throw new Error("token must start with cce1_");
+  const body = token.slice(5);
+  const padded = body.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (body.length % 4)) % 4);
+  let payload;
+  try {
+    payload = JSON.parse(atob(padded));
+  } catch (error) {
+    throw new Error("malformed cce1 token: " + (error instanceof Error ? error.message : String(error)));
+  }
+  if (!payload || typeof payload !== "object" || payload.v !== "cce/0.1") {
+    throw new Error("unsupported replay token payload (expected v = cce/0.1)");
+  }
+  return payload;
+}
+
+let manifestPromise;
+function loadRules() {
+  if (!manifestPromise) {
+    manifestPromise = fetch("../assets/rules.json").then((r) => r.json()).then((m) => {
+      const byId = {};
+      for (const rule of m.rules || []) byId[rule.rule_id] = rule;
+      return byId;
+    });
+  }
+  return manifestPromise;
+}
+
+function fmtOutputs(items) {
+  if (!Array.isArray(items) || items.length === 0) return '<tr><td colspan="4">—</td></tr>';
+  return items.map((item) => `<tr><td>${escapeHtml(item.name ?? "")}</td><td class="num">${escapeHtml(item.value ?? "")}</td><td>${escapeHtml(item.unit ?? "")}</td></tr>`).join("");
+}
+
+function renderDiff(payload) {
+  const expected = new Map((payload.e || []).map((o) => [o.name, o]));
+  const candidate = new Map((payload.c || []).map((o) => [o.name, o]));
+  const names = [...new Set([...expected.keys(), ...candidate.keys()])];
+  if (names.length === 0) return "";
+  const rows = names.map((name) => {
+    const e = expected.get(name);
+    const c = candidate.get(name);
+    const same = e && c && String(e.value) === String(c.value) && String(e.unit ?? "") === String(c.unit ?? "");
+    return `<tr>
+      <td>${escapeHtml(name)}</td>
+      <td class="num">${escapeHtml(e ? e.value : "—")} <span style="color:var(--muted)">${escapeHtml(e?.unit ?? "")}</span></td>
+      <td class="num">${escapeHtml(c ? c.value : "—")} <span style="color:var(--muted)">${escapeHtml(c?.unit ?? "")}</span>${same ? '<span class="pill ok">match</span>' : '<span class="pill">diff</span>'}</td>
+    </tr>`;
+  }).join("");
+  return `<table><thead><tr><th>Output</th><th>Expected</th><th>Candidate</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderInputs(inputs) {
+  if (!Array.isArray(inputs) || inputs.length === 0) return '<tr><td colspan="3">—</td></tr>';
+  return inputs.map((i) => `<tr><td>${escapeHtml(i.name ?? "")}</td><td class="num">${escapeHtml(i.value ?? "")}</td><td>${escapeHtml(i.unit ?? "")}</td></tr>`).join("");
+}
+
+async function renderResult(payload, token) {
+  const rules = await loadRules();
+  const rule = rules[payload.r] || null;
+  const kind = payload.k ?? "unknown";
+  const reasonCodes = Array.isArray(payload.rc) ? payload.rc.join(", ") : "";
+  let verdict = "FAIL";
+  let verdictClass = "";
+  if (kind === "invalid_input") { verdict = "INVALID"; verdictClass = "neutral"; }
+  if (kind === "mismatch") { verdict = "FAIL · MISMATCH"; }
+  if (kind === "invariant_violation") { verdict = "FAIL · INVARIANT"; }
+  const digestOk = rule && payload.d ? rule.rule_digest === payload.d : null;
+  const citation = rule?.citation ? `${rule.citation.authors}. ${rule.citation.title}. ${rule.citation.source}.${rule.citation.doi ? " doi:" + rule.citation.doi : ""}` : "";
+  resultEl.classList.remove("hidden");
+  resultEl.innerHTML = `
+    <span class="verdict ${verdictClass}">${escapeHtml(verdict)}</span>
+    <h2>${escapeHtml(rule?.title ?? payload.r ?? "Unknown rule")}</h2>
+    <div class="meta">rule <code>${escapeHtml(payload.r ?? "?")}</code> · witness kind <code>${escapeHtml(kind)}</code>${payload.p ? ` · invariant <code>${escapeHtml(payload.p)}</code>` : ""}</div>
+    ${rule?.formula ? `<p class="formula">${escapeHtml(rule.formula)}</p>` : ""}
+    ${citation ? `<p class="cite">${escapeHtml(citation)}</p>` : ""}
+    ${rule?.rounding_policy ? `<p class="cite"><strong>Rounding:</strong> ${escapeHtml(rule.rounding_policy)}</p>` : ""}
+    <h2 class="section" style="font-size:20px;margin-top:22px">Expected vs candidate</h2>
+    ${kind === "mismatch" ? renderDiff(payload) : `<p class="meta">${escapeHtml(reasonCodes || "No expected/candidate output comparison in this witness.")}</p>`}
+    <h2 class="section" style="font-size:20px;margin-top:22px">Inputs</h2>
+    <table><thead><tr><th>Input</th><th>Value</th><th>Unit</th></tr></thead><tbody>${renderInputs(payload.i)}</tbody></table>
+    <dl>
+      <dt>Reason codes</dt><dd>${escapeHtml(reasonCodes || "—")}</dd>
+      <dt>Seed</dt><dd>${escapeHtml(payload.s ?? 0)}</dd>
+      <dt>Rule digest</dt><dd>${escapeHtml(payload.d ?? "—")} ${digestOk === true ? '<span class="pill ok">matches manifest</span>' : digestOk === false ? '<span class="pill">manifest mismatch</span>' : ""}</dd>
+      <dt>Token digest match</dt><dd>${digestOk === null ? "rule not in bundled manifest" : digestOk ? "yes" : "no — token was produced for a different rule version"}</dd>
+    </dl>
+    <h2 class="section" style="font-size:20px;margin-top:24px">Re-execute locally</h2>
+    <pre><span class="c">$</span> .venv/bin/cce replay ${escapeHtml(token)}</pre>
+    <div class="row"><button class="alt" type="button" id="copy-token">Copy token</button><button class="alt" type="button" id="copy-link">Copy shareable link</button><span id="copy-status" class="kicker"></span></div>
+  `;
+  const copy = $("copy-token");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(token);
+      $("copy-status").textContent = "copied token";
+    } catch {
+      $("copy-status").textContent = "copy failed";
+    }
+  });
+  const copyLink = $("copy-link");
+  copyLink.addEventListener("click", async () => {
+    try {
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set("t", token);
+      await navigator.clipboard.writeText(shareUrl.toString());
+      $("copy-status").textContent = "copied link";
+    } catch {
+      $("copy-status").textContent = "copy failed";
+    }
+  });
+}
+
+function errorCard(message) {
+  resultEl.classList.remove("hidden");
+  resultEl.innerHTML = `<span class="verdict neutral">INVALID TOKEN</span><h2>Could not decode</h2><p class="meta">${escapeHtml(message)}</p>`;
+}
+
+async function inspect() {
+  const token = tokenEl.value.trim();
+  if (!token) {
+    tokenEl.focus();
+    return;
+  }
+  inspectBtn.disabled = true;
+  statusEl.textContent = "decoding…";
+  try {
+    const payload = decodeToken(token);
+    const url = new URL(window.location.href);
+    url.searchParams.set("t", token);
+    window.history.replaceState({}, "", url);
+    await renderResult(payload, token);
+    statusEl.textContent = "";
+  } catch (error) {
+    errorCard(error instanceof Error ? error.message : String(error));
+    statusEl.textContent = "";
+  } finally {
+    inspectBtn.disabled = false;
+  }
+}
+
+const exampleBtn = document.createElement("button");
+exampleBtn.className = "chip";
+exampleBtn.type = "button";
+exampleBtn.textContent = "BMI mismatch";
+exampleBtn.addEventListener("click", () => {
+  tokenEl.value = EXAMPLE;
+  inspect();
+});
+$("examples").appendChild(exampleBtn);
+
+inspectBtn.addEventListener("click", inspect);
+$("clear").addEventListener("click", () => {
+  tokenEl.value = "";
+  resultEl.classList.add("hidden");
+  statusEl.textContent = "";
+  const url = new URL(window.location.href);
+  url.searchParams.delete("t");
+  window.history.replaceState({}, "", url);
+  tokenEl.focus();
+});
+tokenEl.addEventListener("keydown", (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key === "Enter") inspect();
+});
+
+const fromQuery = new URLSearchParams(window.location.search).get("t");
+if (fromQuery) {
+  tokenEl.value = fromQuery;
+  inspect();
+}
+</script>
+</body>
+</html>

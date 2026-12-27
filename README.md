@@ -1,3 +1,5 @@
+![Clinical Calculation Evidence](assets/clinical-calculation-evidence-og-banner.svg)
+
 # Clinical Calculation Evidence (CCE)
 
 **A deterministic, replayable, provenance-bearing verdict format for clinical calculations.**
@@ -5,6 +7,7 @@
 [![ci](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml)
 [![rules](https://img.shields.io/badge/rules-16%20cited-3dd9b0)](rules/README.md)
 [![vectors](https://img.shields.io/badge/vectors-128%20cases-121513)](vectors/README.md)
+[![inspect](https://img.shields.io/badge/inspect-token-d6422c)](https://zz-plant.github.io/clinical-calculation-evidence/replay/)
 [![schema](https://img.shields.io/badge/schema-cce%2F0.1-blue)](#versioning)
 [![license](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![status](https://img.shields.io/badge/status-v0%20draft-orange)](#status-and-safety)
@@ -13,11 +16,31 @@
 
 CCE is the evidence layer that clinical calculators, AI evaluation harnesses, and FHIR pipelines can all emit and verify. It does not replace them.
 
-- **Language-independent format.** JSON Schema, canonical JSON, full 256-bit SHA-256 digests, stable reason codes, and conformance vectors runnable without Python or Blood.
+- **Language-independent format.** JSON Schema, canonical JSON, full 256-bit SHA-256 digests, stable reason codes, and conformance vectors runnable without the Python reference implementation.
 - **Unit-safe and exact.** UCUM-coded units, exact decimal arithmetic, explicit rounding policy, and domain bounds.
 - **Replayable failures.** A failed verdict carries a minimal, seed-replayable witness as a self-contained `cce1_...` token.
 - **Standards-aligned.** UCUM units, FHIR R4 `Provenance` and W3C PROV mappings, JSON Schema Draft 2020-12.
 - **Complement, not competitor.** Emit CCE records from calculators (e.g., OathMCP-style tools), score LLM outputs with Inspect AI, or map records into FHIR provenance.
+
+## Inspect a replay token
+
+Paste a `cce1_` token at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker with `cce replay <token>`.
+
+## For evaluators
+
+Mapping to CHAI Agentic AI T&E metrics, MedCalc-Bench audit / open-book evaluation, Google AMIE medication safety, HealthAdminBench prior authorization, OathMCP, and Alterra Labs is in [`docs/for-evaluators.md`](docs/for-evaluators.md). An OathMCP field mapping sketch is in [`integrations/oathmcp/README.md`](integrations/oathmcp/README.md).
+
+## Install
+
+From source:
+
+```sh
+git clone https://github.com/zz-plant/clinical-calculation-evidence
+cd clinical-calculation-evidence
+./scripts/bootstrap.sh
+```
+
+From a signed release asset: download the wheel from [Releases](https://github.com/zz-plant/clinical-calculation-evidence/releases) and run `pip install ./clinical_calculation_evidence-<version>-py3-none-any.whl`. Registry publishing is pending the one-time trusted-publisher setup in [`docs/releasing.md`](docs/releasing.md).
 
 ## Quickstart
 
@@ -48,6 +71,8 @@ The `verify` command exits `0` for `pass`, `1` for `fail`, `2` for `invalid`, an
 | [`vectors/`](vectors/) | 128 language-independent conformance vectors in 16 suites |
 | [`src/cce/`](src/cce/) | Python reference implementation (exact decimal math, engine, replay, fuzz/shrink, provenance) |
 | [`integrations/inspect_ai/`](integrations/inspect_ai/) | Inspect AI scorer and example task |
+| [`integrations/oathmcp/`](integrations/oathmcp/) | OathMCP-style clinical calculator evidence mapping |
+| [`docs/for-evaluators.md`](docs/for-evaluators.md) | Evaluator crosswalk for CHAI, AMIE, HealthAdminBench, MedCalc-Bench, OathMCP |
 | [`examples/`](examples/) | End-to-end case, candidate, record, witness, FHIR, and PROV examples |
 | [`scripts/generate_vectors.py`](scripts/generate_vectors.py) | Verifies hand-written expectations and regenerates vector files and the rule manifest |
 | [`GOVERNANCE.md`](GOVERNANCE.md) | Open specification change process and clinical-review policy |
@@ -138,8 +163,8 @@ Or invoke it directly from the Inspect AI CLI via `inspect score --scorer clinic
 
 ## Provenance mappings
 
-- **FHIR R4 `Provenance`** — `cce provenance --record examples/record_bmi_wrong.json --format fhir`
-- **W3C PROV-JSON** — `cce provenance --record examples/record_bmi_wrong.json --format prov`
+- **FHIR R4 `Provenance`:** `cce provenance --record examples/record_bmi_wrong.json --format fhir`
+- **W3C PROV-JSON:** `cce provenance --record examples/record_bmi_wrong.json --format prov`
 
 Field-by-field mappings are in [`spec/mappings.md`](spec/mappings.md). No new unit syntax or provenance vocabulary is invented.
 
