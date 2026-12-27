@@ -2,6 +2,29 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses semantic versioning for the package, with independent versions for the schema (`cce/0.1`) and rules.
 
+## [0.1.1](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.0...v0.1.1) (2026-12-27)
+
+
+### Features
+
+* add CCE v0 clinical calculation evidence format ([d15edb2](https://github.com/zz-plant/clinical-calculation-evidence/commit/d15edb246c8801b860ca1ebfe12de53a2c66f7f1))
+* add run manifests, diff receipts, and shared compat fixtures ([1f5023f](https://github.com/zz-plant/clinical-calculation-evidence/commit/1f5023fb1f3afdf8aca81933dc5af2a963b3f958))
+* expand to 16 high-alert rules, 128 vectors, Inspect AI entry point, and strict FHIR Provenance ([9671bfb](https://github.com/zz-plant/clinical-calculation-evidence/commit/9671bfb777679e483b011a0b7dccb1ec16afe0a4))
+
+
+### Bug Fixes
+
+* check tear-health receipt bundle digests in contract test ([8b964b5](https://github.com/zz-plant/clinical-calculation-evidence/commit/8b964b5e1a903ee43eec27586d7ac8714db72e69))
+* package schema and vectors with wheel and sdist ([9c0a0dc](https://github.com/zz-plant/clinical-calculation-evidence/commit/9c0a0dc220eac9bfecdfb9bfd9c02c9aa28677eb))
+* refresh example records for current toolchain digest ([69ec7d5](https://github.com/zz-plant/clinical-calculation-evidence/commit/69ec7d5923c4b794eb40b5d0a5df0ce533ef026e))
+* require Python 3.11.5+ to drop vulnerable soupsieve 2.10 from lockfile ([f1da236](https://github.com/zz-plant/clinical-calculation-evidence/commit/f1da2363ecfad7bf98d7c4a6a1cb8489930032f3))
+* update links, URLs, changelog, and companion docs ([192c61b](https://github.com/zz-plant/clinical-calculation-evidence/commit/192c61bcfa7c126b00ed1465cfcdf9f87e4be9a3))
+
+
+### Documentation
+
+* clarify regulatory scope, add CI badge and issue templates ([9c61f63](https://github.com/zz-plant/clinical-calculation-evidence/commit/9c61f63667338e4a504096bf47d01b25f178d42e))
+
 ## [Unreleased]
 
 ### Added
