@@ -13,6 +13,11 @@
       "type": {
         "coding": [
           {
+            "code": "verifier",
+            "display": "Verifier",
+            "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+          },
+          {
             "code": "checker",
             "display": "CCE reference checker",
             "system": "urn:cce:agent"
@@ -23,8 +28,9 @@
         "display": "cce-reference 0.1.0",
         "identifier": {
           "system": "urn:cce:toolchain",
-          "value": "sha256:1dffd4353d2691099eac0859c7e0c217bfaaebae7130d354e502b14b07aa960f"
-        }
+          "value": "sha256:33b776b33b058fd22a7647129e41f83102fc406ae5663afcf3345278ed6935b0"
+        },
+        "type": "Device"
       }
     }
   ],
@@ -61,7 +67,7 @@
       "what": {
         "identifier": {
           "system": "urn:cce:verdict",
-          "value": "sha256:a882baaafbea31d2843358d505a54019b5c42f9917bf9c3d63078e9d78b84a50"
+          "value": "sha256:cf8da003c3e1451670b0f7e3dbffe6c7e86118e171956e091ca6a51f460cf79f"
         }
       }
     },
@@ -75,7 +81,7 @@
       }
     }
   ],
-  "id": "cce-a882baaafbea31d2",
+  "id": "cce-cf8da003c3e14516",
   "meta": {
     "profile": [
       "http://hl7.org/fhir/StructureDefinition/Provenance"
