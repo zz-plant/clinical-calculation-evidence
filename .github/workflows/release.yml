@@ -15,18 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Install and verify (locked)
+      - name: Install and verify
         run: |
-          uv sync --frozen --extra dev
-          .venv/bin/python -m pytest -q
-          .venv/bin/cce vectors
-          .venv/bin/cce self-check
-          .venv/bin/python scripts/check-licenses.py
+          python -m pip install --upgrade pip build
+          pip install -e ".[dev]"
+          pytest -q
+          cce vectors
+          cce self-check
+          python scripts/check-licenses.py
       - name: Build sdist and wheel
-        run: uv build
+        run: python -m build
       - name: Attest build provenance (SLSA)
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
