@@ -5,6 +5,7 @@
 [![ci](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml)
 [![rules](https://img.shields.io/badge/rules-16%20cited-3dd9b0)](rules/README.md)
 [![vectors](https://img.shields.io/badge/vectors-128%20cases-121513)](vectors/README.md)
+[![inspect](https://img.shields.io/badge/inspect-token-d6422c)](https://zz-plant.github.io/clinical-calculation-evidence/replay/)
 [![schema](https://img.shields.io/badge/schema-cce%2F0.1-blue)](#versioning)
 [![license](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![status](https://img.shields.io/badge/status-v0%20draft-orange)](#status-and-safety)
