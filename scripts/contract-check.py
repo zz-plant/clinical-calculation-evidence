@@ -42,7 +42,10 @@ digest = re.compile(r"^sha256:[0-9a-f]{64}$")
 for receipt_path in sorted((tear / "benchmarks").glob("*.receipt.json")):
     receipt = json.loads(receipt_path.read_text())
     check(bool(digest.match(receipt.get("sealSha256", ""))), f"tear-health receipt digest format: {receipt_path.name}")
-    check(bool(digest.match(receipt.get("provenance", {}).get("toolchain_digest", ""))), f"tear-health toolchain digest format: {receipt_path.name}")
+    check(
+        bool(receipt.get("bundleHashes")) and all(digest.match(v) for v in receipt["bundleHashes"].values()),
+        f"tear-health bundle hash format: {receipt_path.name}",
+    )
 
 check("tear-health" in (ROOT / "README.md").read_text(), "CCE README references tear-health")
 if failures:
