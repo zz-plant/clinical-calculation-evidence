@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses semantic versioning for the package, with independent versions for the schema (`cce/0.1`) and rules.
 
+## [0.1.3](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.2...v0.1.3) (2026-12-27)
+
+
+### Documentation
+
+* align visual system, social preview, and replay page ([514ad6a](https://github.com/zz-plant/clinical-calculation-evidence/commit/514ad6a80c1a0f4b07ddd6ecab9cbc399b9c6e77))
+* point landing page at v0.1.2 ([2e0647b](https://github.com/zz-plant/clinical-calculation-evidence/commit/2e0647b0340f6d5b97c58b954c7a93a0c5fca7f3))
+* retheme site with self-hosted Literata and Commit Mono ([f06ef2a](https://github.com/zz-plant/clinical-calculation-evidence/commit/f06ef2ac6e3370de5bb466136e270b3c90991b52))
+
 ## [0.1.2](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.1...v0.1.2) (2026-12-27)
 
 
