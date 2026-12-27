@@ -40,6 +40,7 @@
   <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
   <div class="buttons">
     <a class="btn" href="https://github.com/zz-plant/clinical-calculation-evidence">View on GitHub</a>
+    <a class="btn alt" href="replay/">Inspect a token</a>
     <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence/releases/tag/v0.1.1">Release v0.1.1</a>
     <a class="btn alt" href="https://zz-plant.github.io/tear-health/">Companion: tear-health</a>
   </div>
@@ -48,7 +49,7 @@
   <div class="grid">
     <div class="card"><div class="n">01 / EXACT</div><h3>Decimal by construction</h3><p>Measurements are decimal strings, never binary floats. Transcendentals run at 50 significant digits and round once at the declared precision.</p></div>
     <div class="card"><div class="n">02 / UNITS</div><h3>UCUM, not guesses</h3><p>A minimal exact UCUM subset checks dimensions and converts only with exact factors. Unknown codes are rejected.</p></div>
-    <div class="card"><div class="n">03 / REPLAY</div><h3>Witnesses that replay</h3><p>A failing verdict carries a minimal witness and a self-contained <code>cce1_</code> token. Replay reproduces the verdict offline.</p></div>
+    <div class="card"><div class="n">03 / REPLAY</div><h3>Witnesses that replay</h3><p>A failing verdict carries a minimal witness and a self-contained <code>cce1_</code> token. Replay reproduces the verdict offline. <a href="replay/">Inspect one in the browser</a>.</p></div>
   </div>
 
   <h2>Run the conformance suite</h2>

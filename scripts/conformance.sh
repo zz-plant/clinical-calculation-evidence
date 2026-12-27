@@ -37,6 +37,12 @@ if ! git diff --exit-code -- vectors rules/manifest.json >/dev/null 2>&1; then
 fi
 echo "ok   vectors and manifest are up to date"
 
+if ! cmp -s rules/manifest.json docs/assets/rules.json; then
+  echo "FAIL docs/assets/rules.json is stale; copy rules/manifest.json to docs/assets/rules.json" >&2
+  exit 1
+fi
+echo "ok   replay page rule manifest is up to date"
+
 "$PY" scripts/generate_compat_fixtures.py >/dev/null
 if ! git diff --exit-code -- contracts/fixtures/v1 examples/green-ci-red-cohort >/dev/null 2>&1; then
   echo "FAIL compat fixtures drifted; run scripts/generate_compat_fixtures.py and commit" >&2

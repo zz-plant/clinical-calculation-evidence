@@ -19,6 +19,10 @@ CCE is the evidence layer that clinical calculators, AI evaluation harnesses, an
 - **Standards-aligned.** UCUM units, FHIR R4 `Provenance` and W3C PROV mappings, JSON Schema Draft 2020-12.
 - **Complement, not competitor.** Emit CCE records from calculators (e.g., OathMCP-style tools), score LLM outputs with Inspect AI, or map records into FHIR provenance.
 
+## Inspect a replay token
+
+Paste a `cce1_` token at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker with `cce replay <token>`.
+
 ## Quickstart
 
 ```sh
