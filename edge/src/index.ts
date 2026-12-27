@@ -84,7 +84,7 @@ export class ReplaySandbox extends DurableObject<Env> {
       });
       await container.setInactivityTimeout(CONTAINER_TIMEOUT_MS);
     }
-    const process = await container.exec(buildReplayArgv(token), { cwd: "/app" });
+    const process = await container.exec(buildReplayArgv(token), { cwd: "/app/src" });
     const output = await process.output();
     const decoder = new TextDecoder();
     return summarizeReplayResult(

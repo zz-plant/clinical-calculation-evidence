@@ -1,5 +1,7 @@
 # Isolated edge replay
 
+Live demo: https://clinical-calculation-evidence-edge.kanavj.workers.dev
+
 The optional Cloudflare Worker in this repo runs `cce replay <token> --json` inside a network-isolated Python container. The browser inspector on the static site decodes and compares a token; this Worker executes the reference checker off the host and returns the verdict, expected vs candidate values, and digests.
 
 ## What runs where

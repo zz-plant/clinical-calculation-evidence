@@ -39,7 +39,7 @@
   },
   "vars": {
     "TURNSTILE_ACTION": "cce-replay",
-    "TURNSTILE_SITEKEY": "",
-    "TURNSTILE_HOSTNAMES": ""
+    "TURNSTILE_SITEKEY": "0x4AAAAAAHEklzXKXquVBL7p",
+    "TURNSTILE_HOSTNAMES": "clinical-calculation-evidence-edge.kanavj.workers.dev"
   }
 }
