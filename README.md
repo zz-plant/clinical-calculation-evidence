@@ -1,3 +1,5 @@
+![Clinical Calculation Evidence](assets/clinical-calculation-evidence-og-banner.svg)
+
 # Clinical Calculation Evidence (CCE)
 
 **A deterministic, replayable, provenance-bearing verdict format for clinical calculations.**
@@ -14,7 +16,7 @@
 
 CCE is the evidence layer that clinical calculators, AI evaluation harnesses, and FHIR pipelines can all emit and verify. It does not replace them.
 
-- **Language-independent format.** JSON Schema, canonical JSON, full 256-bit SHA-256 digests, stable reason codes, and conformance vectors runnable without Python or Blood.
+- **Language-independent format.** JSON Schema, canonical JSON, full 256-bit SHA-256 digests, stable reason codes, and conformance vectors runnable without the Python reference implementation.
 - **Unit-safe and exact.** UCUM-coded units, exact decimal arithmetic, explicit rounding policy, and domain bounds.
 - **Replayable failures.** A failed verdict carries a minimal, seed-replayable witness as a self-contained `cce1_...` token.
 - **Standards-aligned.** UCUM units, FHIR R4 `Provenance` and W3C PROV mappings, JSON Schema Draft 2020-12.
@@ -161,8 +163,8 @@ Or invoke it directly from the Inspect AI CLI via `inspect score --scorer clinic
 
 ## Provenance mappings
 
-- **FHIR R4 `Provenance`** — `cce provenance --record examples/record_bmi_wrong.json --format fhir`
-- **W3C PROV-JSON** — `cce provenance --record examples/record_bmi_wrong.json --format prov`
+- **FHIR R4 `Provenance`:** `cce provenance --record examples/record_bmi_wrong.json --format fhir`
+- **W3C PROV-JSON:** `cce provenance --record examples/record_bmi_wrong.json --format prov`
 
 Field-by-field mappings are in [`spec/mappings.md`](spec/mappings.md). No new unit syntax or provenance vocabulary is invented.
 

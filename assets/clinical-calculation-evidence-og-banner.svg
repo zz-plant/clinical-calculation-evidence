@@ -1,27 +1,46 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#F2EEE3"/>
-  <g stroke="#D9D3C4" stroke-width="1">
-    <path d="M0 96H1200M0 534H1200"/>
-    <path d="M64 0V630M1136 0V630"/>
-  </g>
-  <text x="72" y="70" font-family="Menlo, monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#5A5449">CLINICAL CALCULATION EVIDENCE · CCE/0.1</text>
-  <text x="68" y="214" font-family="Georgia, serif" font-size="68" font-weight="700" letter-spacing="-2" fill="#121513">Prove the number,</text>
-  <text x="68" y="270" font-family="Georgia, serif" font-size="68" font-weight="700" font-style="italic" letter-spacing="-2" fill="#D6422C">not just the formula.</text>
-  <text x="72" y="330" font-family="Georgia, serif" font-size="24" fill="#5A5449">Exact decimal arithmetic · UCUM units · cited rounding</text>
-  <text x="72" y="368" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#121513">16 CITED RULES · 128 CONFORMANCE VECTORS · FHIR R4 PROVENANCE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Clinical Calculation Evidence: Prove the number, not just the formula.">
+  <rect width="1280" height="640" fill="#e6ebe7"/>
+  <!-- Clinical form grid rules -->
+  <line x1="68" y1="0" x2="68" y2="640" stroke="#b8c6be" stroke-width="1"/>
+  <line x1="1212" y1="0" x2="1212" y2="640" stroke="#b8c6be" stroke-width="1"/>
+  <line x1="0" y1="96" x2="1280" y2="96" stroke="#b8c6be" stroke-width="1"/>
+  <line x1="0" y1="544" x2="1280" y2="544" stroke="#b8c6be" stroke-width="1"/>
+  <rect x="68" y="96" width="1144" height="3" fill="#0f1a17"/>
 
-  <rect x="784" y="120" width="348" height="300" rx="12" fill="#0A1412"/>
-  <rect x="784" y="120" width="348" height="300" rx="12" stroke="#121513" stroke-width="2"/>
-  <text x="808" y="160" font-family="Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#60ECC4">REPLAY WITNESS · cce1_</text>
-  <rect x="808" y="176" width="150" height="28" rx="14" fill="#D6422C"/>
-  <text x="883" y="195" text-anchor="middle" font-family="Menlo, monospace" font-size="13" font-weight="700" fill="#FFFFFF">FAIL · MISMATCH</text>
-  <text x="808" y="242" font-family="Menlo, monospace" font-size="14" fill="#F2EEE3">rule  bmi</text>
-  <text x="808" y="268" font-family="Menlo, monospace" font-size="13" fill="#F2EEE3">weight_kg / (height_cm / 100)^2</text>
-  <text x="808" y="310" font-family="Menlo, monospace" font-size="14" fill="#F2EEE3">expected   22.9 kg/m2</text>
-  <text x="808" y="336" font-family="Menlo, monospace" font-size="14" fill="#F2EEE3">candidate  25.0 kg/m2</text>
-  <text x="808" y="362" font-family="Menlo, monospace" font-size="14" fill="#D6422C">reason     value_mismatch</text>
-  <text x="808" y="398" font-family="Menlo, monospace" font-size="11" fill="#9A9488">round-half-even · 1 decimal place · WHO BMI</text>
+  <!-- Top kicker -->
+  <text x="88" y="62" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" font-weight="600" letter-spacing="2.4" fill="#52615b">CLINICAL CALCULATION EVIDENCE  ·  CCE/0.1</text>
+  <text x="1192" y="62" text-anchor="end" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="600" letter-spacing="1.8" fill="#0d6a59">EXACT DECIMAL  ·  UCUM</text>
 
-  <text x="72" y="586" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#5A5449">APACHE-2.0 · V0 DRAFT · NOT CLINICALLY VALIDATED · SYNTHETIC DATA ONLY</text>
-  <text x="1130" y="586" text-anchor="end" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#121513">github.com/zz-plant/clinical-calculation-evidence</text>
+  <!-- Main headline -->
+  <text x="88" y="224" font-family="Literata, Iowan Old Style, Georgia, serif" font-size="64" font-weight="700" letter-spacing="-2" fill="#0f1a17">Prove the number,</text>
+  <text x="88" y="296" font-family="Literata, Iowan Old Style, Georgia, serif" font-size="64" font-style="italic" font-weight="600" letter-spacing="-1.6" fill="#c33325">not just the formula.</text>
+
+  <!-- Subhead & metadata -->
+  <text x="88" y="368" font-family="Literata, Iowan Old Style, Georgia, serif" font-size="25" fill="#52615b">Exact decimal arithmetic · UCUM units · cited rounding</text>
+  <text x="88" y="416" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" letter-spacing="1.4" fill="#0f1a17">16 CITED RULES  ·  128 CONFORMANCE VECTORS  ·  FHIR R4 PROVENANCE</text>
+
+  <!-- CLI pill -->
+  <rect x="88" y="446" width="388" height="44" rx="4" fill="#f7f9f6" stroke="#b8c6be" stroke-width="1.2"/>
+  <text x="108" y="473" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="15" font-weight="600" fill="#0f1a17">cce vectors  ·  cce replay cce1_...</text>
+
+  <!-- Right dark terminal witness card -->
+  <rect x="820" y="138" width="372" height="352" rx="8" fill="#0b1714" stroke="#24352f" stroke-width="1.5"/>
+  <text x="848" y="176" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.6" fill="#9be6ca">REPLAY WITNESS  ·  cce1_</text>
+
+  <rect x="848" y="194" width="184" height="32" rx="4" fill="#c33325"/>
+  <text x="940" y="215" text-anchor="middle" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.2" fill="#ffffff">FAIL  ·  MISMATCH</text>
+
+  <text x="848" y="264" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="15" fill="#e9f1ec">rule bmi</text>
+  <text x="848" y="294" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" fill="#9be6ca">weight_kg / (height_cm / 100)^2</text>
+
+  <line x1="848" y1="322" x2="1164" y2="322" stroke="#24352f" stroke-width="1"/>
+
+  <text x="848" y="356" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14.5" fill="#9be6ca">expected   22.9 kg/m2</text>
+  <text x="848" y="384" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14.5" fill="#e9f1ec">candidate  25.0 kg/m2</text>
+  <text x="848" y="414" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" fill="#e36d5b">reason     value_mismatch</text>
+  <text x="848" y="456" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#7d968c">round-half-even · 1 dp · WHO BMI</text>
+
+  <!-- Bottom footer -->
+  <text x="88" y="596" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="600" letter-spacing="0.8" fill="#52615b">APACHE-2.0  ·  V0 DRAFT  ·  NOT CLINICALLY VALIDATED  ·  SYNTHETIC DATA ONLY</text>
+  <text x="1192" y="596" text-anchor="end" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#0f1a17">github.com/zz-plant/clinical-calculation-evidence</text>
 </svg>

@@ -19,9 +19,9 @@
   <p class="sub">A deterministic, replayable, provenance-bearing verdict format for clinical calculations. Exact decimal arithmetic, UCUM units, cited rounding, and self-contained replay tokens.</p>
   <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
   <div class="buttons">
-    <a class="btn" href="https://github.com/zz-plant/clinical-calculation-evidence">View on GitHub</a>
-    <a class="btn alt" href="replay/">Inspect a token</a>
-    <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence/releases/tag/v0.1.2">Release v0.1.2</a>
+    <a class="btn" href="replay/">Inspect a token</a>
+    <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence">View on GitHub</a>
+    <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence/releases">Releases</a>
     <a class="btn alt" href="https://zz-plant.github.io/tear-health/">Companion: tear-health</a>
   </div>
   <p class="note">CCE is a v0 draft. It is not medical advice, not a medical device, not clinical decision support, and not clinically validated. Rules are unreviewed until clinician sign-off is recorded.</p>
@@ -40,7 +40,8 @@
 <span class="c">$</span> .venv/bin/cce compat       <span class="c"># shared contract fixtures</span></pre>
 
   <h2>Grade model calculations</h2>
-  <pre>pip install "clinical-calculation-evidence[inspect]"
+  <pre><span class="c"># from source or signed release wheel (PyPI publishing pending)</span>
+pip install -e ".[inspect]"
 <span class="c"># sample metadata: {"rule_id": "bmi", "inputs": [...]}</span>
 from cce.inspect_scorer import cce_scorer</pre>
 

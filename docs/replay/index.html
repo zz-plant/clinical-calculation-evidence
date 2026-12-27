@@ -29,8 +29,8 @@
   <div id="result" class="card hidden" aria-live="polite"></div>
 
   <h2 class="section">Re-execute locally</h2>
-  <pre>pip install clinical-calculation-evidence
-<span class="c">$</span> cce replay &lt;token&gt;
+  <pre><span class="c"># install from source (./scripts/bootstrap.sh) or signed release wheel (PyPI pending)</span>
+<span class="c">$</span> .venv/bin/cce replay &lt;token&gt;
 
 <span class="c"># or run the full conformance suite</span>
 cce vectors
@@ -140,15 +140,25 @@ async function renderResult(payload, token) {
       <dt>Token digest match</dt><dd>${digestOk === null ? "rule not in bundled manifest" : digestOk ? "yes" : "no — token was produced for a different rule version"}</dd>
     </dl>
     <h2 class="section" style="font-size:20px;margin-top:24px">Re-execute locally</h2>
-    <pre><span class="c">$</span> pip install clinical-calculation-evidence
-<span class="c">$</span> cce replay ${escapeHtml(token)}</pre>
-    <div class="row"><button class="alt" type="button" id="copy-token">Copy token</button><span id="copy-status" class="kicker"></span></div>
+    <pre><span class="c">$</span> .venv/bin/cce replay ${escapeHtml(token)}</pre>
+    <div class="row"><button class="alt" type="button" id="copy-token">Copy token</button><button class="alt" type="button" id="copy-link">Copy shareable link</button><span id="copy-status" class="kicker"></span></div>
   `;
   const copy = $("copy-token");
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(token);
-      $("copy-status").textContent = "copied";
+      $("copy-status").textContent = "copied token";
+    } catch {
+      $("copy-status").textContent = "copy failed";
+    }
+  });
+  const copyLink = $("copy-link");
+  copyLink.addEventListener("click", async () => {
+    try {
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set("t", token);
+      await navigator.clipboard.writeText(shareUrl.toString());
+      $("copy-status").textContent = "copied link";
     } catch {
       $("copy-status").textContent = "copy failed";
     }
@@ -170,6 +180,9 @@ async function inspect() {
   statusEl.textContent = "decoding…";
   try {
     const payload = decodeToken(token);
+    const url = new URL(window.location.href);
+    url.searchParams.set("t", token);
+    window.history.replaceState({}, "", url);
     await renderResult(payload, token);
     statusEl.textContent = "";
   } catch (error) {
