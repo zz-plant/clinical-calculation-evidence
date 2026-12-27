@@ -20,6 +20,12 @@ Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and v
 
 **Gated on clinical review:** the 16 reference rules are unreviewed clinical content until clinician sign-off is recorded ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). They demonstrate the format, not validated clinical guidance.
 
+## What it solves
+
+A model or calculator can return `25.0 kg/m2` where the cited BMI rule gives `22.9`, and an answer log cannot show which input, rule version, unit, or rounding step went wrong. Evaluators need to replay the failure; clinicians and auditors need the cited rule and rounding policy attached; FHIR pipelines need provenance. Without a shared format, every calculator, benchmark, and eval harness invents its own scoring and failures cannot be compared across tools.
+
+CCE binds the case, candidate answer, rule version, exact decimal result, UCUM units, rounding policy, verdict, witness, and digests into one record. Failing cases carry a `cce1_` token that replays offline. Rebuilding it means matching the exact arithmetic, UCUM subset, canonical JSON digests, 128 language-independent vectors, witness replay, and provenance mappings across languages.
+
 - **Language-independent format.** JSON Schema, canonical JSON, full 256-bit SHA-256 digests, stable reason codes, and conformance vectors runnable without the Python reference implementation.
 - **Unit-safe and exact.** UCUM-coded units, exact decimal arithmetic, explicit rounding policy, and domain bounds.
 - **Replayable failures.** A failed verdict carries a minimal, seed-replayable witness as a self-contained `cce1_...` token.
@@ -172,7 +178,15 @@ Or invoke it directly from the Inspect AI CLI via `inspect score --scorer clinic
 
 Field-by-field mappings are in [`spec/mappings.md`](spec/mappings.md). No new unit syntax or provenance vocabulary is invented.
 
-## Companion layer: stateful workflow verification
+## Where it fits: stateful workflow verification
+
+| Layer | Role |
+| --- | --- |
+| Calculator or model | Clinical calculator, LLM, or FHIR pipeline returns a candidate answer |
+| CCE | Rule digest, exact decimal and UCUM, verdict, witness, `cce1_` record |
+| Evidence consumers | Inspect AI score, FHIR R4 Provenance, W3C PROV, CI and audit logs |
+| tear-health | Stateful workflow around the calculation: `HC-01`..`HC-10`, guard intercepts, sealed receipts |
+| Not replaced | Calculator logic, EHR or FHIR server, LLM runtime, eval harness |
 
 CCE proves the calculation and its provenance: exact decimal math, UCUM units, domain bounds, rounding policies, `cce1_` replay tokens, and FHIR R4 `Provenance`. `tear-health` (`zz-plant/tear-health`) proves the stateful workflow around it: ten stateful failures (`HC-01` through `HC-10`) including mid-flight consent revocation, stale pathology addenda, unlicensed order authority, hold-state leakage, out-of-order HIE allergies, silent chart coercion, cross-patient context bleed, pediatric unit swaps, discharge med-rec conflicts, and prior-auth drift. For example, `HC-06` blocks an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs.
 

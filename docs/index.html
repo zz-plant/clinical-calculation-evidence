@@ -64,6 +64,41 @@
     </div>
   </div>
 
+  <section class="brief" aria-labelledby="brief-title">
+    <div class="kicker">The short version</div>
+    <h2 id="brief-title">A model can return the wrong number and leave no evidence of why.</h2>
+    <dl class="brief-grid">
+      <div>
+        <dt>What it is</dt>
+        <dd>A deterministic verdict format for clinical calculations. A record binds the case, candidate answer, cited rule version, exact decimal result, UCUM units, rounding policy, verdict, witness, and digests; failing cases carry a <code>cce1_</code> token that replays offline.</dd>
+      </div>
+      <div>
+        <dt>The problem</dt>
+        <dd>Clinical calculations fail in ways a final answer hides: a wrong unit, a rounded intermediate, a stale rule, or a formula that does not match its citation. A model can return <code>25.0 kg/m2</code> where the cited BMI rule gives <code>22.9</code>, and an answer log cannot show which input, rule, or rounding step went wrong.</dd>
+      </div>
+      <div>
+        <dt>Why it matters</dt>
+        <dd>Evaluators need to grade the calculation and replay the failure. Clinicians and auditors need the cited rule and rounding policy attached. FHIR pipelines need provenance. Without a shared format, every calculator, benchmark, and eval harness invents its own scoring and failures cannot be compared across tools. The format and 128 vectors are usable today; the 16 reference rules remain unreviewed clinical content.</dd>
+      </div>
+      <div>
+        <dt>Why it is hard to replace</dt>
+        <dd>The format combines exact decimal arithmetic (transcendentals at 50 digits, rounded once), a checked UCUM subset, cited rounding policies, canonical JSON with full SHA-256 digests, 128 language-independent vectors across 16 suites, <code>cce1_</code> witness replay, Inspect AI scoring, and FHIR R4 / W3C PROV mappings. A replacement has to reproduce the arithmetic, digests, and replay semantics across languages and keep the shared RunManifest/DiffReceipt contract with tear-health.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="stack-section" aria-labelledby="stack-title">
+    <h2 id="stack-title" class="section">Where it fits</h2>
+    <div class="stack">
+      <div class="layer"><span class="layer-label">Calculator or model</span><span class="layer-body">Clinical calculator, LLM, or FHIR pipeline returns a candidate answer</span></div>
+      <div class="layer accent"><span class="layer-label">CCE</span><span class="layer-body">Rule digest · exact decimal and UCUM · verdict · witness · <code>cce1_</code> record</span></div>
+      <div class="layer"><span class="layer-label">Evidence consumers</span><span class="layer-body">Inspect AI score · FHIR R4 Provenance · W3C PROV · CI and audit logs</span></div>
+      <div class="layer"><span class="layer-label">tear-health</span><span class="layer-body">Stateful workflow around the calculation: HC-01..HC-10, guard intercepts, sealed receipts</span></div>
+      <div class="layer"><span class="layer-label">Not replaced</span><span class="layer-body">Calculator logic, EHR or FHIR server, LLM runtime, eval harness</span></div>
+    </div>
+    <p class="artifact-foot">CCE proves the calculation and its provenance. tear-health proves the stateful workflow around it. A calculator, agent runtime, or eval harness can emit and consume CCE records without changing its core contract.</p>
+  </section>
+
   <section class="use-cases" aria-labelledby="use-cases-title">
     <h2 id="use-cases-title" class="section">Use it when</h2>
     <div class="paths">
