@@ -9,6 +9,15 @@ cce vectors            # against the Python reference implementation
 cce vectors --json     # machine-readable result
 ```
 
+A small TypeScript (Node.js) runner is also available:
+
+```sh
+node scripts/run_vectors.ts            # from the repo root
+node scripts/run_vectors.ts --json     # machine-readable result
+```
+
+It reproduces rule digests from `rules/manifest.json`, runs every suite/case, and reports pass/fail with no Python dependency.
+
 The Python runner also checks that each suite's `rule_digest` and `rule_version` match the current rule specification, and that every expected witness replays to the same verdict status.
 
 ## Format
