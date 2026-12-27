@@ -26,11 +26,24 @@ A model or calculator can return `25.0 kg/m2` where the cited BMI rule gives `22
 
 CCE binds the case, candidate answer, rule version, exact decimal result, UCUM units, rounding policy, verdict, witness, and digests into one record. Failing cases carry a `cce1_` token that replays offline. Rebuilding it means matching the exact arithmetic, UCUM subset, canonical JSON digests, 128 language-independent vectors, witness replay, and provenance mappings across languages.
 
-- **Language-independent format.** JSON Schema, canonical JSON, full 256-bit SHA-256 digests, stable reason codes, and conformance vectors runnable without the Python reference implementation.
-- **Unit-safe and exact.** UCUM-coded units, exact decimal arithmetic, explicit rounding policy, and domain bounds.
-- **Replayable failures.** A failed verdict carries a minimal, seed-replayable witness as a self-contained `cce1_...` token.
-- **Standards-aligned.** UCUM units, FHIR R4 `Provenance` and W3C PROV mappings, JSON Schema Draft 2020-12.
-- **Works alongside existing tools.** Emit CCE records from calculators (e.g., OathMCP-style tools), score LLM outputs with Inspect AI, or map records into FHIR provenance.
+## Where it fits
+
+| Layer | Role |
+| --- | --- |
+| The calculator or model | A clinical calculator, LLM, or FHIR pipeline returns a candidate answer |
+| CCE | Rule digest, exact decimal and unit checks, verdict, witness, and a `cce1_` record |
+| Who reads it | Inspect AI scores, FHIR R4 provenance, W3C PROV, CI checks, and audit logs |
+| tear-health | The stateful workflow around the calculation: `HC-01`..`HC-10`, guard intercepts, sealed receipts |
+| Not replaced | Calculator logic, EHR or FHIR server, LLM runtime, eval harness |
+
+CCE checks the calculation and where it came from. tear-health checks what happens across the tool calls around it. A calculator, agent runtime, or eval harness can emit and consume CCE records without changing its core contract.
+
+## Use it when
+
+- **You evaluate model calculations:** score answers with the Inspect AI scorer and attach the verdict, witness, and provenance to `Score.metadata`.
+- **You need to explain a wrong result:** decode a `cce1_` token to see inputs, expected and candidate outputs, rule digest, and witness kind.
+- **You emit FHIR provenance:** map a verdict record to FHIR R4 `Provenance` or W3C PROV without inventing new vocabulary.
+- **You implement a calculator or evaluator:** run the 128 language-independent vectors across 16 rule suites to check conformance.
 
 ## Inspect a replay token
 
@@ -178,17 +191,9 @@ Or invoke it directly from the Inspect AI CLI via `inspect score --scorer clinic
 
 Field-by-field mappings are in [`spec/mappings.md`](spec/mappings.md). No new unit syntax or provenance vocabulary is invented.
 
-## Where it fits: stateful workflow verification
+## Companion: stateful workflow verification
 
-| Layer | Role |
-| --- | --- |
-| Calculator or model | Clinical calculator, LLM, or FHIR pipeline returns a candidate answer |
-| CCE | Rule digest, exact decimal and UCUM, verdict, witness, `cce1_` record |
-| Evidence consumers | Inspect AI score, FHIR R4 Provenance, W3C PROV, CI and audit logs |
-| tear-health | Stateful workflow around the calculation: `HC-01`..`HC-10`, guard intercepts, sealed receipts |
-| Not replaced | Calculator logic, EHR or FHIR server, LLM runtime, eval harness |
-
-CCE proves the calculation and its provenance: exact decimal math, UCUM units, domain bounds, rounding policies, `cce1_` replay tokens, and FHIR R4 `Provenance`. `tear-health` (`zz-plant/tear-health`) proves the stateful workflow around it: ten stateful failures (`HC-01` through `HC-10`) including mid-flight consent revocation, stale pathology addenda, unlicensed order authority, hold-state leakage, out-of-order HIE allergies, silent chart coercion, cross-patient context bleed, pediatric unit swaps, discharge med-rec conflicts, and prior-auth drift. For example, `HC-06` blocks an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs.
+For the stateful workflow around the calculation, see [tear-health](https://github.com/zz-plant/tear-health): ten stateful checks (`HC-01` through `HC-10`) with synthetic FHIR R4 bundles, guard intercepts, sealed receipts, and `tpbt2_` replay. For example, `HC-06` blocks an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs.
 
 ## Status and safety
 
