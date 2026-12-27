@@ -3,9 +3,18 @@
 from __future__ import annotations
 
 import hashlib
+from importlib.metadata import PackageNotFoundError, version as package_version
 from pathlib import Path
 
-VERSION = "0.1.0"
+
+def _version() -> str:
+    try:
+        return package_version("clinical-calculation-evidence")
+    except PackageNotFoundError:  # running from a source tree without install metadata
+        return "0.1.0"
+
+
+VERSION = _version()
 SCHEMA_VERSION = "cce/0.1"
 
 # Files that define checker behaviour. Their contents, not timestamps or
