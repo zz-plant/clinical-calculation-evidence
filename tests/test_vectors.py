@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_all_vectors_pass():
     result = run_all_vectors(ROOT / "vectors")
     assert result["status"] == "pass", result
-    assert result["suites"] == 12
-    assert result["cases"] >= 100
+    assert result["suites"] == 16
+    assert result["cases"] >= 125
     assert result["failures"] == 0
 
 

@@ -1,0 +1,240 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "corrected_anion_gap",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:02157165a7143b35049f2ecf9e9f116a3684d81d221988689406fb1e24b84cb6",
+  "cases": [
+    {
+      "case_id": "cag-normal-albumin",
+      "description": "Albumin 4.0 g/dL leaves gap unchanged",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        },
+        {
+          "name": "albumin",
+          "value": "4.0",
+          "unit": "g/dL"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "corrected_anion_gap",
+            "value": "12.0",
+            "unit": "meq/L"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cag-hypoalbuminemia",
+      "description": "Albumin 2.0 g/dL adds 5.0 meq/L",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        },
+        {
+          "name": "albumin",
+          "value": "2.0",
+          "unit": "g/dL"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "corrected_anion_gap",
+            "value": "17.0",
+            "unit": "meq/L"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cag-mg-dl-albumin",
+      "description": "Albumin supplied in mg/dL converts exactly",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        },
+        {
+          "name": "albumin",
+          "value": "2000",
+          "unit": "mg/dL"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "corrected_anion_gap",
+            "value": "17.0",
+            "unit": "meq/L"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cag-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        },
+        {
+          "name": "albumin",
+          "value": "2.0",
+          "unit": "g/dL"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "corrected_anion_gap",
+            "value": "17.0",
+            "unit": "meq/L"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "cag-fail-uncorrected",
+      "description": "Candidate forgets albumin correction",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        },
+        {
+          "name": "albumin",
+          "value": "2.0",
+          "unit": "g/dL"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "corrected_anion_gap",
+            "value": "12.0",
+            "unit": "meq/L"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "cag-out-of-domain",
+      "description": "Albumin below domain minimum",
+      "inputs": [
+        {
+          "name": "sodium",
+          "value": "140",
+          "unit": "meq/L"
+        },
+        {
+          "name": "chloride",
+          "value": "104",
+          "unit": "meq/L"
+        },
+        {
+          "name": "bicarbonate",
+          "value": "24",
+          "unit": "meq/L"
+        },
+        {
+          "name": "albumin",
+          "value": "0.1",
+          "unit": "g/dL"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

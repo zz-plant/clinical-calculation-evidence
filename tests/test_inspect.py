@@ -83,3 +83,13 @@ def test_inspect_scorer_with_real_inspect_ai():
     assert result2.value == 0.0
     assert result2.metadata["status"] == "fail"
     assert result2.metadata["witness"]["replay_token"].startswith("cce1_")
+
+
+def test_inspect_registry_module_and_packaged_scorer():
+    import cce._registry as registry
+    import cce.inspect_scorer as packaged
+
+    assert packaged.score_calculation is cce_scorer.score_calculation
+    if packaged._HAS_INSPECT:
+        assert "cce_scorer" in registry.__all__
+        assert registry.cce_scorer is packaged.cce_scorer

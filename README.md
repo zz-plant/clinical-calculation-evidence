@@ -6,7 +6,7 @@
 [![license](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![status](https://img.shields.io/badge/status-v0%20draft-orange)](#status-and-safety)
 
-> **Status and safety:** CCE is a v0 draft (`cce/0.1`) and is **not medical advice, not a medical device, and not clinically validated**. The reference rules are a technical demonstration of the evidence format. Every rule must be reviewed by a qualified clinician before any clinical use. Do not use CCE with real patient data until you have completed your own privacy, security, and regulatory review.
+> **Status and safety:** CCE is a v0 draft (`cce/0.1`) and is **not medical advice, not a medical device, and not clinically validated**. The reference rules are a technical demonstration of the evidence format. Under the FDA Clinical Decision Support Software Final Guidance (re-issued Jan. 29, 2026, Docket `FDA-2017-D-6569`), CCE is an evaluation and provenance evidence layer rather than clinical decision support software; any team deploying clinical rules in patient care must independently complete clinical review, non-device CDS assessment, and privacy/security review.
 
 CCE is the evidence layer that clinical calculators, AI evaluation harnesses, and FHIR pipelines can all emit and verify. It does not replace them.
 
@@ -22,7 +22,7 @@ CCE is the evidence layer that clinical calculators, AI evaluation harnesses, an
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 
-cce vectors                       # run 101 conformance vectors across 12 rules
+cce vectors                       # run 128 conformance vectors across 16 rules
 cce self-check                    # vectors + seeded property tests
 pytest                            # full test suite
 
@@ -41,8 +41,8 @@ The `verify` command exits `0` for `pass`, `1` for `fail`, `2` for `invalid`, an
 | [`spec/spec.md`](spec/spec.md) | Normative specification: artifacts, digests, units, evaluation, witnesses, replay tokens |
 | [`spec/mappings.md`](spec/mappings.md) | UCUM subset, FHIR Provenance, W3C PROV, and JSON Schema mappings |
 | [`spec/adopting.md`](spec/adopting.md) | How calculators, eval harnesses, benchmarks, and FHIR tools can adopt CCE |
-| [`rules/README.md`](rules/README.md) | The 12 reference rules, citations, domains, rounding policies |
-| [`vectors/`](vectors/) | 101 language-independent conformance vectors in 12 suites |
+| [`rules/README.md`](rules/README.md) | The 16 reference rules, citations, domains, rounding policies |
+| [`vectors/`](vectors/) | 128 language-independent conformance vectors in 16 suites |
 | [`src/cce/`](src/cce/) | Python reference implementation (exact decimal math, engine, replay, fuzz/shrink, provenance) |
 | [`integrations/inspect_ai/`](integrations/inspect_ai/) | Inspect AI scorer and example task |
 | [`examples/`](examples/) | End-to-end case, candidate, record, witness, FHIR, and PROV examples |
@@ -87,7 +87,7 @@ The `provenance` block answers: **which case, which candidate, which rule versio
 
 ## Reference rules
 
-Twelve cited rules cover anthropometrics, renal function, electrolytes, respiratory and cardiac calculations, risk scores, and one weight-based loading dose. Each declares exact inputs with UCUM units and inclusive domains, an explicit rounding policy, its citation, and its digest.
+Sixteen cited rules cover anthropometrics, renal function, electrolytes (including Figge albumin-corrected anion gap and Payne corrected calcium), respiratory and cardiac calculations (both Bazett and Fridericia QTc), risk scores, and weight-based dosing (vancomycin loading dose and capped pediatric mg/kg dosing). Each declares exact inputs with UCUM units and inclusive domains, an explicit rounding policy, its citation, and its digest.
 
 | Rule | Output | Citation |
 | --- | --- | --- |
@@ -103,6 +103,10 @@ Twelve cited rules cover anthropometrics, renal function, electrolytes, respirat
 | `cha2ds2_vasc` | score, integer | Lip et al. 2010 |
 | `wells_dvt` | score, integer | Wells et al. 2003 |
 | `vancomycin_loading_dose` | mg, 0 dp, half-even | Rybak et al. 2020 |
+| `qtc_fridericia` | ms, 1 dp, half-even | Fridericia 1920 |
+| `corrected_anion_gap` | meq/L, 1 dp, half-even | Figge et al. 1998 |
+| `corrected_calcium` | mg/dL, 1 dp, half-even | Payne et al. 1973 |
+| `pediatric_mg_kg_dose` | mg, 0 dp, half-even | Lexicomp / AAP |
 
 The full specification, domain bounds, and rounding rationale are in [`rules/README.md`](rules/README.md). Rounding is a declared **house policy** where the cited source does not specify one; that distinction is part of each rule's metadata.
 
@@ -117,13 +121,15 @@ The full specification, domain bounds, and rounding rationale are in [`rules/REA
 
 ## Inspect AI integration
 
+CCE registers an `inspect_ai` package entry point (`cce._registry`) when installed with `pip install -e ".[inspect]"`:
+
 ```python
-from cce_scorer import cce_scorer
+from cce.inspect_scorer import cce_scorer
 
 Task(dataset=samples, solver=[generate()], scorer=cce_scorer())
 ```
 
-The scorer grades model JSON output against the CCE rule core and attaches the verdict, witness, and provenance to `Score.metadata`. See [`integrations/inspect_ai/README.md`](integrations/inspect_ai/README.md).
+Or invoke it directly from the Inspect AI CLI via `inspect score --scorer clinical_calculation_evidence/cce_scorer`, or run the bundled 32-case MedCalc-style slice across all 16 rules (`inspect eval integrations/inspect_ai/medcalc_slice.py --model <provider/model>`, or `python3 integrations/inspect_ai/medcalc_slice.py` offline). The scorer grades model JSON output against the CCE rule core and attaches the verdict, witness, and provenance to `Score.metadata`. See [`integrations/inspect_ai/README.md`](integrations/inspect_ai/README.md).
 
 ## Provenance mappings
 
@@ -131,6 +137,10 @@ The scorer grades model JSON output against the CCE rule core and attaches the v
 - **W3C PROV-JSON** — `cce provenance --record examples/record_bmi_wrong.json --format prov`
 
 Field-by-field mappings are in [`spec/mappings.md`](spec/mappings.md). No new unit syntax or provenance vocabulary is invented.
+
+## Companion layer: stateful workflow verification
+
+CCE verifies **computational correctness** (exact decimal math, UCUM units, domain bounds, rounding policies, `cce1_` replay tokens, and FHIR R4 `Provenance`). For the complementary **stateful workflow boundary** layer, see `tear-health` (`zz-plant/tear-health`), built on `@anomaly/tear`: it tests mid-flight consent revocation (`HC-01`), stale pathology addenda (`HC-02`), unlicensed order authority (`HC-03`), hold-state leakage (`HC-04`), out-of-order HIE allergies (`HC-05`), and silent chart coercion (`HC-06`, such as blocking an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs).
 
 ## Non-goals
 

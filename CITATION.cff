@@ -7,7 +7,8 @@ version: 0.1.0
 license: Apache-2.0
 date-released: 2026-12-26
 authors:
-  - name: "CCE Contributors"
+  - family-names: "Jain"
+    given-names: "Kanav"
 repository-code: "https://github.com/clinical-calculation-evidence/clinical-calculation-evidence"
 keywords:
   - clinical calculations

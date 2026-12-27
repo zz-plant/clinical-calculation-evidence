@@ -1,6 +1,6 @@
 # Reference rules
 
-The reference core contains 12 cited rules. Each rule is defined declaratively in [`src/cce/rules.py`](../src/cce/rules.py) and its digest is computed from that specification, not from source text.
+The reference core contains 16 cited rules. Each rule is defined declaratively in [`src/cce/rules.py`](../src/cce/rules.py) and its digest is computed from that specification, not from source text.
 
 > **Clinical review required.** These rules demonstrate the evidence format. They are not medical advice and have not been reviewed or cleared for clinical use. Several formulas have known limitations (e.g., Bazett overcorrects at high heart rates; Cockcroft-Gault uses actual weight and is not indexed to body surface area; CKD-EPI 2021 is for adults). Confirm the right rule, units, and rounding for your setting with a qualified clinician.
 
@@ -24,8 +24,22 @@ All v0 rules use **round-half-even** at the declared precision, applied once at 
 | `cha2ds2_vasc` | `age_years` a 18–120; `sex`; `chf`, `hypertension`, `diabetes`, `stroke_tia_thromboembolism`, `vascular_disease` booleans | `score` 1, integer | Lip GYH, et al. *Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation…* Chest. 2010;137(2):263-272. doi:10.1378/chest.09-1584 |
 | `wells_dvt` | 10 boolean criteria (9 × +1; alternative diagnosis −2) | `score` 1, integer | Wells PS, et al. *Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis.* N Engl J Med. 2003;349(13):1227-1235. doi:10.1056/NEJMoa023153 |
 | `vancomycin_loading_dose` | `weight_kg` kg 20–300 | `dose` mg, 0 dp (25 mg/kg, max 3000 mg) | Rybak MJ, et al. *Therapeutic monitoring of vancomycin for serious MRSA infections…* Am J Health Syst Pharm. 2020;77(11):835-864. doi:10.1093/ajhp/zxaa036 |
+| `qtc_fridericia` | `qt` ms 200–700; `heart_rate` /min 20–250 | `qtc` ms, 1 dp | Fridericia LS. *Die Systolendauer im Elektrokardiogramm…* Acta Med Scand. 1920;53:469-486. doi:10.1111/j.0954-6820.1920.tb18266.x |
+| `corrected_anion_gap` | `sodium`, `chloride`, `bicarbonate` meq/L; `albumin` g/dL 0.5–6.5 | `corrected_anion_gap` meq/L, 1 dp | Figge J, et al. *Anion gap and hypoalbuminemia.* Crit Care Med. 1998;26(11):1807-1810. doi:10.1097/00003246-199811000-00019 |
+| `corrected_calcium` | `calcium` mg/dL 3.0–20.0; `albumin` g/dL 0.5–6.5 | `corrected_calcium` mg/dL, 1 dp | Payne RB, et al. *Interpretation of serum calcium in patients with abnormal serum proteins.* BMJ. 1973;4(5893):643-646. doi:10.1136/bmj.4.5893.643 |
+| `pediatric_mg_kg_dose` | `weight_kg` kg 2.0–120.0; `dose_per_kg` mg/kg 0.1–100.0; `max_single_dose` mg 1.0–4000.0 | `dose` mg, 0 dp | Taketomo CK, et al. *Pediatric & Neonatal Dosage Handbook* (Lexicomp / AAP weight-based convention) |
 
 Machine-readable specs and digests: `cce list-rules --json` and `cce show-rule RULE --json`.
+
+## Clinical informatics disclosures
+
+These five scope notes document known clinical conventions that institutions frequently customize beyond the bare published equations:
+
+1. **Cockcroft-Gault weight basis, SCr floor, and Devine height bound:** `cockcroft_gault` uses actual body weight (`weight_kg`) with no serum creatinine floor or rounding. Clinical pharmacy protocols often substitute ideal or adjusted body weight in obesity, or apply a creatinine floor in elderly or sarcopenic patients. `ideal_body_weight_devine` enforces `height_in >= 60` (`152.4 cm`), rejecting shorter heights where the Devine linear equation breaks down.
+2. **Vancomycin loading dose vs. maintenance dosing:** `vancomycin_loading_dose` models only the 2020 ASHP/IDSA/PIDS/SIDP single loading dose (`25 mg/kg`, capped at `3000 mg`). Maintenance regimens require AUC/MIC-guided Bayesian or two-level pharmacokinetic monitoring rather than weight-only scaling.
+3. **QTc Bazett heart-rate limits:** `qtc_bazett` implements Bazett's formula across its declared domain, but Bazett overcorrects above 100 bpm and undercorrects below 60 bpm. Fridericia (`QT / RR^(1/3)`) is generally preferred outside 60-100 bpm.
+4. **eGFR steady-state assumption and risk-score updates:** `egfr_ckd_epi_2021` assumes steady-state serum creatinine in adults and is invalid in acute kidney injury; KDIGO 2024 guidelines recommend combined `eGFRcr-cys` when accuracy affects clinical decisions. `cha2ds2_vasc` implements the 2010 Lip et al. sex-inclusive score; note that 2024 ESC guidelines introduced the sex-agnostic `CHA2DS2-VA` variant.
+5. **Anion gap albumin correction and Wells DVT stratification:** `anion_gap` computes the uncorrected gap (`Na - Cl - HCO3`); in hypoalbuminemia, clinicians commonly apply the Figge correction (`+ 2.5 * (4.0 - albumin_g_dL)`). `wells_dvt` emits the raw integer score; confirm whether your protocol maps it to 2-level (`< 2` unlikely / `>= 2` likely) or 3-level (`<= 0` low / `1-2` moderate / `>= 3` high) stratification.
 
 ## Adding or changing a rule
 

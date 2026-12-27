@@ -94,13 +94,19 @@ def to_fhir_provenance(record: dict, recorded: str | None = None) -> dict:
                 "type": {
                     "coding": [
                         {
+                            "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                            "code": "verifier",
+                            "display": "Verifier",
+                        },
+                        {
                             "system": "urn:cce:agent",
                             "code": "checker",
                             "display": "CCE reference checker",
-                        }
+                        },
                     ]
                 },
                 "who": {
+                    "type": "Device",
                     "display": f"{checker.get('name', 'cce-reference')} {checker.get('version', '')}".strip(),
                     "identifier": {
                         "system": "urn:cce:toolchain",

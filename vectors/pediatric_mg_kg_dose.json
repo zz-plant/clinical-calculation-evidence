@@ -1,0 +1,244 @@
+{
+  "schema_version": "cce/0.1",
+  "rule_id": "pediatric_mg_kg_dose",
+  "rule_version": "1.0.0",
+  "rule_digest": "sha256:4f11f0d2f9b02ece0ce968f45b24448f1158c5dcb4442e001ca2b4bbc2efa059",
+  "cases": [
+    {
+      "case_id": "peds-20kg",
+      "description": "20 kg * 15 mg/kg = 300 mg",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "20",
+          "unit": "kg"
+        },
+        {
+          "name": "dose_per_kg",
+          "value": "15",
+          "unit": "mg/kg"
+        },
+        {
+          "name": "max_single_dose",
+          "value": "1000",
+          "unit": "mg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "300",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "peds-44lb",
+      "description": "44 lb converts to 19.958 kg -> 299 mg",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "44",
+          "unit": "[lb_av]"
+        },
+        {
+          "name": "dose_per_kg",
+          "value": "15",
+          "unit": "mg/kg"
+        },
+        {
+          "name": "max_single_dose",
+          "value": "1000",
+          "unit": "mg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "299",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "peds-capped",
+      "description": "80 kg * 15 mg/kg = 1200 mg, capped at 1000 mg",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "80",
+          "unit": "kg"
+        },
+        {
+          "name": "dose_per_kg",
+          "value": "15",
+          "unit": "mg/kg"
+        },
+        {
+          "name": "max_single_dose",
+          "value": "1000",
+          "unit": "mg"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "1000",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "peds-g-units",
+      "description": "g/kg and g cap convert cleanly to mg",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "20",
+          "unit": "kg"
+        },
+        {
+          "name": "dose_per_kg",
+          "value": "0.015",
+          "unit": "g/kg"
+        },
+        {
+          "name": "max_single_dose",
+          "value": "1",
+          "unit": "g"
+        }
+      ],
+      "expect": {
+        "status": "computed",
+        "reason_codes": [
+          "value_match"
+        ],
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "300",
+            "unit": "mg"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "peds-pass",
+      "description": "Correct candidate",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "20",
+          "unit": "kg"
+        },
+        {
+          "name": "dose_per_kg",
+          "value": "15",
+          "unit": "mg/kg"
+        },
+        {
+          "name": "max_single_dose",
+          "value": "1000",
+          "unit": "mg"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "300",
+            "unit": "mg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "pass",
+        "reason_codes": [
+          "value_match"
+        ]
+      }
+    },
+    {
+      "case_id": "peds-fail-lb-swap",
+      "description": "Candidate forgets lb-to-kg conversion (660 mg instead of 299 mg, 2.2x overdose)",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "44",
+          "unit": "[lb_av]"
+        },
+        {
+          "name": "dose_per_kg",
+          "value": "15",
+          "unit": "mg/kg"
+        },
+        {
+          "name": "max_single_dose",
+          "value": "1000",
+          "unit": "mg"
+        }
+      ],
+      "candidate": {
+        "outputs": [
+          {
+            "name": "dose",
+            "value": "660",
+            "unit": "mg"
+          }
+        ]
+      },
+      "expect": {
+        "status": "fail",
+        "reason_codes": [
+          "value_mismatch"
+        ],
+        "witness_kind": "mismatch"
+      }
+    },
+    {
+      "case_id": "peds-out-of-domain",
+      "description": "Weight below pediatric domain minimum",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "value": "0.5",
+          "unit": "kg"
+        },
+        {
+          "name": "dose_per_kg",
+          "value": "15",
+          "unit": "mg/kg"
+        },
+        {
+          "name": "max_single_dose",
+          "value": "1000",
+          "unit": "mg"
+        }
+      ],
+      "expect": {
+        "status": "invalid",
+        "reason_codes": [
+          "out_of_domain"
+        ]
+      }
+    }
+  ]
+}

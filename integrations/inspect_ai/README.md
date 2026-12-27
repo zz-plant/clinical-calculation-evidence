@@ -56,4 +56,7 @@ Expected model output:
 On failure, `Score.metadata["witness"]` carries a replayable `cce1_...` token
 that can be re-executed with `cce replay TOKEN`.
 
-See `example_task.py` for a runnable three-sample task.
+See `example_task.py` for a runnable three-sample task, or `medcalc_slice.py`
+for a 32-case MedCalc-style slice covering all 16 CCE rules (runnable via
+`inspect eval integrations/inspect_ai/medcalc_slice.py --model <provider/model>`
+or offline via `python3 integrations/inspect_ai/medcalc_slice.py`).

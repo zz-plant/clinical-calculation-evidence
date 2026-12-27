@@ -9,7 +9,7 @@ description = "Clinical Calculation Evidence (CCE): a deterministic, replayable,
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
-authors = [{ name = "CCE Contributors" }]
+authors = [{ name = "Kanav Jain" }]
 keywords = ["clinical", "health-ai", "evidence", "ucum", "reproducibility", "fhir", "provenance"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -29,6 +29,9 @@ inspect = ["inspect-ai>=0.3"]
 
 [project.scripts]
 cce = "cce.cli:main"
+
+[project.entry-points.inspect_ai]
+clinical_calculation_evidence = "cce._registry"
 
 [project.urls]
 Homepage = "https://github.com/clinical-calculation-evidence/clinical-calculation-evidence"

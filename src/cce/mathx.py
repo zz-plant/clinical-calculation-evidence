@@ -66,6 +66,17 @@ def power(x: Decimal, y: Decimal) -> Decimal:
         return (y * x.ln()).exp()
 
 
+def cbrt(x: Decimal) -> Decimal:
+    """Cube root of positive x, computed at WORK_PRECISION."""
+    if x <= 0:
+        if x == 0:
+            return Decimal(0)
+        raise ValueError("cbrt of negative value")
+    with localcontext() as ctx:
+        ctx.prec = WORK_PRECISION
+        return (x.ln() / Decimal(3)).exp()
+
+
 def round_decimal(x: Decimal, places: int, mode: str) -> Decimal:
     if mode not in ROUNDING_MODES:
         raise ValueError(f"unknown rounding mode: {mode!r}")

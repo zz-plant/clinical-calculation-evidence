@@ -5,9 +5,9 @@ from cce.rules import get_rule, list_rules
 from cce.units import UNITS, known_unit
 
 
-def test_twelve_rules_registered():
+def test_sixteen_rules_registered():
     rules = list_rules()
-    assert len(rules) == 12
+    assert len(rules) == 16
     assert {r.id for r in rules} == {
         "bmi",
         "bsa_mosteller",
@@ -15,12 +15,16 @@ def test_twelve_rules_registered():
         "egfr_ckd_epi_2021",
         "ideal_body_weight_devine",
         "anion_gap",
+        "corrected_anion_gap",
+        "corrected_calcium",
         "pao2_fio2_ratio",
         "qtc_bazett",
+        "qtc_fridericia",
         "mean_arterial_pressure",
         "cha2ds2_vasc",
         "wells_dvt",
         "vancomycin_loading_dose",
+        "pediatric_mg_kg_dose",
     }
 
 

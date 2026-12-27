@@ -10,7 +10,7 @@ def test_list_rules_json(capsys):
     code = main(["list-rules", "--json"])
     assert code == 0
     data = json.loads(capsys.readouterr().out)
-    assert len(data) == 12
+    assert len(data) == 16
 
 
 def test_show_rule(capsys):

@@ -18,7 +18,7 @@ from decimal import Decimal
 from typing import Callable
 
 from .canonical import digest_obj
-from .mathx import power, sqrt
+from .mathx import cbrt, power, sqrt
 
 D = Decimal
 ZERO = D(0)
@@ -838,6 +838,200 @@ def _vanco_compute(v: dict) -> RuleResult:
     )
 
 
+_QTC_FRIDERICIA = Rule(
+    id="qtc_fridericia",
+    version="1.0.0",
+    title="QTc (Fridericia)",
+    formula="qt_ms / (60 / heart_rate_per_min)^(1/3)",
+    citation=Citation(
+        title="Die Systolendauer im Elektrokardiogramm bei normalen Menschen und bei Herzkranken",
+        authors="Fridericia LS",
+        source="Acta Medica Scandinavica 1920;53:469-486",
+        year=1920,
+        doi="10.1111/j.0954-6820.1920.tb18266.x",
+    ),
+    rounding_policy=(
+        "House policy: round-half-even to 1 decimal place after a single final rounding; "
+        "the cube root is evaluated at 50 significant digits. The source does not specify rounding."
+    ),
+    inputs=(
+        InputSpec("qt", "decimal", "QT interval", unit="ms", minimum=D("200"), maximum=D("700"), quantum=D("1")),
+        InputSpec("heart_rate", "decimal", "Heart rate", unit="/min", minimum=D("20"), maximum=D("250"), quantum=D("1")),
+    ),
+    outputs=(OutputSpec("qtc", "ms", 1, "half_even", "Corrected QT interval (Fridericia)"),),
+    parameters={"seconds_per_minute": "60", "rr_exponent": "1/3"},
+    compute=lambda v: _qtc_fridericia_compute(v),
+    invariants=(
+        Invariant("qtc_f_positive", "Fridericia QTc is positive", lambda v, o, ev: o["qtc"] > ZERO),
+        Invariant(
+            "qtc_f_increases_with_qt",
+            "Increasing QT does not decrease Fridericia QTc",
+            lambda v, o, ev: ev(_with(v, qt=v["qt"] + D("50")))["qtc"] >= o["qtc"]
+            if v["qt"] + D("50") <= D("700")
+            else True,
+        ),
+        Invariant(
+            "qtc_f_increases_with_heart_rate",
+            "Increasing heart rate does not decrease Fridericia QTc",
+            lambda v, o, ev: ev(_with(v, heart_rate=v["heart_rate"] + D("10")))["qtc"] >= o["qtc"]
+            if v["heart_rate"] + D("10") <= D("250")
+            else True,
+        ),
+    ),
+)
+
+
+def _qtc_fridericia_compute(v: dict) -> RuleResult:
+    rr_s = D("60") / v["heart_rate"]
+    qtc = v["qt"] / cbrt(rr_s)
+    return RuleResult(
+        outputs={"qtc": qtc},
+        steps=[
+            _step("rr_s", "60 / heart_rate", rr_s, "s"),
+            _step("qtc", "qt / cbrt(rr_s)", qtc, "ms"),
+        ],
+    )
+
+
+_CORRECTED_ANION_GAP = Rule(
+    id="corrected_anion_gap",
+    version="1.0.0",
+    title="Albumin-Corrected Anion Gap (Figge)",
+    formula="(sodium - (chloride + bicarbonate)) + 2.5 * (4.0 - albumin_g_dL)",
+    citation=Citation(
+        title="Anion gap and hypoalbuminemia",
+        authors="Figge J, Jabor A, Kazda A, Fencl V",
+        source="Critical Care Medicine 1998;26(11):1807-1810",
+        year=1998,
+        doi="10.1097/00003246-199811000-00019",
+    ),
+    rounding_policy="House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
+    inputs=(
+        InputSpec("sodium", "decimal", "Serum sodium", unit="meq/L", minimum=D("100"), maximum=D("180"), quantum=D("1")),
+        InputSpec("chloride", "decimal", "Serum chloride", unit="meq/L", minimum=D("70"), maximum=D("130"), quantum=D("1")),
+        InputSpec("bicarbonate", "decimal", "Serum bicarbonate", unit="meq/L", minimum=D("5"), maximum=D("40"), quantum=D("1")),
+        InputSpec("albumin", "decimal", "Serum albumin", unit="g/dL", minimum=D("0.5"), maximum=D("6.5"), quantum=D("0.1")),
+    ),
+    outputs=(OutputSpec("corrected_anion_gap", "meq/L", 1, "half_even", "Albumin-corrected serum anion gap"),),
+    parameters={"reference_albumin_g_dL": "4.0", "albumin_slope": "2.5"},
+    compute=lambda v: _corrected_ag_compute(v),
+    invariants=(
+        Invariant(
+            "cag_decreases_with_albumin",
+            "Increasing albumin does not increase corrected anion gap",
+            lambda v, o, ev: ev(_with(v, albumin=v["albumin"] + D("0.5")))["corrected_anion_gap"] <= o["corrected_anion_gap"]
+            if v["albumin"] + D("0.5") <= D("6.5")
+            else True,
+        ),
+    ),
+)
+
+
+def _corrected_ag_compute(v: dict) -> RuleResult:
+    raw_ag = v["sodium"] - (v["chloride"] + v["bicarbonate"])
+    corrected = raw_ag + D("2.5") * (D("4.0") - v["albumin"])
+    return RuleResult(
+        outputs={"corrected_anion_gap": corrected},
+        steps=[
+            _step("raw_anion_gap", "sodium - (chloride + bicarbonate)", raw_ag, "meq/L"),
+            _step("corrected_anion_gap", "raw_anion_gap + 2.5 * (4.0 - albumin)", corrected, "meq/L"),
+        ],
+    )
+
+
+_CORRECTED_CALCIUM = Rule(
+    id="corrected_calcium",
+    version="1.0.0",
+    title="Albumin-Corrected Serum Calcium (Payne)",
+    formula="calcium_mg_dL + 0.8 * (4.0 - albumin_g_dL)",
+    citation=Citation(
+        title="Interpretation of serum calcium in patients with abnormal serum proteins",
+        authors="Payne RB, Little AJ, Williams RB, Milner JR",
+        source="British Medical Journal 1973;4(5893):643-646",
+        year=1973,
+        doi="10.1136/bmj.4.5893.643",
+    ),
+    rounding_policy="House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
+    inputs=(
+        InputSpec("calcium", "decimal", "Total serum calcium", unit="mg/dL", minimum=D("3.0"), maximum=D("20.0"), quantum=D("0.1")),
+        InputSpec("albumin", "decimal", "Serum albumin", unit="g/dL", minimum=D("0.5"), maximum=D("6.5"), quantum=D("0.1")),
+    ),
+    outputs=(OutputSpec("corrected_calcium", "mg/dL", 1, "half_even", "Albumin-corrected serum calcium"),),
+    parameters={"reference_albumin_g_dL": "4.0", "albumin_slope": "0.8"},
+    compute=lambda v: _corrected_ca_compute(v),
+    invariants=(
+        Invariant("cca_positive", "Corrected calcium is positive", lambda v, o, ev: o["corrected_calcium"] > ZERO),
+        Invariant(
+            "cca_decreases_with_albumin",
+            "Increasing albumin does not increase corrected calcium",
+            lambda v, o, ev: ev(_with(v, albumin=v["albumin"] + D("0.5")))["corrected_calcium"] <= o["corrected_calcium"]
+            if v["albumin"] + D("0.5") <= D("6.5")
+            else True,
+        ),
+    ),
+)
+
+
+def _corrected_ca_compute(v: dict) -> RuleResult:
+    corrected = v["calcium"] + D("0.8") * (D("4.0") - v["albumin"])
+    return RuleResult(
+        outputs={"corrected_calcium": corrected},
+        steps=[_step("corrected_calcium", "calcium + 0.8 * (4.0 - albumin)", corrected, "mg/dL")],
+    )
+
+
+_PEDIATRIC_MG_KG_DOSE = Rule(
+    id="pediatric_mg_kg_dose",
+    version="1.0.0",
+    title="Pediatric Weight-Based Single Dose (mg/kg with cap)",
+    formula="min(weight_kg * dose_per_kg, max_single_dose_mg)",
+    citation=Citation(
+        title="Pediatric & Neonatal Dosage Handbook: Weight-Based Single-Dose Calculation",
+        authors="Taketomo CK, Hodding JH, Kraus DM",
+        source="Lexicomp / American Academy of Pediatrics weight-based dosing convention",
+        year=2023,
+        note="Generic weight-based single-dose equation with explicit maximum single-dose cap; requires UCUM mass verification (kg vs [lb_av]).",
+    ),
+    rounding_policy="House policy: round-half-even to 0 decimal places (whole mg) after applying the single-dose cap.",
+    inputs=(
+        InputSpec("weight_kg", "decimal", "Patient body weight", unit="kg", minimum=D("2.0"), maximum=D("120.0"), quantum=D("0.1")),
+        InputSpec("dose_per_kg", "decimal", "Ordered dose per kilogram", unit="mg/kg", minimum=D("0.1"), maximum=D("100.0"), quantum=D("0.1")),
+        InputSpec("max_single_dose", "decimal", "Maximum single dose cap", unit="mg", minimum=D("1.0"), maximum=D("4000.0"), quantum=D("1")),
+    ),
+    outputs=(OutputSpec("dose", "mg", 0, "half_even", "Capped single dose"),),
+    parameters={},
+    compute=lambda v: _pediatric_dose_compute(v),
+    invariants=(
+        Invariant("peds_dose_positive", "Dose is positive", lambda v, o, ev: o["dose"] > ZERO),
+        Invariant(
+            "peds_dose_respects_cap",
+            "Dose never exceeds max_single_dose",
+            lambda v, o, ev: o["dose"] <= v["max_single_dose"],
+        ),
+        Invariant(
+            "peds_dose_increases_with_weight",
+            "Increasing weight does not decrease dose",
+            lambda v, o, ev: ev(_with(v, weight_kg=v["weight_kg"] + D("5")))["dose"] >= o["dose"]
+            if v["weight_kg"] + D("5") <= D("120.0")
+            else True,
+        ),
+    ),
+)
+
+
+def _pediatric_dose_compute(v: dict) -> RuleResult:
+    uncapped = v["weight_kg"] * v["dose_per_kg"]
+    cap = v["max_single_dose"]
+    dose = uncapped if uncapped < cap else cap
+    return RuleResult(
+        outputs={"dose": dose},
+        steps=[
+            _step("uncapped_mg", "weight_kg * dose_per_kg", uncapped, "mg"),
+            _step("dose", "min(uncapped_mg, max_single_dose)", dose, "mg"),
+        ],
+    )
+
+
 RULES: dict[str, Rule] = {
     r.id: r
     for r in (
@@ -847,12 +1041,16 @@ RULES: dict[str, Rule] = {
         _EGFR,
         _IBW,
         _ANION_GAP,
+        _CORRECTED_ANION_GAP,
+        _CORRECTED_CALCIUM,
         _PF_RATIO,
         _QTC,
+        _QTC_FRIDERICIA,
         _MAP,
         _CHA2DS2,
         _WELLS,
         _VANCO,
+        _PEDIATRIC_MG_KG_DOSE,
     )
 }
 

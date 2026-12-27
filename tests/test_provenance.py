@@ -44,6 +44,17 @@ def test_fhir_provenance_shape_and_digest_binding():
     assert ("urn:cce:witness", prov["witness_digest"]) in entities
 
     assert fhir["agent"][0]["who"]["identifier"]["value"] == prov["toolchain_digest"]
+    assert fhir["agent"][0]["who"]["type"] == "Device"
+    agent_codings = {
+        (c["system"], c["code"]) for c in fhir["agent"][0]["type"]["coding"]
+    }
+    assert (
+        "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "verifier",
+    ) in agent_codings
+    assert ("urn:cce:agent", "checker") in agent_codings
+    allowed_roles = {"derivation", "revision", "quotation", "source", "removal"}
+    assert all(e["role"] in allowed_roles for e in fhir["entity"])
     reason_codes = {r["coding"][0]["code"] for r in fhir["reason"]}
     assert reason_codes == {"value_mismatch"}
 

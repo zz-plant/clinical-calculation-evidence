@@ -289,6 +289,120 @@
       ]
     },
     {
+      "rule_digest": "sha256:02157165a7143b35049f2ecf9e9f116a3684d81d221988689406fb1e24b84cb6",
+      "rule_id": "corrected_anion_gap",
+      "rule_version": "1.0.0",
+      "title": "Albumin-Corrected Anion Gap (Figge)",
+      "formula": "(sodium - (chloride + bicarbonate)) + 2.5 * (4.0 - albumin_g_dL)",
+      "citation": {
+        "title": "Anion gap and hypoalbuminemia",
+        "authors": "Figge J, Jabor A, Kazda A, Fencl V",
+        "source": "Critical Care Medicine 1998;26(11):1807-1810",
+        "year": 1998,
+        "doi": "10.1097/00003246-199811000-00019"
+      },
+      "parameters": {
+        "reference_albumin_g_dL": "4.0",
+        "albumin_slope": "2.5"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "sodium",
+          "kind": "decimal",
+          "description": "Serum sodium",
+          "unit": "meq/L",
+          "minimum": "100",
+          "maximum": "180",
+          "quantum": "1"
+        },
+        {
+          "name": "chloride",
+          "kind": "decimal",
+          "description": "Serum chloride",
+          "unit": "meq/L",
+          "minimum": "70",
+          "maximum": "130",
+          "quantum": "1"
+        },
+        {
+          "name": "bicarbonate",
+          "kind": "decimal",
+          "description": "Serum bicarbonate",
+          "unit": "meq/L",
+          "minimum": "5",
+          "maximum": "40",
+          "quantum": "1"
+        },
+        {
+          "name": "albumin",
+          "kind": "decimal",
+          "description": "Serum albumin",
+          "unit": "g/dL",
+          "minimum": "0.5",
+          "maximum": "6.5",
+          "quantum": "0.1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "corrected_anion_gap",
+          "unit": "meq/L",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Albumin-corrected serum anion gap"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:9530babf386aab20cdc8c45708feb8543ae7190a5b970a6399d6b0b0a12ef180",
+      "rule_id": "corrected_calcium",
+      "rule_version": "1.0.0",
+      "title": "Albumin-Corrected Serum Calcium (Payne)",
+      "formula": "calcium_mg_dL + 0.8 * (4.0 - albumin_g_dL)",
+      "citation": {
+        "title": "Interpretation of serum calcium in patients with abnormal serum proteins",
+        "authors": "Payne RB, Little AJ, Williams RB, Milner JR",
+        "source": "British Medical Journal 1973;4(5893):643-646",
+        "year": 1973,
+        "doi": "10.1136/bmj.4.5893.643"
+      },
+      "parameters": {
+        "reference_albumin_g_dL": "4.0",
+        "albumin_slope": "0.8"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "calcium",
+          "kind": "decimal",
+          "description": "Total serum calcium",
+          "unit": "mg/dL",
+          "minimum": "3.0",
+          "maximum": "20.0",
+          "quantum": "0.1"
+        },
+        {
+          "name": "albumin",
+          "kind": "decimal",
+          "description": "Serum albumin",
+          "unit": "g/dL",
+          "minimum": "0.5",
+          "maximum": "6.5",
+          "quantum": "0.1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "corrected_calcium",
+          "unit": "mg/dL",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Albumin-corrected serum calcium"
+        }
+      ]
+    },
+    {
       "rule_digest": "sha256:0cbb0aeb7e7d19a3de0dee60eba378133efef8492fc24149860131d12caf6133",
       "rule_id": "egfr_ckd_epi_2021",
       "rule_version": "1.0.0",
@@ -494,6 +608,60 @@
       ]
     },
     {
+      "rule_digest": "sha256:4f11f0d2f9b02ece0ce968f45b24448f1158c5dcb4442e001ca2b4bbc2efa059",
+      "rule_id": "pediatric_mg_kg_dose",
+      "rule_version": "1.0.0",
+      "title": "Pediatric Weight-Based Single Dose (mg/kg with cap)",
+      "formula": "min(weight_kg * dose_per_kg, max_single_dose_mg)",
+      "citation": {
+        "title": "Pediatric & Neonatal Dosage Handbook: Weight-Based Single-Dose Calculation",
+        "authors": "Taketomo CK, Hodding JH, Kraus DM",
+        "source": "Lexicomp / American Academy of Pediatrics weight-based dosing convention",
+        "year": 2023,
+        "note": "Generic weight-based single-dose equation with explicit maximum single-dose cap; requires UCUM mass verification (kg vs [lb_av])."
+      },
+      "parameters": {},
+      "rounding_policy": "House policy: round-half-even to 0 decimal places (whole mg) after applying the single-dose cap.",
+      "inputs": [
+        {
+          "name": "weight_kg",
+          "kind": "decimal",
+          "description": "Patient body weight",
+          "unit": "kg",
+          "minimum": "2.0",
+          "maximum": "120.0",
+          "quantum": "0.1"
+        },
+        {
+          "name": "dose_per_kg",
+          "kind": "decimal",
+          "description": "Ordered dose per kilogram",
+          "unit": "mg/kg",
+          "minimum": "0.1",
+          "maximum": "100.0",
+          "quantum": "0.1"
+        },
+        {
+          "name": "max_single_dose",
+          "kind": "decimal",
+          "description": "Maximum single dose cap",
+          "unit": "mg",
+          "minimum": "1.0",
+          "maximum": "4000.0",
+          "quantum": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dose",
+          "unit": "mg",
+          "places": 0,
+          "rounding": "half_even",
+          "description": "Capped single dose"
+        }
+      ]
+    },
+    {
       "rule_digest": "sha256:348ed84dc3fcc848dbdce8c8266f14b61abbe83b98616a0e207f14f79890d51b",
       "rule_id": "qtc_bazett",
       "rule_version": "1.0.0",
@@ -537,6 +705,54 @@
           "places": 1,
           "rounding": "half_even",
           "description": "Corrected QT interval (Bazett)"
+        }
+      ]
+    },
+    {
+      "rule_digest": "sha256:09296557ae1ff1f4d8c90580812a8ac2c7ad59e9ddc23c6f2a60c243adb51243",
+      "rule_id": "qtc_fridericia",
+      "rule_version": "1.0.0",
+      "title": "QTc (Fridericia)",
+      "formula": "qt_ms / (60 / heart_rate_per_min)^(1/3)",
+      "citation": {
+        "title": "Die Systolendauer im Elektrokardiogramm bei normalen Menschen und bei Herzkranken",
+        "authors": "Fridericia LS",
+        "source": "Acta Medica Scandinavica 1920;53:469-486",
+        "year": 1920,
+        "doi": "10.1111/j.0954-6820.1920.tb18266.x"
+      },
+      "parameters": {
+        "seconds_per_minute": "60",
+        "rr_exponent": "1/3"
+      },
+      "rounding_policy": "House policy: round-half-even to 1 decimal place after a single final rounding; the cube root is evaluated at 50 significant digits. The source does not specify rounding.",
+      "inputs": [
+        {
+          "name": "qt",
+          "kind": "decimal",
+          "description": "QT interval",
+          "unit": "ms",
+          "minimum": "200",
+          "maximum": "700",
+          "quantum": "1"
+        },
+        {
+          "name": "heart_rate",
+          "kind": "decimal",
+          "description": "Heart rate",
+          "unit": "/min",
+          "minimum": "20",
+          "maximum": "250",
+          "quantum": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "qtc",
+          "unit": "ms",
+          "places": 1,
+          "rounding": "half_even",
+          "description": "Corrected QT interval (Fridericia)"
         }
       ]
     },

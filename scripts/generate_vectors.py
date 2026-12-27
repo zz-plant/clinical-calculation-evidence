@@ -749,6 +749,210 @@ def build_suites():
         }
     )
 
+    # ---- qtc_fridericia --------------------------------------------------
+    qtcf_inputs = [inp("qt", "400", "ms"), inp("heart_rate", "100", "/min")]
+    suites.append(
+        {
+            "rule_id": "qtc_fridericia",
+            "cases": [
+                computed(
+                    "qtcf-hr60",
+                    "QT 400 ms, HR 60",
+                    [inp("qt", "400", "ms"), inp("heart_rate", "60", "/min")],
+                    [out("qtc", "400.0", "ms")],
+                ),
+                computed("qtcf-hr100", "QT 400 ms, HR 100 (less overcorrection than Bazett)", qtcf_inputs, [out("qtc", "474.3", "ms")]),
+                computed(
+                    "qtcf-hr120",
+                    "QT 400 ms, HR 120",
+                    [inp("qt", "400", "ms"), inp("heart_rate", "120", "/min")],
+                    [out("qtc", "504.0", "ms")],
+                ),
+                computed(
+                    "qtcf-seconds",
+                    "QT supplied in seconds",
+                    [inp("qt", "0.4", "s"), inp("heart_rate", "60", "/min")],
+                    [out("qtc", "400.0", "ms")],
+                ),
+                with_candidate("qtcf-pass", "Correct candidate", qtcf_inputs, [out("qtc", "474.3", "ms")], "pass", ["value_match"]),
+                with_candidate(
+                    "qtcf-fail-bazett-confusion",
+                    "Candidate answers Bazett 516.4 instead of Fridericia 474.3",
+                    qtcf_inputs,
+                    [out("qtc", "516.4", "ms")],
+                    "fail",
+                    ["value_mismatch"],
+                    "mismatch",
+                ),
+                invalid(
+                    "qtcf-out-of-domain",
+                    "Heart rate below domain minimum",
+                    [inp("qt", "400", "ms"), inp("heart_rate", "10", "/min")],
+                    ["out_of_domain"],
+                ),
+            ],
+        }
+    )
+
+    # ---- corrected_anion_gap ---------------------------------------------
+    cag_inputs = [
+        inp("sodium", "140", "meq/L"),
+        inp("chloride", "104", "meq/L"),
+        inp("bicarbonate", "24", "meq/L"),
+        inp("albumin", "2.0", "g/dL"),
+    ]
+    suites.append(
+        {
+            "rule_id": "corrected_anion_gap",
+            "cases": [
+                computed(
+                    "cag-normal-albumin",
+                    "Albumin 4.0 g/dL leaves gap unchanged",
+                    [
+                        inp("sodium", "140", "meq/L"),
+                        inp("chloride", "104", "meq/L"),
+                        inp("bicarbonate", "24", "meq/L"),
+                        inp("albumin", "4.0", "g/dL"),
+                    ],
+                    [out("corrected_anion_gap", "12.0", "meq/L")],
+                ),
+                computed("cag-hypoalbuminemia", "Albumin 2.0 g/dL adds 5.0 meq/L", cag_inputs, [out("corrected_anion_gap", "17.0", "meq/L")]),
+                computed(
+                    "cag-mg-dl-albumin",
+                    "Albumin supplied in mg/dL converts exactly",
+                    [
+                        inp("sodium", "140", "meq/L"),
+                        inp("chloride", "104", "meq/L"),
+                        inp("bicarbonate", "24", "meq/L"),
+                        inp("albumin", "2000", "mg/dL"),
+                    ],
+                    [out("corrected_anion_gap", "17.0", "meq/L")],
+                ),
+                with_candidate("cag-pass", "Correct candidate", cag_inputs, [out("corrected_anion_gap", "17.0", "meq/L")], "pass", ["value_match"]),
+                with_candidate(
+                    "cag-fail-uncorrected",
+                    "Candidate forgets albumin correction",
+                    cag_inputs,
+                    [out("corrected_anion_gap", "12.0", "meq/L")],
+                    "fail",
+                    ["value_mismatch"],
+                    "mismatch",
+                ),
+                invalid(
+                    "cag-out-of-domain",
+                    "Albumin below domain minimum",
+                    [
+                        inp("sodium", "140", "meq/L"),
+                        inp("chloride", "104", "meq/L"),
+                        inp("bicarbonate", "24", "meq/L"),
+                        inp("albumin", "0.1", "g/dL"),
+                    ],
+                    ["out_of_domain"],
+                ),
+            ],
+        }
+    )
+
+    # ---- corrected_calcium -----------------------------------------------
+    cca_inputs = [inp("calcium", "7.6", "mg/dL"), inp("albumin", "2.0", "g/dL")]
+    suites.append(
+        {
+            "rule_id": "corrected_calcium",
+            "cases": [
+                computed(
+                    "cca-normal-albumin",
+                    "Albumin 4.0 g/dL leaves calcium unchanged",
+                    [inp("calcium", "8.0", "mg/dL"), inp("albumin", "4.0", "g/dL")],
+                    [out("corrected_calcium", "8.0", "mg/dL")],
+                ),
+                computed("cca-hypoalbuminemia", "Ca 7.6, Alb 2.0 -> 9.2 mg/dL", cca_inputs, [out("corrected_calcium", "9.2", "mg/dL")]),
+                computed(
+                    "cca-high-albumin",
+                    "Ca 10.5, Alb 4.5 -> 10.1 mg/dL",
+                    [inp("calcium", "10.5", "mg/dL"), inp("albumin", "4.5", "g/dL")],
+                    [out("corrected_calcium", "10.1", "mg/dL")],
+                ),
+                computed(
+                    "cca-mg-dl-albumin",
+                    "Albumin supplied in mg/dL converts exactly",
+                    [inp("calcium", "7.6", "mg/dL"), inp("albumin", "2000", "mg/dL")],
+                    [out("corrected_calcium", "9.2", "mg/dL")],
+                ),
+                with_candidate("cca-pass", "Correct candidate", cca_inputs, [out("corrected_calcium", "9.2", "mg/dL")], "pass", ["value_match"]),
+                with_candidate(
+                    "cca-fail", "Wrong candidate", cca_inputs, [out("corrected_calcium", "7.6", "mg/dL")], "fail", ["value_mismatch"], "mismatch"
+                ),
+                invalid(
+                    "cca-out-of-domain",
+                    "Calcium below domain minimum",
+                    [inp("calcium", "1.0", "mg/dL"), inp("albumin", "4.0", "g/dL")],
+                    ["out_of_domain"],
+                ),
+            ],
+        }
+    )
+
+    # ---- pediatric_mg_kg_dose --------------------------------------------
+    peds_20 = [
+        inp("weight_kg", "20", "kg"),
+        inp("dose_per_kg", "15", "mg/kg"),
+        inp("max_single_dose", "1000", "mg"),
+    ]
+    peds_lb = [
+        inp("weight_kg", "44", "[lb_av]"),
+        inp("dose_per_kg", "15", "mg/kg"),
+        inp("max_single_dose", "1000", "mg"),
+    ]
+    suites.append(
+        {
+            "rule_id": "pediatric_mg_kg_dose",
+            "cases": [
+                computed("peds-20kg", "20 kg * 15 mg/kg = 300 mg", peds_20, [out("dose", "300", "mg")]),
+                computed("peds-44lb", "44 lb converts to 19.958 kg -> 299 mg", peds_lb, [out("dose", "299", "mg")]),
+                computed(
+                    "peds-capped",
+                    "80 kg * 15 mg/kg = 1200 mg, capped at 1000 mg",
+                    [
+                        inp("weight_kg", "80", "kg"),
+                        inp("dose_per_kg", "15", "mg/kg"),
+                        inp("max_single_dose", "1000", "mg"),
+                    ],
+                    [out("dose", "1000", "mg")],
+                ),
+                computed(
+                    "peds-g-units",
+                    "g/kg and g cap convert cleanly to mg",
+                    [
+                        inp("weight_kg", "20", "kg"),
+                        inp("dose_per_kg", "0.015", "g/kg"),
+                        inp("max_single_dose", "1", "g"),
+                    ],
+                    [out("dose", "300", "mg")],
+                ),
+                with_candidate("peds-pass", "Correct candidate", peds_20, [out("dose", "300", "mg")], "pass", ["value_match"]),
+                with_candidate(
+                    "peds-fail-lb-swap",
+                    "Candidate forgets lb-to-kg conversion (660 mg instead of 299 mg, 2.2x overdose)",
+                    peds_lb,
+                    [out("dose", "660", "mg")],
+                    "fail",
+                    ["value_mismatch"],
+                    "mismatch",
+                ),
+                invalid(
+                    "peds-out-of-domain",
+                    "Weight below pediatric domain minimum",
+                    [
+                        inp("weight_kg", "0.5", "kg"),
+                        inp("dose_per_kg", "15", "mg/kg"),
+                        inp("max_single_dose", "1000", "mg"),
+                    ],
+                    ["out_of_domain"],
+                ),
+            ],
+        }
+    )
+
     return suites
 
 
