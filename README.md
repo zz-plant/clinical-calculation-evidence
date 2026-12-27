@@ -2,11 +2,12 @@
 
 **A deterministic, replayable, provenance-bearing verdict format for clinical calculations.**
 
+[![ci](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml)
 [![schema](https://img.shields.io/badge/schema-cce%2F0.1-blue)](#versioning)
 [![license](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![status](https://img.shields.io/badge/status-v0%20draft-orange)](#status-and-safety)
 
-> **Status and safety:** CCE is a v0 draft (`cce/0.1`) and is **not medical advice, not a medical device, and not clinically validated**. The reference rules are a technical demonstration of the evidence format. Under the FDA Clinical Decision Support Software Final Guidance (re-issued Jan. 29, 2026, Docket `FDA-2017-D-6569`), CCE is an evaluation and provenance evidence layer rather than clinical decision support software; any team deploying clinical rules in patient care must independently complete clinical review, non-device CDS assessment, and privacy/security review.
+> **Status and safety:** CCE is a v0 draft (`cce/0.1`) and is **not medical advice, not a medical device, not clinical decision support, and not clinically validated**. The reference rules are a technical demonstration of the evidence format. CCE is an evaluation and provenance format and makes no patient-specific recommendations. Whether a particular use falls under FDA Clinical Decision Support Software guidance (re-issued Jan. 29, 2026, Docket `FDA-2017-D-6569`) or other rules is a determination each deploying team must make with counsel; complete clinical review, regulatory assessment, and privacy/security review before any patient-care use.
 
 CCE is the evidence layer that clinical calculators, AI evaluation harnesses, and FHIR pipelines can all emit and verify. It does not replace them.
 
