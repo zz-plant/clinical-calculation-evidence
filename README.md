@@ -2,7 +2,7 @@
 
 # Clinical Calculation Evidence (CCE)
 
-**A deterministic, replayable, provenance-bearing verdict format for clinical calculations.**
+**A deterministic verdict format for clinical calculations, with replayable provenance.**
 
 [![ci](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml)
 [![rules](https://img.shields.io/badge/rules-16%20cited-3dd9b0)](rules/README.md)
@@ -14,7 +14,7 @@
 
 > **Boundary:** CCE is an evaluation and provenance format, not medical advice, not a medical device, not clinical decision support, and not clinically validated. See [Status and safety](#status-and-safety).
 
-CCE is the evidence layer that clinical calculators, AI evaluation harnesses, and FHIR pipelines can all emit and verify. It does not replace them.
+Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and verify CCE records alongside their existing outputs.
 
 **Adoptable today (`cce/0.1`):** the format, JSON Schema, canonical JSON, 256-bit digests, stable reason codes, 128 conformance vectors across 16 rules, exact-decimal/UCUM reference evaluator, replay tokens, Inspect AI scorer, and FHIR R4 / W3C PROV mappings.
 
@@ -24,7 +24,7 @@ CCE is the evidence layer that clinical calculators, AI evaluation harnesses, an
 - **Unit-safe and exact.** UCUM-coded units, exact decimal arithmetic, explicit rounding policy, and domain bounds.
 - **Replayable failures.** A failed verdict carries a minimal, seed-replayable witness as a self-contained `cce1_...` token.
 - **Standards-aligned.** UCUM units, FHIR R4 `Provenance` and W3C PROV mappings, JSON Schema Draft 2020-12.
-- **Complement, not competitor.** Emit CCE records from calculators (e.g., OathMCP-style tools), score LLM outputs with Inspect AI, or map records into FHIR provenance.
+- **Works alongside existing tools.** Emit CCE records from calculators (e.g., OathMCP-style tools), score LLM outputs with Inspect AI, or map records into FHIR provenance.
 
 ## Inspect a replay token
 
@@ -146,12 +146,12 @@ The full specification, domain bounds, and rounding rationale are in [`rules/REA
 
 ## Design principles
 
-1. **Evidence, not answers.** A verdict says whether a candidate matches a versioned rule at a declared precision and unit, and why not.
-2. **Exact by construction.** Measurements are decimal strings, never binary floats. Transcendental terms are evaluated at 50 significant digits and rounded once at the rule's declared precision.
-3. **Units are checked, not guessed.** A minimal, documented UCUM subset validates dimensions and converts only with exact factors; unknown codes are rejected.
-4. **Failures are replayable.** A failing witness contains a self-contained `cce1_` token encoding the rule digest, inputs, seed, and candidate; `cce replay` reproduces the verdict offline.
-5. **Provenance is bound to verdicts.** Every record carries digests of case, candidate, rule, toolchain, verdict, and witness.
-6. **Language-independent.** The schema and vectors are the contract; the Python implementation is a reference, not a dependency.
+1. **Verdicts carry evidence.** A verdict says whether a candidate matches a versioned rule at a declared precision and unit, and why not.
+2. **Exact decimal arithmetic.** Measurements are decimal strings, never binary floats. Transcendental terms are evaluated at 50 significant digits and rounded once at the rule's declared precision.
+3. **Checked UCUM units.** A minimal, documented UCUM subset validates dimensions and converts only with exact factors; unknown codes are rejected.
+4. **Replayable failures.** A failing witness contains a self-contained `cce1_` token encoding the rule digest, inputs, seed, and candidate; `cce replay` reproduces the verdict offline.
+5. **Bound provenance.** Every record carries digests of case, candidate, rule, toolchain, verdict, and witness.
+6. **Language-independent contract.** The schema and vectors are the contract; the Python implementation is a reference implementation.
 
 ## Inspect AI integration
 

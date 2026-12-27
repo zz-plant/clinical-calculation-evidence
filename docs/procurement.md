@@ -1,6 +1,6 @@
 # Procurement artifacts
 
-CCE is an offline evidence format. These artifacts make clinical AI state and drift legible without replacing the buyer's existing GRC paperwork.
+CCE produces offline evidence that sits alongside a buyer's GRC paperwork. SOC 2, HITRUST, BAAs, and clinical governance remain separate.
 
 | Buyer | Paper comfort (not replaced) | Real fear | Repo artifact | Scope boundary |
 | --- | --- | --- | --- | --- |

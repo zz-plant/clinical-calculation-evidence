@@ -1,6 +1,6 @@
 # Adopting CCE
 
-CCE is designed to be emitted and consumed by existing open health AI projects, not to replace them.
+Existing open health AI projects can emit and consume CCE records alongside their current outputs.
 
 ## If you maintain a clinical calculator (e.g., an OathMCP-style server)
 
@@ -42,13 +42,7 @@ This adds calculation-level evidence and replayable failure witnesses to rubric 
 
 ## Positioning
 
-CCE is complementary to:
-
-- **calculators** (they produce answers; CCE binds answers to evidence),
-- **benchmarks** (they score datasets; CCE gives per-failure witnesses),
-- **FHIR/CQL** (they define clinical logic and data; CCE is an evidence layer over deterministic calculations),
-- **eval harnesses** (they run evaluations; CCE adds unit-safe, exact-arithmetic verification),
-- **provenance standards** (CCE maps into FHIR Provenance and W3C PROV rather than inventing a vocabulary).
+Calculators produce answers; CCE binds those answers to evidence. Benchmarks score datasets; CCE gives per-failure witnesses. FHIR/CQL defines clinical logic and data; CCE is an evidence layer over deterministic calculations. Eval harnesses run evaluations; CCE adds unit-safe, exact-arithmetic verification. Provenance standards define envelopes; CCE maps into FHIR Provenance and W3C PROV.
 
 ## What not to do
 

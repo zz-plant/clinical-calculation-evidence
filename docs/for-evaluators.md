@@ -2,20 +2,20 @@
 
 A one-page map from healthcare AI evaluation and calculation frameworks to CCE artifacts. CCE is a v0 draft (`cce/0.1`) and is **not medical advice, not a medical device, not clinical decision support, and not clinically validated**. The 16 reference rules demonstrate the evidence format; no clinician review is recorded yet.
 
-## What CCE is
+## Scope
 
-- A deterministic, replayable, provenance-bearing verdict format for clinical calculations.
+- A deterministic verdict format for clinical calculations, with replayable provenance.
 - A JSON Schema (`schema/cce-v0.schema.json`), normative spec (`spec/spec.md`), 16 cited rules (`rules/manifest.json`), 128 conformance vectors (`vectors/`), and a Python reference implementation.
 - Exact decimal arithmetic, a minimal exact UCUM subset, cited rounding policy, rule digests, expected vs candidate outputs, reason codes, and `cce1_` replay tokens.
 - FHIR R4 Provenance and W3C PROV mappings (`spec/mappings.md`).
 - A `RunManifest`/`DiffReceipt` contract (`schema/run-and-diff-receipt.schema.json`, `spec/run-and-diff-receipt.md`) for cohort and policy-change evidence.
 
-## What it is not
+## Boundaries
 
-- Not a clinical calculator recommendation or a claim that the reference rules are clinically reviewed.
-- Not a GUI or computer-use evaluator; it grades calculation outputs and evidence.
-- Not an MCP server. CCE ships a Python library, CLI, JSON Schema, and an Inspect AI scorer; `tear-health` owns the stdio MCP bridge for stateful workflow tests.
-- Not a replacement for real-chart benchmarks such as ClinicianBench, PhysicianBench, or HealthAdminBench. It is the calculation evidence layer their numeric actions can emit.
+- The 16 reference rules demonstrate the evidence format; no clinician review is recorded yet.
+- CCE grades calculation outputs and evidence. It has no GUI or computer-use evaluator.
+- CCE ships a Python library, CLI, JSON Schema, and an Inspect AI scorer. The stdio MCP bridge for stateful workflow tests lives in `tear-health`.
+- Real-chart benchmarks such as ClinicianBench, PhysicianBench, and HealthAdminBench measure broader agent behavior; CCE is the calculation evidence layer their numeric actions can emit.
 
 ## Evaluator mapping
 
