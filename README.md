@@ -12,9 +12,13 @@
 [![license](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![status](https://img.shields.io/badge/status-v0%20draft-orange)](#status-and-safety)
 
-> **Status and safety:** CCE is a v0 draft (`cce/0.1`) and is **not medical advice, not a medical device, not clinical decision support, and not clinically validated**. The reference rules are a technical demonstration of the evidence format. CCE is an evaluation and provenance format and makes no patient-specific recommendations. Whether a particular use falls under FDA Clinical Decision Support Software guidance (re-issued Jan. 29, 2026, Docket `FDA-2017-D-6569`) or other rules is a determination each deploying team must make with counsel; complete clinical review, regulatory assessment, and privacy/security review before any patient-care use.
+> **Boundary:** CCE is an evaluation and provenance format, not medical advice, not a medical device, not clinical decision support, and not clinically validated. See [Status and safety](#status-and-safety).
 
 CCE is the evidence layer that clinical calculators, AI evaluation harnesses, and FHIR pipelines can all emit and verify. It does not replace them.
+
+**Adoptable today (`cce/0.1`):** the format, JSON Schema, canonical JSON, 256-bit digests, stable reason codes, 128 conformance vectors across 16 rules, exact-decimal/UCUM reference evaluator, replay tokens, Inspect AI scorer, and FHIR R4 / W3C PROV mappings.
+
+**Gated on clinical review:** the 16 reference rules are unreviewed clinical content until clinician sign-off is recorded ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). They demonstrate the format, not validated clinical guidance.
 
 - **Language-independent format.** JSON Schema, canonical JSON, full 256-bit SHA-256 digests, stable reason codes, and conformance vectors runnable without the Python reference implementation.
 - **Unit-safe and exact.** UCUM-coded units, exact decimal arithmetic, explicit rounding policy, and domain bounds.
@@ -40,7 +44,7 @@ cd clinical-calculation-evidence
 ./scripts/bootstrap.sh
 ```
 
-From a signed release asset: download the wheel from [Releases](https://github.com/zz-plant/clinical-calculation-evidence/releases) and run `pip install ./clinical_calculation_evidence-<version>-py3-none-any.whl`. Registry publishing is pending the one-time trusted-publisher setup in [`docs/releasing.md`](docs/releasing.md).
+Signed release wheels work now: download the wheel from [Releases](https://github.com/zz-plant/clinical-calculation-evidence/releases) and run `pip install ./clinical_calculation_evidence-<version>-py3-none-any.whl`. PyPI registry install is pending the one-time trusted-publisher setup in [`docs/releasing.md`](docs/releasing.md).
 
 ## Quickstart
 
@@ -170,7 +174,11 @@ Field-by-field mappings are in [`spec/mappings.md`](spec/mappings.md). No new un
 
 ## Companion layer: stateful workflow verification
 
-CCE verifies **computational correctness** (exact decimal math, UCUM units, domain bounds, rounding policies, `cce1_` replay tokens, and FHIR R4 `Provenance`). For the complementary **stateful workflow boundary** layer, see `tear-health` (`zz-plant/tear-health`), built on `@anomaly/tear`: it tests ten stateful failures (`HC-01` through `HC-10`) including mid-flight consent revocation, stale pathology addenda, unlicensed order authority, hold-state leakage, out-of-order HIE allergies, silent chart coercion, cross-patient context bleed, pediatric unit swaps, discharge med-rec conflicts, and prior-auth drift. For example, `HC-06` blocks an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs.
+CCE proves the calculation and its provenance: exact decimal math, UCUM units, domain bounds, rounding policies, `cce1_` replay tokens, and FHIR R4 `Provenance`. `tear-health` (`zz-plant/tear-health`) proves the stateful workflow around it: ten stateful failures (`HC-01` through `HC-10`) including mid-flight consent revocation, stale pathology addenda, unlicensed order authority, hold-state leakage, out-of-order HIE allergies, silent chart coercion, cross-patient context bleed, pediatric unit swaps, discharge med-rec conflicts, and prior-auth drift. For example, `HC-06` blocks an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs.
+
+## Status and safety
+
+CCE is a v0 draft (`cce/0.1`) and is **not medical advice, not a medical device, not clinical decision support, and not clinically validated**. The reference rules are a technical demonstration of the evidence format. CCE is an evaluation and provenance format and makes no patient-specific recommendations. Whether a particular use falls under FDA Clinical Decision Support Software guidance (re-issued Jan. 29, 2026, Docket `FDA-2017-D-6569`) or other rules is a determination each deploying team must make with counsel; complete clinical review, regulatory assessment, and privacy/security review before any patient-care use.
 
 ## Non-goals
 
