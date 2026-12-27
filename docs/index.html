@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical Calculation Evidence (CCE)</title>
+<meta name="description" content="A deterministic, replayable, provenance-bearing verdict format for clinical calculations.">
+<style>
+  :root { --paper:#f2eee3; --ink:#121513; --verm:#d6422c; --muted:#5a5449; --deep:#0a1412; --mint:#60ecc4; --line:#d9d3c4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family: Georgia, "Times New Roman", serif; line-height:1.5; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; }
+  .kicker { font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.04; margin: 18px 0 12px; font-weight: 600; letter-spacing: -0.02em; }
+  h1 em { color: var(--verm); }
+  .sub { font-size: 20px; color: var(--muted); max-width: 680px; margin: 0 0 24px; }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; margin: 24px 0 8px; }
+  .btn { display:inline-block; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration:none; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+  .card { background: #fbf8f0; border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .card .n { font-family: ui-monospace, Menlo, monospace; color: var(--verm); font-size: 12px; letter-spacing: .1em; }
+  .card h3 { margin: 8px 0 6px; font-size: 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  pre { background: var(--deep); color: #f4efe2; padding: 18px; border-radius: 8px; overflow-x: auto; font-family: ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.55; }
+  pre .c { color: var(--mint); }
+  h2 { margin-top: 48px; font-size: 30px; }
+  .note { color: var(--muted); font-size: 14px; border-left: 2px solid var(--verm); padding-left: 14px; }
+  a { color: inherit; }
+  footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+  .chips { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Clinical Calculation Evidence · cce/0.1</div>
+  <h1>Prove the number,<br><em>not just the formula.</em></h1>
+  <p class="sub">A deterministic, replayable, provenance-bearing verdict format for clinical calculations. Exact decimal arithmetic, UCUM units, cited rounding, and self-contained replay tokens.</p>
+  <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
+  <div class="buttons">
+    <a class="btn" href="https://github.com/zz-plant/clinical-calculation-evidence">View on GitHub</a>
+    <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence/releases/tag/v0.1.1">Release v0.1.1</a>
+    <a class="btn alt" href="https://zz-plant.github.io/tear-health/">Companion: tear-health</a>
+  </div>
+  <p class="note">CCE is a v0 draft. It is not medical advice, not a medical device, not clinical decision support, and not clinically validated. Rules are unreviewed until clinician sign-off is recorded.</p>
+
+  <div class="grid">
+    <div class="card"><div class="n">01 / EXACT</div><h3>Decimal by construction</h3><p>Measurements are decimal strings, never binary floats. Transcendentals run at 50 significant digits and round once at the declared precision.</p></div>
+    <div class="card"><div class="n">02 / UNITS</div><h3>UCUM, not guesses</h3><p>A minimal exact UCUM subset checks dimensions and converts only with exact factors. Unknown codes are rejected.</p></div>
+    <div class="card"><div class="n">03 / REPLAY</div><h3>Witnesses that replay</h3><p>A failing verdict carries a minimal witness and a self-contained <code>cce1_</code> token. Replay reproduces the verdict offline.</p></div>
+  </div>
+
+  <h2>Run the conformance suite</h2>
+  <pre><span class="c">$</span> git clone https://github.com/zz-plant/clinical-calculation-evidence
+<span class="c">$</span> cd clinical-calculation-evidence
+<span class="c">$</span> ./scripts/bootstrap.sh
+<span class="c">$</span> .venv/bin/cce vectors      <span class="c"># 16 suites / 128 cases</span>
+<span class="c">$</span> .venv/bin/cce compat       <span class="c"># shared contract fixtures</span></pre>
+
+  <h2>Grade model calculations</h2>
+  <pre>pip install "clinical-calculation-evidence[inspect]"
+<span class="c"># sample metadata: {"rule_id": "bmi", "inputs": [...]}</span>
+from cce.inspect_scorer import cce_scorer</pre>
+
+  <footer>Apache-2.0 · <a href="https://github.com/zz-plant/clinical-calculation-evidence">github.com/zz-plant/clinical-calculation-evidence</a></footer>
+</div>
+</body>
+</html>
