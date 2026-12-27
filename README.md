@@ -24,6 +24,22 @@ CCE is the evidence layer that clinical calculators, AI evaluation harnesses, an
 
 Paste a `cce1_` token at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker with `cce replay <token>`.
 
+## For evaluators
+
+Mapping to CHAI Agentic AI T&E metrics, MedCalc-Bench audit / open-book evaluation, Google AMIE medication safety, HealthAdminBench prior authorization, OathMCP, and Alterra Labs is in [`docs/for-evaluators.md`](docs/for-evaluators.md). An OathMCP field mapping sketch is in [`integrations/oathmcp/README.md`](integrations/oathmcp/README.md).
+
+## Install
+
+From source:
+
+```sh
+git clone https://github.com/zz-plant/clinical-calculation-evidence
+cd clinical-calculation-evidence
+./scripts/bootstrap.sh
+```
+
+From a signed release asset: download the wheel from [Releases](https://github.com/zz-plant/clinical-calculation-evidence/releases) and run `pip install ./clinical_calculation_evidence-<version>-py3-none-any.whl`. Registry publishing is pending the one-time trusted-publisher setup in [`docs/releasing.md`](docs/releasing.md).
+
 ## Quickstart
 
 ```sh
@@ -53,6 +69,8 @@ The `verify` command exits `0` for `pass`, `1` for `fail`, `2` for `invalid`, an
 | [`vectors/`](vectors/) | 128 language-independent conformance vectors in 16 suites |
 | [`src/cce/`](src/cce/) | Python reference implementation (exact decimal math, engine, replay, fuzz/shrink, provenance) |
 | [`integrations/inspect_ai/`](integrations/inspect_ai/) | Inspect AI scorer and example task |
+| [`integrations/oathmcp/`](integrations/oathmcp/) | OathMCP-style clinical calculator evidence mapping |
+| [`docs/for-evaluators.md`](docs/for-evaluators.md) | Evaluator crosswalk for CHAI, AMIE, HealthAdminBench, MedCalc-Bench, OathMCP |
 | [`examples/`](examples/) | End-to-end case, candidate, record, witness, FHIR, and PROV examples |
 | [`scripts/generate_vectors.py`](scripts/generate_vectors.py) | Verifies hand-written expectations and regenerates vector files and the rule manifest |
 | [`GOVERNANCE.md`](GOVERNANCE.md) | Open specification change process and clinical-review policy |
