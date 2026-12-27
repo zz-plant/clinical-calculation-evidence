@@ -49,7 +49,7 @@
     <img src="assets/mark.svg" alt="" width="30" height="30">
     <div class="kicker">Clinical Calculation Evidence · cce/0.1</div>
   </div>
-  <div class="hero single">
+  <div class="hero">
     <div>
       <h1>Prove the number.<br><em>Replay the verdict.</em></h1>
       <p class="sub">A deterministic verdict format for clinical calculations, with replayable provenance. Exact decimal arithmetic, UCUM units, cited rounding, and self-contained replay tokens.</p>
@@ -62,6 +62,15 @@
       </div>
       <p class="note">CCE is an evaluation and provenance format, not medical advice, not a medical device, not clinical decision support, and not clinically validated. <a href="https://github.com/zz-plant/clinical-calculation-evidence#status-and-safety">Status and safety</a>.</p>
     </div>
+    <aside class="plate" aria-label="Example BMI verdict record">
+      <div class="plate-head"><span>Verdict record</span><span>bmi · v1.0.0</span></div>
+      <div class="plate-title">Candidate does not match the cited rule</div>
+      <div class="plate-row"><span class="k">expected</span><span class="ok">22.9 kg/m2</span></div>
+      <div class="plate-row"><span class="k">candidate</span><span class="bad">25.0 kg/m2</span></div>
+      <div class="plate-row"><span class="k">reason</span><span>value_mismatch</span></div>
+      <div class="plate-foot"><span>rule sha256:c146a7e7…</span><span>cce1_ replay</span></div>
+      <span class="stamp">FAIL · MISMATCH</span>
+    </aside>
   </div>
 
   <section class="brief" aria-labelledby="brief-title">
@@ -70,19 +79,19 @@
     <dl class="brief-grid">
       <div>
         <dt>What it is</dt>
-        <dd>A deterministic verdict format for clinical calculations. A record binds the case, candidate answer, cited rule version, exact decimal result, UCUM units, rounding policy, verdict, witness, and digests; failing cases carry a <code>cce1_</code> token that replays offline.</dd>
+        <dd>A standard record for a clinical calculation result. It stores the inputs, the cited rule and version, the exact arithmetic and units, the expected and candidate answers, a pass or fail verdict, and a replayable token for failures. Any calculator, AI model, or FHIR pipeline can emit it.</dd>
       </div>
       <div>
         <dt>The problem</dt>
-        <dd>Clinical calculations fail in ways a final answer hides: a wrong unit, a rounded intermediate, a stale rule, or a formula that does not match its citation. A model can return <code>25.0 kg/m2</code> where the cited BMI rule gives <code>22.9</code>, and an answer log cannot show which input, rule, or rounding step went wrong.</dd>
+        <dd>A model answers <code>25.0 kg/m2</code> for BMI where the cited rule gives <code>22.9</code>. The answer alone does not show whether the error was the weight unit, a rounding step, a stale rule version, or a formula that differs from its citation. Evaluators cannot replay it, and auditors cannot tie it to a source.</dd>
       </div>
       <div>
         <dt>Why it matters</dt>
-        <dd>Evaluators need to grade the calculation and replay the failure. Clinicians and auditors need the cited rule and rounding policy attached. FHIR pipelines need provenance. Without a shared format, every calculator, benchmark, and eval harness invents its own scoring and failures cannot be compared across tools. The format and 128 vectors are usable today; the 16 reference rules remain unreviewed clinical content.</dd>
+        <dd>Evaluators can grade and replay the calculation. Clinicians and auditors can see the cited rule and rounding policy. FHIR systems get provenance they can store. Without a shared format, each calculator, benchmark, and eval harness invents its own scoring and failure records cannot be compared. The format and 128 test vectors are usable now; the 16 example rules are unreviewed clinical content.</dd>
       </div>
       <div>
         <dt>Why it is hard to replace</dt>
-        <dd>The format combines exact decimal arithmetic (transcendentals at 50 digits, rounded once), a checked UCUM subset, cited rounding policies, canonical JSON with full SHA-256 digests, 128 language-independent vectors across 16 suites, <code>cce1_</code> witness replay, Inspect AI scoring, and FHIR R4 / W3C PROV mappings. A replacement has to reproduce the arithmetic, digests, and replay semantics across languages and keep the shared RunManifest/DiffReceipt contract with tear-health.</dd>
+        <dd>Exact decimal arithmetic, checked UCUM units, cited rounding, canonical JSON with full SHA-256 digests, 128 language-independent test vectors, replayable failure tokens, Inspect AI integration, and FHIR R4 / W3C PROV mappings. Matching it means reproducing the same arithmetic, digests, and replay behavior in any language, plus the shared RunManifest/DiffReceipt contract with tear-health.</dd>
       </div>
     </dl>
   </section>
@@ -90,38 +99,38 @@
   <section class="stack-section" aria-labelledby="stack-title">
     <h2 id="stack-title" class="section">Where it fits</h2>
     <div class="stack">
-      <div class="layer"><span class="layer-label">Calculator or model</span><span class="layer-body">Clinical calculator, LLM, or FHIR pipeline returns a candidate answer</span></div>
-      <div class="layer accent"><span class="layer-label">CCE</span><span class="layer-body">Rule digest · exact decimal and UCUM · verdict · witness · <code>cce1_</code> record</span></div>
-      <div class="layer"><span class="layer-label">Evidence consumers</span><span class="layer-body">Inspect AI score · FHIR R4 Provenance · W3C PROV · CI and audit logs</span></div>
-      <div class="layer"><span class="layer-label">tear-health</span><span class="layer-body">Stateful workflow around the calculation: HC-01..HC-10, guard intercepts, sealed receipts</span></div>
+      <div class="layer"><span class="layer-label">The calculator or model</span><span class="layer-body">A clinical calculator, LLM, or FHIR pipeline returns a candidate answer</span></div>
+      <div class="layer accent"><span class="layer-label">CCE</span><span class="layer-body">Rule digest, exact decimal and unit checks, verdict, witness, and a <code>cce1_</code> record</span></div>
+      <div class="layer"><span class="layer-label">Who reads it</span><span class="layer-body">Inspect AI scores, FHIR R4 provenance, W3C PROV, CI checks, and audit logs</span></div>
+      <div class="layer"><span class="layer-label">tear-health</span><span class="layer-body">The stateful workflow around the calculation: HC-01..HC-10, guard intercepts, sealed receipts</span></div>
       <div class="layer"><span class="layer-label">Not replaced</span><span class="layer-body">Calculator logic, EHR or FHIR server, LLM runtime, eval harness</span></div>
     </div>
-    <p class="artifact-foot">CCE proves the calculation and its provenance. tear-health proves the stateful workflow around it. A calculator, agent runtime, or eval harness can emit and consume CCE records without changing its core contract.</p>
+    <p class="artifact-foot">CCE checks the calculation and where it came from. tear-health checks what happens across the tool calls around it. A calculator, agent runtime, or eval harness can emit and consume CCE records without changing its core contract.</p>
   </section>
 
   <section class="use-cases" aria-labelledby="use-cases-title">
     <h2 id="use-cases-title" class="section">Use it when</h2>
     <div class="paths">
       <a class="path" href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/integrations/inspect_ai/README.md">
-        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-scorer"/></svg>Grade a model</span>
+        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-scorer"/></svg>For model evaluators</span>
         <h3>Grade model calculations with Inspect AI</h3>
         <p>Score model JSON against the CCE rule core; attach the verdict, witness, and provenance to <code>Score.metadata</code>.</p>
         <code>from cce.inspect_scorer import cce_scorer</code>
       </a>
       <a class="path" href="replay/">
-        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-witness"/></svg>Debug a mismatch</span>
+        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-witness"/></svg>For clinical reviewers</span>
         <h3>Inspect expected vs candidate from a token</h3>
         <p>Decode a <code>cce1_</code> token to see inputs, outputs, rule digest, and witness kind; re-execute with the reference checker.</p>
         <code>cce replay cce1_…</code>
       </a>
       <a class="path" href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/spec/mappings.md">
-        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-provenance"/></svg>Emit provenance</span>
+        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-provenance"/></svg>For FHIR / platform teams</span>
         <h3>Attach FHIR R4 or W3C PROV evidence</h3>
         <p>Turn a verdict record into FHIR R4 <code>Provenance</code> or PROV-JSON without inventing new unit syntax or provenance vocabulary.</p>
         <code>cce provenance --record … --format fhir</code>
       </a>
       <a class="path" href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/README.md">
-        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-units"/></svg>Check an implementation</span>
+        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-units"/></svg>For implementers</span>
         <h3>Run 128 language-independent vectors</h3>
         <p>Test a calculator or evaluator against 16 rule suites using JSON Schema, canonical JSON, and exact decimal expectations.</p>
         <code>cce vectors</code>
