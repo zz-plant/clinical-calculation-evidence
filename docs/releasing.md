@@ -30,3 +30,12 @@ python scripts/check-licenses.py
 ## Rollback
 
 See `docs/compatibility.md`. Revert the tag/commit, regenerate examples/vectors if rules changed, and keep the previous checker version available for old `toolchain_digest` values.
+
+## Bump the pinned tear-health verifier commit
+
+The `compat` workflow checks out `zz-plant/tear-health` at the SHA pinned in `.github/workflows/compat.yml`. After changing tear-health `scripts/verify-compat.ts` or its canonical JSON/digest module:
+
+1. Push the tear-health change and record the new commit SHA.
+2. Update `ref:` in `.github/workflows/compat.yml` to that SHA.
+3. Run `python3 scripts/verify_compat.py` and `bun run ../tear-health/scripts/verify-compat.ts` locally.
+4. Confirm `compat` passes on the PR (or run it via `workflow_dispatch`).

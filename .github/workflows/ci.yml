@@ -57,3 +57,16 @@ jobs:
         env:
           TEAR_HEALTH_REPO: vendor/tear-health
         run: python3 scripts/contract-check.py
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          python-version: "3.12"
+      - name: Fresh clone quickstart
+        run: |
+          git clone --depth 1 https://github.com/zz-plant/clinical-calculation-evidence /tmp/cce-smoke
+          cd /tmp/cce-smoke
+          uv sync --frozen --extra dev
+          ./scripts/conformance.sh
