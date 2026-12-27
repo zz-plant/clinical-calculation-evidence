@@ -2,7 +2,7 @@
 
 # Clinical Calculation Evidence (CCE)
 
-**A deterministic verdict format for clinical calculations, with replayable provenance.**
+**"Show your work" receipts for medical math: a standard pass/fail evidence format for clinical calculations, with exact decimal arithmetic, unit checks, and offline replay.**
 
 [![ci](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml)
 [![rules](https://img.shields.io/badge/rules-16%20cited-3dd9b0)](rules/README.md)
@@ -22,9 +22,9 @@ Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and v
 
 ## What it solves
 
-A model or calculator can return `25.0 kg/m2` where the cited BMI rule gives `22.9`, and an answer log cannot show which input, rule version, unit, or rounding step went wrong. Evaluators need to replay the failure; clinicians and auditors need the cited rule and rounding policy attached; FHIR pipelines need provenance. Without a shared format, every calculator, benchmark, and eval harness invents its own scoring and failures cannot be compared across tools.
+Healthcare runs on standard medical formulas: kidney function, weight-based drug dosing, BMI, heart rhythm intervals, and blood-clot risk scores. If an AI model or calculator returns `25.0 kg/m2` where the cited BMI formula gives `22.9`, a normal answer log only shows the wrong number. It cannot tell you whether the system mixed up units (like pounds vs. kilograms), rounded differently, used an outdated formula version, or hallucinated. Without a shared evidence format, every calculator and benchmark invents its own grading, and failures cannot be compared or replayed across tools.
 
-CCE binds the case, candidate answer, rule version, exact decimal result, UCUM units, rounding policy, verdict, witness, and digests into one record. Failing cases carry a `cce1_` token that replays offline.
+CCE bundles the exact inputs, units (UCUM), cited formula version, rounding rule, expected decimal result, candidate answer, pass/fail verdict, and tamper-evident digests into one record. Failing cases carry a short `cce1_` replay code so an engineer, clinician, or auditor can reopen the exact mistake offline and see where the math diverged.
 
 ## Where it fits
 

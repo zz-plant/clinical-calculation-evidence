@@ -52,7 +52,7 @@
   <div class="hero">
     <div>
       <h1>Prove the number.<br><em>Replay the verdict.</em></h1>
-      <p class="sub">A deterministic verdict format for clinical calculations, with replayable provenance. Exact decimal arithmetic, UCUM units, cited rounding, and self-contained replay tokens.</p>
+      <p class="sub">A standard "show your work" receipt for medical math. Captures exact inputs, units, cited formula version, rounding rules, and a pass/fail verdict you can replay offline.</p>
       <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
       <div class="buttons">
         <a class="btn" href="replay/">Inspect a token</a>
@@ -75,23 +75,23 @@
 
   <section class="brief" aria-labelledby="brief-title">
     <div class="kicker">The short version</div>
-    <h2 id="brief-title">A model can return the wrong number and leave no evidence of why.</h2>
+    <h2 id="brief-title">An AI or calculator can return the wrong number and leave no proof of why.</h2>
     <dl class="brief-grid">
       <div>
         <dt>What it is</dt>
-        <dd>A standard record for a clinical calculation result. It stores the inputs, the cited rule and version, the exact arithmetic and units, the expected and candidate answers, a pass or fail verdict, and a replayable token for failures. Any calculator, AI model, or FHIR pipeline can emit it.</dd>
+        <dd>A standardized evidence receipt for medical math (kidney function, weight-based drug dosing, BMI, risk scores). It packs the exact inputs, units, cited formula and version, rounding rule, expected and candidate answers, a pass/fail verdict, and a short replay code for failures into one verifiable record.</dd>
       </div>
       <div>
         <dt>The problem</dt>
-        <dd>A model answers <code>25.0 kg/m2</code> for BMI where the cited rule gives <code>22.9</code>. The answer alone does not show whether the error was the weight unit, a rounding step, a stale rule version, or a formula that differs from its citation. Evaluators cannot replay it, and auditors cannot tie it to a source.</dd>
+        <dd>An AI answers <code>25.0 kg/m2</code> for BMI where the cited formula gives <code>22.9</code>. A normal log only shows the wrong number. It does not show whether the mistake came from a unit mix-up (like pounds vs. kilograms), a rounding difference, an outdated formula, or a hallucinated answer. Evaluators cannot replay it, and auditors cannot tie it to a source.</dd>
       </div>
       <div>
         <dt>Why it matters</dt>
-        <dd>Evaluators can grade and replay the calculation. Clinicians and auditors can see the cited rule and rounding policy. FHIR systems get provenance they can store. Without a shared format, each calculator, benchmark, and eval harness invents its own scoring and failure records cannot be compared. The format and 128 test vectors are usable now; the 16 example rules are unreviewed clinical content.</dd>
+        <dd>Evaluators can grade and replay the exact calculation. Clinicians and auditors can inspect the cited formula and rounding policy. Hospital FHIR systems get a standard audit trail they can store. Without a shared format, every calculator and benchmark invents its own grading and failure records cannot be compared.</dd>
       </div>
       <div>
         <dt>Current status</dt>
-        <dd><strong>Adoptable today:</strong> the format, JSON Schema, 128 conformance vectors, exact-decimal/UCUM evaluator, replay tokens, Inspect AI scorer, and provenance mappings. <strong>Awaiting clinician sign-off:</strong> the 16 reference rules are unreviewed clinical content (<a href="https://github.com/zz-plant/clinical-calculation-evidence/issues/6">issue #6</a>).</dd>
+        <dd><strong>Adoptable today:</strong> the format, JSON Schema, 128 test cases, exact-decimal/UCUM checker, replay codes, Inspect AI scorer, and FHIR/PROV mappings. <strong>Awaiting clinician sign-off:</strong> the 16 example rules are unreviewed clinical content (<a href="https://github.com/zz-plant/clinical-calculation-evidence/issues/6">issue #6</a>).</dd>
       </div>
     </dl>
   </section>
