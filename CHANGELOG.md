@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses semantic versioning for the package, with independent versions for the schema (`cce/0.1`) and rules.
 
+## [0.1.4](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.3...v0.1.4) (2026-12-27)
+
+
+### Features
+
+* **site:** add use-case paths, diff artifact, icons, and calculation mark ([6e15d76](https://github.com/zz-plant/clinical-calculation-evidence/commit/6e15d7696d50b652188eb0641ea2cca70c5f1d29))
+* **site:** plain-language positioning and evidence-plate art direction ([087c27f](https://github.com/zz-plant/clinical-calculation-evidence/commit/087c27f647060ed546db2429d2ec8920ade27b0e))
+
+
+### Documentation
+
+* **readme:** add ecosystem fit and audience paths, drop redundant feature list ([075143d](https://github.com/zz-plant/clinical-calculation-evidence/commit/075143d44f34e85e6b2f09a80942dd0921bc5fa8))
+* remove AI copywriting tics and sharpen the CCE tagline ([144d289](https://github.com/zz-plant/clinical-calculation-evidence/commit/144d28998dd4f0566a3e4ebd5e26bc2e2ac53a16))
+* separate adoptable format from unreviewed clinical rules ([c34ce37](https://github.com/zz-plant/clinical-calculation-evidence/commit/c34ce377fcef47ef2f1ed82f6b1116b683385b4e))
+* **site:** explain what CCE is, why it matters, and where it fits ([f13f924](https://github.com/zz-plant/clinical-calculation-evidence/commit/f13f9243cdca3425d380065d410ecd10512676bd))
+
 ## [0.1.3](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.2...v0.1.3) (2026-12-27)
 
 
