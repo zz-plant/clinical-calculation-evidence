@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cce:v0:run-and-diff-receipt",
+  "title": "Run Manifest and DiffReceipt",
+  "description": "Declarative custody metadata and diff evidence built on the CCE envelope. Seal is SHA-256 over canonical JSON excluding the seal object; ed25519 is optional.",
+  "$defs": {
+    "SchemaVersion": { "const": "cce/0.1" },
+    "Digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "RiskClass": { "enum": ["clinical", "non_clinical"] },
+    "CustodyState": { "enum": ["ACTIVE", "LEASE_EXPIRED", "QUARANTINED"] },
+    "LeaseBasis": { "enum": ["payer_update_cadence", "drift_slope", "calendar_review"] },
+    "QuarantineTarget": { "enum": ["manual_queue", "deterministic_fallback", "hard_hold"] },
+    "RecommendedAction": { "enum": ["manual_queue", "deterministic_fallback", "hard_hold", "none"] },
+    "ArtifactKey": {
+      "enum": ["model_digest", "prompt_hash", "policy_hash", "payer_table_hash", "retrieval_index_hash"]
+    },
+    "Trigger": { "enum": ["threshold_crossed", "lease_expired", "manual_audit"] },
+    "EnforcementMode": { "enum": ["observed_only", "enforced_downstream"] },
+    "ActionTaken": { "enum": ["none", "quarantine_recommended", "break_glass_override", "reverted"] },
+    "Seal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256"],
+      "properties": {
+        "sha256": { "$ref": "#/$defs/Digest" },
+        "ed25519_sig": { "type": "string", "minLength": 1 },
+        "witness_digest": { "$ref": "#/$defs/Digest" },
+        "replay_token": { "type": "string", "pattern": "^(cce1_|tpbt2_)" }
+      }
+    },
+    "RunManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "id",
+        "created_at",
+        "risk_class",
+        "custody",
+        "artifacts",
+        "cohort_summary",
+        "seal"
+      ],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "id": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "risk_class": { "$ref": "#/$defs/RiskClass" },
+        "custody": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stewards",
+            "lease_expires_at",
+            "lease_basis",
+            "quarantine_target",
+            "state"
+          ],
+          "properties": {
+            "stewards": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["clinical", "engineering"],
+              "properties": {
+                "clinical": { "type": "string", "minLength": 1 },
+                "engineering": { "type": "string", "minLength": 1 }
+              }
+            },
+            "lease_expires_at": { "type": "string", "format": "date-time" },
+            "lease_basis": { "$ref": "#/$defs/LeaseBasis" },
+            "quarantine_target": { "$ref": "#/$defs/QuarantineTarget" },
+            "state": { "$ref": "#/$defs/CustodyState" }
+          }
+        },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model_digest", "prompt_hash", "policy_hash", "payer_table_hash"],
+          "properties": {
+            "model_digest": { "$ref": "#/$defs/Digest" },
+            "prompt_hash": { "$ref": "#/$defs/Digest" },
+            "policy_hash": { "$ref": "#/$defs/Digest" },
+            "payer_table_hash": { "$ref": "#/$defs/Digest" },
+            "retrieval_index_hash": { "$ref": "#/$defs/Digest" }
+          }
+        },
+        "cohort_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cohort_digest", "sample_size"],
+          "properties": {
+            "cohort_digest": { "$ref": "#/$defs/Digest" },
+            "sample_size": { "type": "integer", "minimum": 0 },
+            "denial_rate": { "type": "number" },
+            "calibration_ece": { "type": "number" },
+            "abstention_rate": { "type": "number" }
+          }
+        },
+        "seal": { "$ref": "#/$defs/Seal" }
+      }
+    },
+    "DiffReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "id",
+        "generated_at",
+        "risk_class",
+        "trigger",
+        "enforcement_mode",
+        "before_manifest_digest",
+        "after_manifest_digest",
+        "diffs",
+        "custody_transition",
+        "seal"
+      ],
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/SchemaVersion" },
+        "id": { "type": "string", "minLength": 1 },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "risk_class": { "$ref": "#/$defs/RiskClass" },
+        "trigger": { "$ref": "#/$defs/Trigger" },
+        "enforcement_mode": { "$ref": "#/$defs/EnforcementMode" },
+        "before_manifest_digest": { "$ref": "#/$defs/Digest" },
+        "after_manifest_digest": { "$ref": "#/$defs/Digest" },
+        "diffs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["artifacts_changed", "cohort_digest", "metrics_delta"],
+          "properties": {
+            "artifacts_changed": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/ArtifactKey" },
+              "uniqueItems": true
+            },
+            "cohort_digest": { "$ref": "#/$defs/Digest" },
+            "metrics_delta": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "denial_rate_delta": { "type": "number" },
+                "calibration_ece_delta": { "type": "number" },
+                "abstention_rate_delta": { "type": "number" },
+                "threshold_breached": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
+        "custody_transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from_state", "to_state", "recommended_action", "action_taken"],
+          "properties": {
+            "from_state": { "$ref": "#/$defs/CustodyState" },
+            "to_state": { "$ref": "#/$defs/CustodyState" },
+            "recommended_action": { "$ref": "#/$defs/RecommendedAction" },
+            "action_taken": { "$ref": "#/$defs/ActionTaken" },
+            "approver": { "type": "string", "minLength": 1 }
+          }
+        },
+        "break_glass": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["actor", "reason", "capa_ticket", "expires_at"],
+          "properties": {
+            "actor": { "type": "string", "minLength": 1 },
+            "reason": { "type": "string", "minLength": 1 },
+            "capa_ticket": { "type": "string", "minLength": 1 },
+            "expires_at": { "type": "string", "format": "date-time" }
+          }
+        },
+        "seal": { "$ref": "#/$defs/Seal" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "custody_transition": {
+                "properties": { "action_taken": { "const": "break_glass_override" } },
+                "required": ["action_taken"]
+              }
+            },
+            "required": ["custody_transition"]
+          },
+          "then": { "required": ["break_glass"] }
+        },
+        {
+          "if": { "required": ["break_glass"] },
+          "then": {
+            "properties": {
+              "custody_transition": {
+                "properties": { "action_taken": { "const": "break_glass_override" } },
+                "required": ["action_taken"]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/RunManifest" },
+    { "$ref": "#/$defs/DiffReceipt" }
+  ]
+}

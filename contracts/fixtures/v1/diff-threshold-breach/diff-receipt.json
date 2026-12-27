@@ -1,0 +1,34 @@
+{
+  "after_manifest_digest": "sha256:5b40103fe5666f260643778ae576017648b3c0f651c20452a7daec45c0b64818",
+  "before_manifest_digest": "sha256:802ff35f22ceba278041b097af4d2946435e3383fdf84b2a2eb71bffd1658750",
+  "custody_transition": {
+    "action_taken": "quarantine_recommended",
+    "approver": "clinical-steward@example.org",
+    "from_state": "ACTIVE",
+    "recommended_action": "deterministic_fallback",
+    "to_state": "ACTIVE"
+  },
+  "diffs": {
+    "artifacts_changed": [
+      "policy_hash",
+      "prompt_hash"
+    ],
+    "cohort_digest": "sha256:53736926ab17a73b36453cd8c6ded5d5439afcc65c193167706b47017353c5ed",
+    "metrics_delta": {
+      "abstention_rate_delta": 0.005,
+      "calibration_ece_delta": 0.02,
+      "denial_rate_delta": 0.05,
+      "threshold_breached": "denial_rate_delta > +0.04"
+    }
+  },
+  "enforcement_mode": "observed_only",
+  "generated_at": "2026-12-26T00:00:00Z",
+  "id": "dr_17820b7d578e",
+  "risk_class": "clinical",
+  "schema_version": "cce/0.1",
+  "seal": {
+    "replay_token": "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ",
+    "sha256": "sha256:31a11cb2053978ac9fb79dc7a4aad17284afc1fbb240babc066b7009b8962e49"
+  },
+  "trigger": "threshold_crossed"
+}

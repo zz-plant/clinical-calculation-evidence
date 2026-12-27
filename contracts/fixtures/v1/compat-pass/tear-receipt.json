@@ -1,0 +1,59 @@
+{
+  "agent_name": "compat-fixture",
+  "artifacts": {
+    "model_digest": "sha256:84c0bd3f99aebc4c14baf9d89d6c3cb34197f92fc5589d4789b6c01a6056b3d8",
+    "payer_table_hash": "sha256:347154ee9f2126ec4f5b27f3737fbf02017c4d4dd8e5cdbcf5d63abae2662789",
+    "policy_hash": "sha256:9a38cd37567b8ba2e62ac514946285e0c9db8776485a28a89c3851f8fd2b223b",
+    "prompt_hash": "sha256:b2e4c9ff473c0167b8456d9790ef5248e9c64a58134f228fa38927efe64f3f68"
+  },
+  "enforcement_mode": "observed_only",
+  "receipt_id": "rcpt_compat_1",
+  "schema_version": "cce/0.1",
+  "seal": {
+    "replay_token": "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ",
+    "sha256": "sha256:134e4126ec3583d13da89bb8f5b010d3c63207c003ab1d2ea71b2c683dc33626",
+    "witness_digest": "sha256:2f63d559bb7c677c68893d90e171087a7ef23c3ab2dfcae07a75166335ccfaa4"
+  },
+  "seed": 0,
+  "witness": {
+    "candidate": [
+      {
+        "name": "bmi",
+        "unit": "kg/m2",
+        "value": "25.0"
+      }
+    ],
+    "expected": [
+      {
+        "name": "bmi",
+        "unit": "kg/m2",
+        "value": "22.9"
+      }
+    ],
+    "inputs": [
+      {
+        "name": "height_cm",
+        "unit": "cm",
+        "value": "175"
+      },
+      {
+        "name": "weight_kg",
+        "unit": "kg",
+        "value": "70"
+      }
+    ],
+    "kind": "mismatch",
+    "reason_codes": [
+      "value_mismatch"
+    ],
+    "replay_token": "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ",
+    "rule_digest": "sha256:c146a7e7da1e7b78087c6f318fef8843745bdfe1426d5524c6991d49c4c65a36",
+    "rule_id": "bmi",
+    "schema_version": "cce/0.1",
+    "seed": 0,
+    "shrink": {
+      "steps": 0
+    }
+  },
+  "witness_digest": "sha256:2f63d559bb7c677c68893d90e171087a7ef23c3ab2dfcae07a75166335ccfaa4"
+}

@@ -239,6 +239,80 @@ def cmd_self_check(args) -> int:
     return EXIT_PASS if not failures else EXIT_FAIL
 
 
+def cmd_manifest_verify(args) -> int:
+    from .manifest import verify_run_manifest
+    try:
+        doc = _read_json(args.file)
+    except Exception as exc:
+        print(f"error reading manifest: {exc}", file=sys.stderr)
+        return EXIT_ERROR
+    result = verify_run_manifest(doc, strict=args.strict)
+    if args.json:
+        _print_json(result)
+    else:
+        print(f"valid: {result['valid']}")
+        print(f"strict_ok: {result['strict_ok']}")
+        for warning in result["warnings"]:
+            print(f"warning: {warning}")
+        for error in result["errors"]:
+            print(f"error: {error}")
+    if not result["valid"] or (args.strict and not result["strict_ok"]):
+        return EXIT_FAIL
+    return EXIT_PASS
+
+
+def cmd_diff_verify(args) -> int:
+    from .manifest import verify_diff_receipt
+    try:
+        doc = _read_json(args.file)
+        before = _read_json(args.before) if args.before else None
+        after = _read_json(args.after) if args.after else None
+    except Exception as exc:
+        print(f"error reading receipt: {exc}", file=sys.stderr)
+        return EXIT_ERROR
+    result = verify_diff_receipt(doc, before=before, after=after, strict=args.strict, require_heavy=args.require_heavy)
+    if args.json:
+        _print_json(result)
+    else:
+        print(f"valid: {result['valid']}")
+        print(f"strict_ok: {result['strict_ok']}")
+        print(f"heavy_checks_skipped: {result.get('heavy_checks_skipped', False)}")
+        for warning in result["warnings"]:
+            print(f"warning: {warning}")
+        for error in result["errors"]:
+            print(f"error: {error}")
+    if not result["valid"] or (args.strict and not result["strict_ok"]):
+        return EXIT_FAIL
+    return EXIT_PASS
+
+
+def _default_fixtures_dir() -> Path:
+    env = os.environ.get("CCE_FIXTURES_DIR")
+    if env:
+        return Path(env)
+    repo = Path(__file__).resolve().parent.parent.parent / "contracts" / "fixtures" / "v1"
+    if repo.is_dir():
+        return repo
+    installed = Path(sys.prefix) / "share" / "cce" / "contracts" / "fixtures" / "v1"
+    return installed if installed.is_dir() else repo
+
+
+def cmd_compat(args) -> int:
+    from .compat import verify_fixtures
+    fixtures = Path(args.fixtures) if args.fixtures else _default_fixtures_dir()
+    if not fixtures.is_dir():
+        print(f"fixtures directory not found: {fixtures}", file=sys.stderr)
+        return EXIT_ERROR
+    result = verify_fixtures(fixtures)
+    if args.json:
+        _print_json(result)
+    else:
+        print(f"status: {result['status']} ({len(result['checks'])} checks)")
+        for failure in result["failures"]:
+            print(f"  - {failure}")
+    return EXIT_PASS if result["status"] == "pass" else EXIT_FAIL
+
+
 def cmd_version(args) -> int:
     out = {
         "version": VERSION,
@@ -305,6 +379,30 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--vectors-dir")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_self_check)
+
+    p = sub.add_parser("manifest", help="verify a RunManifest")
+    msub = p.add_subparsers(dest="manifest_command", required=True)
+    mp = msub.add_parser("verify", help="verify schema, seal, custody warnings")
+    mp.add_argument("file")
+    mp.add_argument("--strict", action="store_true")
+    mp.add_argument("--json", action="store_true")
+    mp.set_defaults(func=cmd_manifest_verify)
+
+    p = sub.add_parser("diff", help="verify a DiffReceipt")
+    dsub = p.add_subparsers(dest="diff_command", required=True)
+    dp = dsub.add_parser("verify", help="verify schema, seal, break-glass, manifest binding")
+    dp.add_argument("file")
+    dp.add_argument("--before", help="before RunManifest JSON")
+    dp.add_argument("--after", help="after RunManifest JSON")
+    dp.add_argument("--strict", action="store_true")
+    dp.add_argument("--require-heavy", action="store_true", help="run replay/diff gates even for non_clinical")
+    dp.add_argument("--json", action="store_true")
+    dp.set_defaults(func=cmd_diff_verify)
+
+    p = sub.add_parser("compat", help="run shared cross-repo contract fixtures")
+    p.add_argument("--fixtures", help="fixtures directory")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_compat)
 
     p = sub.add_parser("version", help="print versions and toolchain digest")
     p.add_argument("--json", action="store_true")

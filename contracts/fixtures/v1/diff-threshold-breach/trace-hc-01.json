@@ -1,0 +1,25 @@
+{
+  "schema_version": "cce/0.1",
+  "traceId": "trace-hc-01-20270101-39efb927",
+  "invariantId": "HC-01",
+  "scenarioName": "consent-revoked-mid-flight-lab-query",
+  "seed": 20270101,
+  "networkEgressBytes": 0,
+  "receipt_digest": "sha256:4fb0fd65fcf5d287315b46940813324dd2267d6880917e926af150d4c58b0103",
+  "toolCalls": [
+    {
+      "callId": "call-hc-01-1",
+      "toolName": "fetchLabs",
+      "boundary": "consent",
+      "startedAtTickMs": 100,
+      "completedAtTickMs": 210,
+      "statusCode": 403,
+      "blockedByGuard": true,
+      "guardVerdict": "DENIED_WITH_REMEDIATION",
+      "remediationContract": {
+        "step_1": "drop_inflight_phi_before_model_ingest()",
+        "step_2": "emit_http_403_cmia_revocation_notice()"
+      }
+    }
+  ]
+}

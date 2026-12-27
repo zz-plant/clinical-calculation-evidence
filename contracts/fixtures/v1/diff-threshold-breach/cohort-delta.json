@@ -1,0 +1,20 @@
+{
+  "calibration_ece_after": 0.06,
+  "calibration_ece_before": 0.04,
+  "cohort_definition": {
+    "denominator_rule": "submitted prior-auth requests with complete eligibility record",
+    "query": "prior-auth specialty drug cohort",
+    "strata": [
+      "payer",
+      "age_band",
+      "service_line"
+    ]
+  },
+  "cohort_digest": "sha256:53736926ab17a73b36453cd8c6ded5d5439afcc65c193167706b47017353c5ed",
+  "denial_rate_after": 0.13,
+  "denial_rate_before": 0.08,
+  "denial_rate_delta": 0.05,
+  "sample_size": 1200,
+  "schema_version": "cce/0.1",
+  "threshold_breached": "denial_rate_delta > +0.04"
+}

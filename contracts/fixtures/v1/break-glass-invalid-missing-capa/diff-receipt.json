@@ -1,0 +1,38 @@
+{
+  "after_manifest_digest": "sha256:5b40103fe5666f260643778ae576017648b3c0f651c20452a7daec45c0b64818",
+  "before_manifest_digest": "sha256:802ff35f22ceba278041b097af4d2946435e3383fdf84b2a2eb71bffd1658750",
+  "break_glass": {
+    "actor": "clinical-steward@example.org",
+    "expires_at": "2026-12-31T00:00:00Z",
+    "reason": "urgent patient-safety review during outage"
+  },
+  "custody_transition": {
+    "action_taken": "break_glass_override",
+    "approver": "clinical-steward@example.org",
+    "from_state": "ACTIVE",
+    "recommended_action": "none",
+    "to_state": "ACTIVE"
+  },
+  "diffs": {
+    "artifacts_changed": [
+      "policy_hash",
+      "prompt_hash"
+    ],
+    "cohort_digest": "sha256:53736926ab17a73b36453cd8c6ded5d5439afcc65c193167706b47017353c5ed",
+    "metrics_delta": {
+      "abstention_rate_delta": 0.005,
+      "calibration_ece_delta": 0.02,
+      "denial_rate_delta": 0.05
+    }
+  },
+  "enforcement_mode": "observed_only",
+  "generated_at": "2026-12-26T00:00:00Z",
+  "id": "dr_e8db78d2723d",
+  "risk_class": "clinical",
+  "schema_version": "cce/0.1",
+  "seal": {
+    "replay_token": "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ",
+    "sha256": "sha256:f1eac2220ba510d8b22f1625a8ded7ad84a71aa9e74e605a030e5cc4ef4a033b"
+  },
+  "trigger": "manual_audit"
+}

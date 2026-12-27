@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-26T00:00:00Z",
+  "checks": [
+    {
+      "name": "unit",
+      "status": "pass"
+    },
+    {
+      "name": "schema",
+      "status": "pass"
+    },
+    {
+      "name": "golden_prompts",
+      "status": "pass"
+    }
+  ],
+  "schema_version": "cce/0.1",
+  "status": "pass"
+}

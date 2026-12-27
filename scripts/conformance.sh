@@ -12,6 +12,7 @@ else
 fi
 
 "$PY" -m pytest -q
+"$PY" scripts/verify_compat.py
 "$CCE" vectors
 "$CCE" self-check
 "$PY" - <<'PY'

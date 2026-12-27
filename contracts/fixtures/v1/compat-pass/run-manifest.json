@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "model_digest": "sha256:84c0bd3f99aebc4c14baf9d89d6c3cb34197f92fc5589d4789b6c01a6056b3d8",
+    "payer_table_hash": "sha256:347154ee9f2126ec4f5b27f3737fbf02017c4d4dd8e5cdbcf5d63abae2662789",
+    "policy_hash": "sha256:9a38cd37567b8ba2e62ac514946285e0c9db8776485a28a89c3851f8fd2b223b",
+    "prompt_hash": "sha256:b2e4c9ff473c0167b8456d9790ef5248e9c64a58134f228fa38927efe64f3f68"
+  },
+  "cohort_summary": {
+    "abstention_rate": 0.02,
+    "calibration_ece": 0.04,
+    "cohort_digest": "sha256:53736926ab17a73b36453cd8c6ded5d5439afcc65c193167706b47017353c5ed",
+    "denial_rate": 0.08,
+    "sample_size": 1200
+  },
+  "created_at": "2026-12-26T00:00:00Z",
+  "custody": {
+    "lease_basis": "payer_update_cadence",
+    "lease_expires_at": "2027-01-31T00:00:00Z",
+    "quarantine_target": "deterministic_fallback",
+    "state": "ACTIVE",
+    "stewards": {
+      "clinical": "clinical-steward@example.org",
+      "engineering": "engineering-steward@example.org"
+    }
+  },
+  "id": "run_compat_1",
+  "risk_class": "clinical",
+  "schema_version": "cce/0.1",
+  "seal": {
+    "sha256": "sha256:e642cfbe298655d5e0981d721b114b92226c70618f8fbcb1154b37d8054af9f7"
+  }
+}

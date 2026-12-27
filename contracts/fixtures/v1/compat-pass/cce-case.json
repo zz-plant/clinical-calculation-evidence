@@ -1,0 +1,32 @@
+{
+  "candidate": {
+    "candidate_id": "compat-bmi-wrong",
+    "outputs": [
+      {
+        "name": "bmi",
+        "unit": "kg/m2",
+        "value": "25.0"
+      }
+    ],
+    "rule_id": "bmi",
+    "schema_version": "cce/0.1"
+  },
+  "case": {
+    "case_id": "compat-bmi-1",
+    "inputs": [
+      {
+        "name": "weight_kg",
+        "unit": "kg",
+        "value": "70"
+      },
+      {
+        "name": "height_cm",
+        "unit": "cm",
+        "value": "175"
+      }
+    ],
+    "rule_id": "bmi",
+    "schema_version": "cce/0.1",
+    "seed": 0
+  }
+}

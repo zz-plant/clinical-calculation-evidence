@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "model_digest": "sha256:84c0bd3f99aebc4c14baf9d89d6c3cb34197f92fc5589d4789b6c01a6056b3d8",
+    "payer_table_hash": "sha256:347154ee9f2126ec4f5b27f3737fbf02017c4d4dd8e5cdbcf5d63abae2662789",
+    "policy_hash": "sha256:3794a642859cd5132bb3cee14b96bfbebeedfde2f1c40ae1607922ab3410576e",
+    "prompt_hash": "sha256:c49182b3617e426d857f5b296df9fc01756aed95b10870d2a264fa9703e3eac8"
+  },
+  "cohort_summary": {
+    "abstention_rate": 0.02,
+    "calibration_ece": 0.045,
+    "cohort_digest": "sha256:53736926ab17a73b36453cd8c6ded5d5439afcc65c193167706b47017353c5ed",
+    "denial_rate": 0.09,
+    "sample_size": 500
+  },
+  "created_at": "2026-11-01T00:00:00Z",
+  "custody": {
+    "lease_basis": "calendar_review",
+    "lease_expires_at": "2026-12-01T00:00:00Z",
+    "quarantine_target": "manual_queue",
+    "state": "LEASE_EXPIRED",
+    "stewards": {
+      "clinical": "clinical-steward@example.org",
+      "engineering": "engineering-steward@example.org"
+    }
+  },
+  "id": "run_compat_lease_expired",
+  "risk_class": "clinical",
+  "schema_version": "cce/0.1",
+  "seal": {
+    "sha256": "sha256:93a42cc97045afad5c40b12b1f50abea6e4202495e7226ee2cc7349bbf6e3bc1"
+  }
+}
