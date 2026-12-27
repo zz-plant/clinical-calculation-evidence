@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses semantic versioning for the package, with independent versions for the schema (`cce/0.1`) and rules.
 
+## [0.1.2](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.1...v0.1.2) (2026-12-27)
+
+
+### Documentation
+
+* add evaluator crosswalk and OathMCP mapping ([a70a28a](https://github.com/zz-plant/clinical-calculation-evidence/commit/a70a28a9e269907501b2bd8b0e5bf29cdd18f565))
+* add landing page and badges ([5197fdc](https://github.com/zz-plant/clinical-calculation-evidence/commit/5197fdc70b40d8e70596524ba550722209b090a8))
+* add Open Graph metadata and social preview to Pages ([d31d15f](https://github.com/zz-plant/clinical-calculation-evidence/commit/d31d15fd7465b66960b1a2e7f91811dc670dcc4b))
+* add replay token inspector and rule manifest sync check ([c21bcec](https://github.com/zz-plant/clinical-calculation-evidence/commit/c21bcecfa0368f97bab0a4faf377dc3fedf5a142))
+* add social preview banner and upload note ([65a8a42](https://github.com/zz-plant/clinical-calculation-evidence/commit/65a8a42cf77efc1744dfa4ec7e12e68ced1daf6a))
+* add token inspector badge ([5d4c847](https://github.com/zz-plant/clinical-calculation-evidence/commit/5d4c8473ce988051a866212281a5c507d69ce1bc))
+
 ## [0.1.1](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.0...v0.1.1) (2026-12-27)
 
 
