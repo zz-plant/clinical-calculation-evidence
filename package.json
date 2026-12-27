@@ -1,0 +1,17 @@
+{
+  "name": "clinical-calculation-evidence-edge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit",
+    "test": "bun test edge/tests"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
+    "@types/bun": "1.5.0",
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
+  }
+}

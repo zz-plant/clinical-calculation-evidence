@@ -1,0 +1,4 @@
+# Local development only. Never reuse these values in production.
+ALLOW_INSECURE_DEV=true
+TURNSTILE_SITEKEY=1x00000000000000000000AA
+TURNSTILE_ACTION=cce-replay

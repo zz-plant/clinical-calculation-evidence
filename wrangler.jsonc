@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clinical-calculation-evidence-edge",
+  "main": "edge/src/index.ts",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./edge/public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REPLAY_SANDBOX",
+        "class_name": "ReplaySandbox"
+      }
+    ]
+  },
+  "containers": [
+    {
+      "class_name": "ReplaySandbox",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "sandbox": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "exports": {
+    "ReplaySandbox": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "vars": {
+    "TURNSTILE_ACTION": "cce-replay",
+    "TURNSTILE_SITEKEY": "",
+    "TURNSTILE_HOSTNAMES": ""
+  }
+}

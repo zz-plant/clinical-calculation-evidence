@@ -46,7 +46,7 @@ CCE checks the calculation and where it came from; tear-health checks what happe
 
 ## Inspect a replay token
 
-Paste a `cce1_` token at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker with `cce replay <token>`.
+Paste a `cce1_` token at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker locally with `cce replay <token>`, or run it in a network-isolated Cloudflare Container with the optional Worker in [`docs/edge.md`](docs/edge.md).
 
 ## For evaluators
 

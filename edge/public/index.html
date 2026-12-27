@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCE · isolated replay</title>
+<meta name="description" content="Run cce replay inside a network-isolated Python container on Cloudflare Containers.">
+<style>
+  :root { --paper:#e6ebe7; --sheet:#f7f9f6; --ink:#0f1a17; --muted:#52615b; --rule:#b8c6be; --rule-soft:#d6dfd9; --signal:#c33325; --signal-deep:#8e241a; --pass:#0d6a59; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family: Georgia, "Iowan Old Style", serif; line-height:1.5; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 64px; }
+  .masthead { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .masthead svg { width:30px; height:30px; border-radius:6px; }
+  .kicker { font-family: ui-monospace, Menlo, monospace; font-size:.68rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height:.98; letter-spacing:-.03em; margin: 14px 0 12px; font-weight:760; }
+  h1 em { color: var(--signal); font-style: italic; font-weight:560; }
+  .sub { color: var(--muted); font-size:1.05rem; max-width: 660px; margin: 0 0 22px; }
+  .panel { background: var(--sheet); border:1px solid var(--rule); border-top:3px solid var(--ink); border-radius:6px; padding:20px; box-shadow:6px 6px 0 var(--rule-soft); margin-top:20px; }
+  .plate-head { display:flex; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--rule); font-family: ui-monospace, Menlo, monospace; font-size:.66rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  textarea { width:100%; min-height:90px; margin-top:12px; padding:12px; border:1px solid var(--rule); border-radius:6px; background:var(--sheet); color:var(--ink); font-family: ui-monospace, Menlo, monospace; font-size:.72rem; line-height:1.45; resize:vertical; }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin: 12px 0 4px; }
+  button { font-family: ui-monospace, Menlo, monospace; font-size:.8rem; font-weight:700; letter-spacing:.04em; padding:10px 16px; border-radius:3px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; box-shadow:3px 3px 0 var(--signal); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .note { color: var(--muted); font-size:.86rem; border-left:2px solid var(--signal); padding-left:12px; margin: 16px 0 0; }
+  .verdict { display:inline-block; margin-top:14px; font-family: ui-monospace, Menlo, monospace; font-size:.7rem; font-weight:800; letter-spacing:.12em; padding:4px 8px; border:2px solid var(--signal); color:var(--signal-deep); border-radius:2px; transform:rotate(-2deg); background:var(--sheet); }
+  .verdict.pass { border-color: var(--pass); color: var(--pass); }
+  table { width:100%; border-collapse:collapse; margin-top:14px; font-family: ui-monospace, Menlo, monospace; font-size:.76rem; table-layout:fixed; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--rule); overflow-wrap:anywhere; }
+  th { font-size:.64rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  td.num { text-align:right; }
+  .ok { color: var(--pass); font-weight:700; }
+  .bad { color: var(--signal-deep); font-weight:700; }
+  pre { background:#0b1714; color:#e9f1ec; padding:14px 16px; border-radius:6px; overflow-x:auto; font-family: ui-monospace, Menlo, monospace; font-size:.7rem; line-height:1.55; margin-top:14px; }
+  .hidden { display:none; }
+  footer { margin-top:40px; border-top:1px solid var(--rule); padding-top:14px; font-family: ui-monospace, Menlo, monospace; font-size:.66rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0f1a17"/><path d="M22 14h-8v36h8M42 14h8v36h-8" fill="none" stroke="#9be6ca" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 23h16M24 32h10M24 41h14" stroke="#9be6ca" stroke-width="3.5" stroke-linecap="round"/><circle cx="41" cy="32" r="3" fill="#c33325"/></svg>
+    <div class="kicker">Clinical Calculation Evidence · isolated replay</div>
+  </div>
+  <h1>Replay the verdict<br><em>in a sandbox.</em></h1>
+  <p class="sub">Paste a <code>cce1_</code> token. A Cloudflare Container runs <code>cce replay</code> with network access disabled and returns the verdict, expected vs candidate values, and digests. The Python checker never runs on the host.</p>
+
+  <div class="panel">
+    <div class="plate-head"><span>Isolated replay · Python 3.12 container</span><span>network disabled</span></div>
+    <textarea id="token" spellcheck="false" autocomplete="off" placeholder="cce1_..."></textarea>
+    <div class="controls">
+      <button id="run" type="button">Run isolated replay</button>
+      <span id="status" class="kicker"></span>
+    </div>
+    <div id="turnstile"></div>
+    <p id="turnstile-note" class="note hidden">Turnstile is not configured on this deployment yet. Set <code>TURNSTILE_SITEKEY</code> and <code>TURNSTILE_SECRET</code>.</p>
+  </div>
+
+  <div id="result" class="panel hidden" aria-live="polite"></div>
+
+  <p class="note">Synthetic data only. The 16 reference rules are unreviewed clinical content. <a href="https://zz-plant.github.io/clinical-calculation-evidence/">Back to CCE</a> · <a href="https://zz-plant.github.io/clinical-calculation-evidence/replay/">Browser token inspector</a>.</p>
+
+  <footer>Apache-2.0 · Clinical Calculation Evidence</footer>
+</div>
+
+<script>
+const EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ";
+const $ = (id) => document.getElementById(id);
+const tokenEl = $("token");
+const runBtn = $("run");
+const statusEl = $("status");
+const resultEl = $("result");
+const turnstileEl = $("turnstile");
+const noteEl = $("turnstile-note");
+let widgetId = null;
+let config = { turnstileSiteKey: "", turnstileAction: "cce-replay", replayPath: "/api/replay" };
+tokenEl.value = EXAMPLE;
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+function loadTurnstileScript() {
+  return new Promise((resolve, reject) => {
+    if (window.turnstile) return resolve();
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true; script.defer = true;
+    script.onload = resolve; script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+async function setupTurnstile() {
+  if (!config.turnstileSiteKey) { noteEl.classList.remove("hidden"); return; }
+  try {
+    await loadTurnstileScript();
+    widgetId = window.turnstile.render(turnstileEl, { sitekey: config.turnstileSiteKey, action: config.turnstileAction, theme: "light" });
+  } catch { statusEl.textContent = "Turnstile failed to load"; }
+}
+
+function outputRows(items) {
+  if (!Array.isArray(items) || items.length === 0) return '<tr><td colspan="3">—</td></tr>';
+  return items.map((o) => `<tr><td>${escapeHtml(o.name ?? "")}</td><td class="num">${escapeHtml(o.value ?? "")}</td><td>${escapeHtml(o.unit ?? "")}</td></tr>`).join("");
+}
+
+function renderResult(data) {
+  const expected = new Map((data.expected || []).map((o) => [o.name, o]));
+  const candidate = new Map((data.candidate || []).map((o) => [o.name, o]));
+  const names = [...new Set([...expected.keys(), ...candidate.keys()])];
+  const rows = names.map((name) => {
+    const e = expected.get(name); const c = candidate.get(name);
+    const wrong = e && c && e.value !== c.value;
+    return `<tr><td>${escapeHtml(name)}</td><td class="num ${wrong ? "ok" : ""}">${escapeHtml(e?.value ?? "—")} ${escapeHtml(e?.unit ?? "")}</td><td class="num ${wrong ? "bad" : ""}">${escapeHtml(c?.value ?? "—")} ${escapeHtml(c?.unit ?? "")}</td></tr>`;
+  }).join("");
+  const pass = data.status === "pass";
+  resultEl.classList.remove("hidden");
+  resultEl.innerHTML = `
+    <div class="plate-head"><span>Verdict record · ${escapeHtml(data.ruleId ?? "unknown")} v${escapeHtml(data.ruleVersion ?? "")}</span><span>exit ${data.exitCode}</span></div>
+    <span class="verdict ${pass ? "pass" : ""}">${escapeHtml((data.status ?? "error").toUpperCase())} · ${escapeHtml(data.ruleId ?? "")}</span>
+    <p>${escapeHtml(data.explanation ?? data.error ?? "")}</p>
+    <table><thead><tr><th>Output</th><th>Expected</th><th>Candidate</th></tr></thead><tbody>${rows}</tbody></table>
+    <pre>${escapeHtml(JSON.stringify({ reasonCodes: data.reasonCodes, ruleDigest: data.ruleDigest, verdictDigest: data.verdictDigest }, null, 2))}</pre>
+  `;
+}
+
+async function run() {
+  runBtn.disabled = true;
+  statusEl.textContent = "running in isolated container…";
+  try {
+    const token = widgetId !== null && window.turnstile ? window.turnstile.getResponse(widgetId) : "";
+    const response = await fetch(config.replayPath || "/api/replay", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token: tokenEl.value.trim(), turnstileToken: token }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+      statusEl.textContent = "rejected";
+      resultEl.classList.remove("hidden");
+      resultEl.innerHTML = `<div class="plate-head"><span>Replay rejected</span><span>${response.status}</span></div><p>${escapeHtml(data.error || "request failed")}</p>${Array.isArray(data.details) ? `<pre>${escapeHtml(data.details.join("\\n"))}</pre>` : ""}`;
+    } else {
+      statusEl.textContent = "";
+      renderResult(data);
+    }
+    if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+  } catch (error) {
+    statusEl.textContent = "network error";
+    resultEl.classList.remove("hidden");
+    resultEl.innerHTML = `<div class="plate-head"><span>Network error</span></div><p>${escapeHtml(error.message)}</p>`;
+  } finally {
+    runBtn.disabled = false;
+  }
+}
+
+runBtn.addEventListener("click", run);
+fetch("/api/config").then((r) => r.json()).then((value) => { config = { ...config, ...value }; return setupTurnstile(); });
+</script>
+</body>
+</html>
