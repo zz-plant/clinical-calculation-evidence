@@ -12,9 +12,14 @@ import sys
 if sys.version_info < (3, 11):
     raise SystemExit("CCE requires Python 3.11+")
 PY
-[ -d .venv ] || python3 -m venv .venv
-.venv/bin/pip install -q -e ".[dev]"
-.venv/bin/pytest -q
+if command -v uv >/dev/null 2>&1; then
+  uv sync --frozen --extra dev
+else
+  echo "uv not found; falling back to pip (lockfile not verified)" >&2
+  [ -d .venv ] || python3 -m venv .venv
+  .venv/bin/pip install -q -e ".[dev]"
+fi
+.venv/bin/python -m pytest -q
 .venv/bin/cce vectors
 .venv/bin/cce self-check
 echo "== bootstrap complete"
