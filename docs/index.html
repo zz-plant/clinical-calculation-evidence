@@ -104,7 +104,7 @@
       <div class="layer"><span class="layer-label">tear-health</span><span class="layer-body">Stateful workflow checks around the calculation (HC-01..HC-10), guard intercepts, sealed receipts</span></div>
       <div class="layer"><span class="layer-label">Downstream consumers</span><span class="layer-body">Inspect AI scores, FHIR R4 provenance, W3C PROV, CI checks, and audit logs</span></div>
     </div>
-    <p class="artifact-foot">CCE checks the calculation and where it came from; tear-health checks what happens across the tool calls around it. Neither replaces calculator logic, an EHR or FHIR server, an LLM runtime, or an eval harness.</p>
+    <p class="artifact-foot">In a typical builder stack: Synthea gives you fake patients, a FHIR server like Medplum or HAPI holds the chart, MCP connects your AI agent, tear-health checks what the agent does across tool calls, and CCE proves that any medical math matches the cited formula, units, and rounding policy. Neither replaces calculator logic, an EHR, an LLM runtime, or an eval harness.</p>
   </section>
 
   <section class="use-cases" aria-labelledby="use-cases-title">

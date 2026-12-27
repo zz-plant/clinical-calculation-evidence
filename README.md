@@ -35,7 +35,7 @@ CCE bundles the exact inputs, units (UCUM), cited formula version, rounding rule
 | tear-health | Stateful workflow checks around the calculation (`HC-01`..`HC-10`), guard intercepts, sealed receipts |
 | Downstream consumers | Inspect AI scores, FHIR R4 `Provenance`, W3C PROV, CI checks, and audit logs |
 
-CCE checks the calculation and where it came from; tear-health checks what happens across the tool calls around it. Neither replaces calculator logic, an EHR or FHIR server, an LLM runtime, or an eval harness.
+In a typical clinical-builder stack: Synthea gives you fake patients, a FHIR server like Medplum or HAPI holds the chart, MCP connects your AI agent, `tear-health` checks what the agent does across tool calls, and `CCE` proves that any medical math matches the cited formula, units, and rounding policy. Neither replaces calculator logic, an EHR or FHIR server, an LLM runtime, or an eval harness.
 
 ## Use it when
 
