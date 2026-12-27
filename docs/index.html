@@ -10,29 +10,128 @@
 <meta property="og:image" content="https://zz-plant.github.io/clinical-calculation-evidence/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A deterministic, replayable, provenance-bearing verdict format for clinical calculations.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="kicker">Clinical Calculation Evidence · cce/0.1</div>
-  <h1>Prove the number,<br><em>not just the formula.</em></h1>
-  <p class="sub">A deterministic, replayable, provenance-bearing verdict format for clinical calculations. Exact decimal arithmetic, UCUM units, cited rounding, and self-contained replay tokens.</p>
-  <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
-  <div class="buttons">
-    <a class="btn" href="replay/">Inspect a token</a>
-    <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence">View on GitHub</a>
-    <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence/releases">Releases</a>
-    <a class="btn alt" href="https://zz-plant.github.io/tear-health/">Companion: tear-health</a>
-  </div>
-  <p class="note">CCE is an evaluation and provenance format, not medical advice, not a medical device, not clinical decision support, and not clinically validated. <a href="https://github.com/zz-plant/clinical-calculation-evidence#status-and-safety">Status and safety</a>.</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-decimal" viewBox="0 0 24 24">
+    <rect x="4" y="3" width="16" height="18" rx="1"/>
+    <path d="M8 8h8M8 12h5M8 16h3"/>
+    <circle cx="16" cy="15.5" r="1.2"/>
+  </symbol>
+  <symbol id="i-units" viewBox="0 0 24 24">
+    <path d="M6 4H3v16h3M18 4h3v16h-3"/>
+    <path d="M8 12h8M13 9l3 3-3 3"/>
+  </symbol>
+  <symbol id="i-diff" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="16" rx="1"/>
+    <path d="M3 10h18M3 15h18M11 4v16"/>
+  </symbol>
+  <symbol id="i-witness" viewBox="0 0 24 24">
+    <circle cx="8" cy="12" r="3"/>
+    <path d="M11 12h9M17 12v3M20 12v2"/>
+  </symbol>
+  <symbol id="i-provenance" viewBox="0 0 24 24">
+    <circle cx="4" cy="12" r="2"/>
+    <circle cx="12" cy="12" r="2"/>
+    <circle cx="20" cy="12" r="2"/>
+    <path d="M6 12h4M14 12h4"/>
+  </symbol>
+  <symbol id="i-scorer" viewBox="0 0 24 24">
+    <rect x="4" y="3" width="16" height="18" rx="1"/>
+    <path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M15 9h2M15 15h2"/>
+  </symbol>
+</svg>
 
-  <div class="grid">
-    <div class="card"><div class="n">EXACT</div><h3>Decimal by construction</h3><p>Measurements are decimal strings, never binary floats. Transcendentals run at 50 significant digits and round once at the declared precision.</p></div>
-    <div class="card"><div class="n">UNITS</div><h3>UCUM, not guesses</h3><p>A minimal exact UCUM subset checks dimensions and converts only with exact factors. Unknown codes are rejected.</p></div>
-    <div class="card"><div class="n">REPLAY</div><h3>Witnesses that replay</h3><p>A failing verdict carries a minimal witness and a self-contained <code>cce1_</code> token. Replay reproduces the verdict offline. <a href="replay/">Inspect one in the browser</a>.</p></div>
+<div class="wrap">
+  <div class="masthead">
+    <img src="assets/mark.svg" alt="" width="30" height="30">
+    <div class="kicker">Clinical Calculation Evidence · cce/0.1</div>
   </div>
+  <div class="hero single">
+    <div>
+      <h1>Prove the number,<br><em>not just the formula.</em></h1>
+      <p class="sub">A deterministic, replayable, provenance-bearing verdict format for clinical calculations. Exact decimal arithmetic, UCUM units, cited rounding, and self-contained replay tokens.</p>
+      <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
+      <div class="buttons">
+        <a class="btn" href="replay/">Inspect a token</a>
+        <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence">View on GitHub</a>
+        <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence/releases">Releases</a>
+        <a class="btn alt" href="https://zz-plant.github.io/tear-health/">Companion: tear-health</a>
+      </div>
+      <p class="note">CCE is an evaluation and provenance format, not medical advice, not a medical device, not clinical decision support, and not clinically validated. <a href="https://github.com/zz-plant/clinical-calculation-evidence#status-and-safety">Status and safety</a>.</p>
+    </div>
+  </div>
+
+  <section class="use-cases" aria-labelledby="use-cases-title">
+    <h2 id="use-cases-title" class="section">Use it when</h2>
+    <div class="paths">
+      <a class="path" href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/integrations/inspect_ai/README.md">
+        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-scorer"/></svg>Grade a model</span>
+        <h3>Grade model calculations with Inspect AI</h3>
+        <p>Score model JSON against the CCE rule core; attach the verdict, witness, and provenance to <code>Score.metadata</code>.</p>
+        <code>from cce.inspect_scorer import cce_scorer</code>
+      </a>
+      <a class="path" href="replay/">
+        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-witness"/></svg>Debug a mismatch</span>
+        <h3>Inspect expected vs candidate from a token</h3>
+        <p>Decode a <code>cce1_</code> token to see inputs, outputs, rule digest, and witness kind; re-execute with the reference checker.</p>
+        <code>cce replay cce1_…</code>
+      </a>
+      <a class="path" href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/spec/mappings.md">
+        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-provenance"/></svg>Emit provenance</span>
+        <h3>Attach FHIR R4 or W3C PROV evidence</h3>
+        <p>Turn a verdict record into FHIR R4 <code>Provenance</code> or PROV-JSON without inventing new unit syntax or provenance vocabulary.</p>
+        <code>cce provenance --record … --format fhir</code>
+      </a>
+      <a class="path" href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/README.md">
+        <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-units"/></svg>Check an implementation</span>
+        <h3>Run 128 language-independent vectors</h3>
+        <p>Test a calculator or evaluator against 16 rule suites using JSON Schema, canonical JSON, and exact decimal expectations.</p>
+        <code>cce vectors</code>
+      </a>
+    </div>
+  </section>
+
+  <section class="artifact" aria-labelledby="diff-title">
+    <div class="artifact-head">
+      <span class="meta">RULE bmi · v1.0.0 · witness kind mismatch</span>
+      <span class="pill">FAIL · MISMATCH</span>
+    </div>
+    <h2 id="diff-title">Expected vs candidate, with cited rule metadata</h2>
+    <div class="diff-grid">
+      <div>
+        <div class="formula">weight_kg / (height_cm / 100)^2</div>
+        <table class="diff">
+          <thead><tr><th>Output</th><th class="num" aria-label="Expected">Exp.</th><th class="num" aria-label="Candidate">Cand.</th><th class="num" aria-label="Delta">Δ</th></tr></thead>
+          <tbody>
+            <tr><td>bmi <span class="unit">kg/m2</span></td><td class="num right">22.9</td><td class="num wrong">25.0</td><td class="num wrong">+2.1</td></tr>
+          </tbody>
+        </table>
+        <p class="cite">Inputs: height_cm 175 cm · weight_kg 70 kg. Rounding: round-half-even to 1 decimal place. Reason: <code>value_mismatch</code>.</p>
+      </div>
+      <div>
+        <table class="diff kv">
+          <tbody>
+            <tr><th>Rule</th><td>bmi — Body Mass Index (BMI)</td></tr>
+            <tr><th>Citation</th><td>WHO, <em>Body mass index (BMI)</em>, 2024</td></tr>
+            <tr><th>Rule digest</th><td><code>sha256:c146a7e7…</code> <span class="pill pass">matches manifest</span></td></tr>
+            <tr><th>Replay</th><td><code>cce replay cce1_…</code> · <a href="replay/">inspect token</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="artifact-foot">The witness is self-contained: inputs, expected outputs, candidate outputs, rule digest, and witness kind. <a href="replay/">Open this BMI token in the inspector</a> to decode it in the browser.</p>
+  </section>
 
   <p class="note"><strong>Adoptable today:</strong> the format, schema, 128 conformance vectors, exact-decimal/UCUM evaluator, replay tokens, Inspect AI scorer, and provenance mappings. <strong>Awaiting clinician sign-off:</strong> the 16 reference rules are unreviewed clinical content.</p>
+
+  <div class="grid">
+    <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-decimal"/></svg>EXACT</div><h3>Decimal by construction</h3><p>Measurements are decimal strings, never binary floats. Transcendentals run at 50 significant digits and round once at the declared precision.</p></div>
+    <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-units"/></svg>UNITS</div><h3>UCUM, not guesses</h3><p>A minimal exact UCUM subset checks dimensions and converts only with exact factors. Unknown codes are rejected.</p></div>
+    <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-diff"/></svg>REPLAY</div><h3>Witnesses that replay</h3><p>A failing verdict carries a minimal witness and a self-contained <code>cce1_</code> token. Replay reproduces the verdict offline. <a href="replay/">Inspect one in the browser</a>.</p></div>
+  </div>
 
   <h2>Run the conformance suite</h2>
   <pre><span class="c">$</span> git clone https://github.com/zz-plant/clinical-calculation-evidence
