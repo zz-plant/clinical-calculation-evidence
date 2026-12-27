@@ -1,0 +1,38 @@
+{
+  "name": "clinical-calculation-evidence",
+  "version": "0.1.0",
+  "schema_version": "cce/0.1",
+  "language": "python",
+  "entrypoints": {
+    "cli": "src/cce/cli.py",
+    "library": "src/cce/__init__.py",
+    "inspect_scorer": "src/cce/inspect_scorer.py",
+    "schema": "schema/cce-v0.schema.json"
+  },
+  "commands": {
+    "bootstrap": "scripts/bootstrap.sh",
+    "conformance": "scripts/conformance.sh",
+    "tests": ".venv/bin/pytest -q",
+    "vectors": ".venv/bin/cce vectors",
+    "self_check": ".venv/bin/cce self-check",
+    "licenses": "scripts/check-licenses.py",
+    "game_day": "scripts/game-day.sh",
+    "contract": "python3 scripts/contract-check.py"
+  },
+  "key_paths": {
+    "spec": "spec",
+    "rules": "rules",
+    "vectors": "vectors",
+    "engine": "src/cce",
+    "examples": "examples",
+    "integrations": "integrations",
+    "schema": "schema"
+  },
+  "invariants": [
+    "exact decimal arithmetic; no binary floats in hashed artifacts",
+    "full 256-bit digests; canonical JSON; stable reason codes",
+    "vectors are the cross-language contract; hand-written expectations",
+    "no real patient data or PHI",
+    "rules are unreviewed until clinician sign-off is recorded"
+  ]
+}

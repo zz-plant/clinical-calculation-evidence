@@ -20,7 +20,7 @@ CCE is the evidence layer that clinical calculators, AI evaluation harnesses, an
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev]"    # or: ./scripts/bootstrap.sh
 
 cce vectors                       # run 128 conformance vectors across 16 rules
 cce self-check                    # vectors + seeded property tests
@@ -48,6 +48,8 @@ The `verify` command exits `0` for `pass`, `1` for `fail`, `2` for `invalid`, an
 | [`examples/`](examples/) | End-to-end case, candidate, record, witness, FHIR, and PROV examples |
 | [`scripts/generate_vectors.py`](scripts/generate_vectors.py) | Verifies hand-written expectations and regenerates vector files and the rule manifest |
 | [`GOVERNANCE.md`](GOVERNANCE.md) | Open specification change process and clinical-review policy |
+| [`AGENTS.md`](AGENTS.md) · [`repo-map.json`](repo-map.json) | Machine-readable repo map, commands, and invariants for contributors and coding agents |
+| [`docs/agent-boundaries.md`](docs/agent-boundaries.md) · [`docs/compatibility.md`](docs/compatibility.md) · [`docs/operations.md`](docs/operations.md) | Agent/scorer boundaries, versioning/migrations, drift and incident readiness |
 
 ## The evidence record
 

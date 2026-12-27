@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Full conformance check: tests, vectors, self-check, generator drift, example digests.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ -x .venv/bin/python ]; then
+  PY=".venv/bin/python"
+  CCE=".venv/bin/cce"
+else
+  PY="${PYTHON:-python3}"
+  CCE="${CCE_BIN:-cce}"
+fi
+
+"$PY" -m pytest -q
+"$CCE" vectors
+"$CCE" self-check
+"$PY" - <<'PY'
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, "src")
+from cce.identity import TOOLCHAIN_DIGEST
+
+for name in ("record_bmi_ok.json", "record_bmi_wrong.json"):
+    record = json.loads(Path("examples", name).read_text())
+    if record["provenance"]["toolchain_digest"] != TOOLCHAIN_DIGEST:
+        raise SystemExit(f"{name}: stale toolchain_digest; regenerate examples")
+print("ok   example records match current toolchain digest")
+PY
+
+"$PY" scripts/generate_vectors.py >/dev/null
+if ! git diff --exit-code -- vectors rules/manifest.json >/dev/null 2>&1; then
+  echo "FAIL vectors or manifest drifted; run scripts/generate_vectors.py and commit" >&2
+  exit 1
+fi
+echo "ok   vectors and manifest are up to date"

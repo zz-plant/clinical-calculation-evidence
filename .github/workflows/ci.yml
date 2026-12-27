@@ -24,16 +24,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
-      - name: Schema and tests
-        run: pytest -q
-      - name: Conformance vectors
-        run: cce vectors
-      - name: Seeded property tests
-        run: cce self-check --trials 200 --seeds 3
-      - name: Vectors are up to date
-        run: |
-          python scripts/generate_vectors.py
-          git diff --exit-code -- vectors rules/manifest.json
+      - name: License drift
+        run: python scripts/check-licenses.py
+      - name: Conformance
+        run: ./scripts/conformance.sh
 
   inspect-integration:
     runs-on: ubuntu-latest
@@ -48,3 +42,22 @@ jobs:
           pip install -e ".[dev,inspect]"
       - name: Inspect AI scorer tests
         run: pytest -q tests/test_inspect.py
+
+  cross-repo-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout tear-health (requires public repo or cross-repo token)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: zz-plant/tear-health
+          path: vendor/tear-health
+          token: ${{ secrets.CROSS_REPO_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cross-repo contract
+        env:
+          TEAR_HEALTH_REPO: vendor/tear-health
+        run: python3 scripts/contract-check.py

@@ -33,3 +33,11 @@ Do not include protected health information in issues, pull requests, test fixtu
 | Version | Supported |
 | --- | --- |
 | 0.1.x (schema `cce/0.1`) | security fixes only |
+
+## Supply chain and release integrity
+
+- Dependency updates: Dependabot PRs are grouped, cooled down, and require CI (tests, conformance, license drift).
+- License drift: `python scripts/check-licenses.py` fails on GPL/AGPL/SSPL/UNLICENSED or unknown dependency licenses outside the allowlist.
+- Releases: tag-triggered workflow builds sdist/wheel, attests SLSA provenance, signs artifacts with Sigstore, and publishes to PyPI via OIDC trusted publishing (no long-lived registry token).
+- Vectors and manifest drift: `scripts/conformance.sh` regenerates and fails on `git diff`.
+- Agent boundaries: see `docs/agent-boundaries.md` and `docs/operations.md`.
