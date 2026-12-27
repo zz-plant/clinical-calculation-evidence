@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -19,7 +20,17 @@ EXIT_FAIL = 1
 EXIT_INVALID = 2
 EXIT_ERROR = 3
 
-_DEFAULT_VECTORS = Path(__file__).resolve().parent.parent.parent / "vectors"
+def _default_vectors_dir() -> Path:
+    env = os.environ.get("CCE_VECTORS_DIR")
+    if env:
+        return Path(env)
+    repo = Path(__file__).resolve().parent.parent.parent / "vectors"
+    if repo.is_dir():
+        return repo
+    installed = Path(sys.prefix) / "share" / "cce" / "vectors"
+    if installed.is_dir():
+        return installed
+    return repo
 
 
 def _status_exit(status: str) -> int:
@@ -156,7 +167,7 @@ def cmd_fuzz(args) -> int:
 
 
 def cmd_vectors(args) -> int:
-    vectors_dir = Path(args.dir) if args.dir else _DEFAULT_VECTORS
+    vectors_dir = Path(args.dir) if args.dir else _default_vectors_dir()
     if not vectors_dir.is_dir():
         # Allow running from an installed package without the repo checkout.
         print(f"vectors directory not found: {vectors_dir}", file=sys.stderr)
@@ -190,7 +201,7 @@ def cmd_provenance(args) -> int:
 
 
 def cmd_self_check(args) -> int:
-    vectors_dir = Path(args.vectors_dir) if args.vectors_dir else _DEFAULT_VECTORS
+    vectors_dir = Path(args.vectors_dir) if args.vectors_dir else _default_vectors_dir()
     failures: list[str] = []
     if vectors_dir.is_dir():
         vec = run_all_vectors(vectors_dir)

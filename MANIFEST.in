@@ -1,0 +1,7 @@
+include README.md LICENSE CHANGELOG.md CITATION.cff AGENTS.md repo-map.json
+recursive-include vectors *.json
+recursive-include schema *.json
+recursive-include rules *.md *.json
+recursive-include spec *.md
+recursive-include examples *.json *.md
+recursive-include docs *.md

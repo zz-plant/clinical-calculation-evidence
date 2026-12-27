@@ -43,3 +43,8 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.setuptools.data-files]
+"share/cce/vectors" = ["vectors/*.json"]
+"share/cce/schema" = ["schema/*.json"]
+"share/cce/rules" = ["rules/manifest.json"]
