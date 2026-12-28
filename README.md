@@ -18,7 +18,7 @@ Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and v
 
 **Adoptable today (`cce/0.1`):** the format, JSON Schema, canonical JSON, 256-bit digests, stable reason codes, 128 conformance vectors across 16 rules, exact-decimal/UCUM reference evaluator, replay tokens, Inspect AI scorer, and FHIR R4 / W3C PROV mappings.
 
-**Gated on clinical review:** 0 of 16 reference rules have recorded clinician sign-off; they remain unreviewed clinical content ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). They demonstrate the format, not validated clinical guidance.
+**Gated on clinical review:** 0 of 16 reference rules have recorded clinician sign-off; they remain unreviewed clinical content ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). They demonstrate the format, not validated clinical guidance. Outreach draft: [`docs/clinician-outreach.md`](docs/clinician-outreach.md).
 
 ## What it solves
 
