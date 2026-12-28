@@ -26,7 +26,7 @@ A one-page map from healthcare AI evaluation and calculation frameworks to CCE a
 | **Google AMIE / longitudinal medication safety** | `cha2ds2_vasc`, `cockcroft_gault`, `egfr_ckd_epi_2021`, `vancomycin_loading_dose`, and `pediatric_mg_kg_dose` cover common anticoagulation and dosing calculations. Residual errors in Alterra’s post-training work (creatinine clearance miscalculation, wrong condition rule, anticoagulant transitions) are the failure modes this format binds. |
 | **Alterra Labs ClinicianBench** | `cce1_` tokens decode at https://zz-plant.github.io/clinical-calculation-evidence/replay/ and re-execute locally with `cce replay <token>`. CCE rules are unreviewed; use the format and vectors, not clinical validation claims. |
 | **HealthAdminBench / prior authorization** | `RunManifest`/`DiffReceipt` and `examples/green-ci-red-cohort`: CI is green, payer cohort denial-rate delta crosses +0.04, and a diff receipt binds before/after manifests, prompt and policy hashes, cohort definition digest, and action taken. |
-| **OathMCP / clinical calculator MCP servers** | OathMCP-style tools can emit CCE records as their evidence format. See `integrations/oathmcp/README.md` for the field mapping. |
+| **OathMCP / clinical calculator MCP servers** | OathMCP-style tools can emit CCE records as their evidence format. |
 | **Inspect AI** | `integrations/inspect_ai/` contains a scorer, example task, and a 32-case MedCalc-style slice; the scorer attaches verdict, witness, and provenance to `Score.metadata`. |
 
 ## Commands

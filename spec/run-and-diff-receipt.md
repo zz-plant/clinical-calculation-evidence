@@ -50,4 +50,4 @@ These records make custody declarative and drift visible without turning CCE int
 - tear-health runs its own verifier against the same pinned fixture commit (`bun run compat`).
 - CI gates run on PRs and on a schedule/dispatch so either repo's schema or digest module change is caught before a release.
 
-See `docs/procurement.md` for how these artifacts map to buyer conversations.
+These artifacts are engineering evidence; they do not replace legal, privacy, or clinical review.

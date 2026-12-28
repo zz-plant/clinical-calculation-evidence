@@ -24,7 +24,6 @@ Releases are tag-driven (`v*`). `.github/workflows/release.yml` builds, verifies
 ./scripts/bootstrap.sh
 ./scripts/conformance.sh
 python scripts/check-licenses.py
-./scripts/game-day.sh
 ```
 
 ## Rollback

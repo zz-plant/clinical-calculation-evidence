@@ -18,7 +18,7 @@ Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and v
 
 **Adoptable today (`cce/0.1`):** the format, JSON Schema, canonical JSON, 256-bit digests, stable reason codes, 128 conformance vectors across 16 rules, exact-decimal/UCUM reference evaluator, replay tokens, Inspect AI scorer, and FHIR R4 / W3C PROV mappings.
 
-**Gated on clinical review:** the 16 reference rules are unreviewed clinical content until clinician sign-off is recorded ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). They demonstrate the format, not validated clinical guidance.
+**Gated on clinical review:** 0 of 16 reference rules have recorded clinician sign-off; they remain unreviewed clinical content ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). They demonstrate the format, not validated clinical guidance.
 
 ## What it solves
 
@@ -50,7 +50,7 @@ Paste a `cce1_` token at [zz-plant.github.io/clinical-calculation-evidence/repla
 
 ## For evaluators
 
-Mapping to CHAI Agentic AI T&E metrics, MedCalc-Bench audit / open-book evaluation, Google AMIE medication safety, HealthAdminBench prior authorization, OathMCP, and Alterra Labs is in [`docs/for-evaluators.md`](docs/for-evaluators.md). An OathMCP field mapping sketch is in [`integrations/oathmcp/README.md`](integrations/oathmcp/README.md).
+Mapping to CHAI Agentic AI T&E metrics, MedCalc-Bench audit / open-book evaluation, Google AMIE medication safety, HealthAdminBench prior authorization, OathMCP, and Alterra Labs is in [`docs/for-evaluators.md`](docs/for-evaluators.md).
 
 ## Install
 
@@ -93,13 +93,12 @@ The `verify` command exits `0` for `pass`, `1` for `fail`, `2` for `invalid`, an
 | [`vectors/`](vectors/) | 128 language-independent conformance vectors in 16 suites |
 | [`src/cce/`](src/cce/) | Python reference implementation (exact decimal math, engine, replay, fuzz/shrink, provenance) |
 | [`integrations/inspect_ai/`](integrations/inspect_ai/) | Inspect AI scorer and example task |
-| [`integrations/oathmcp/`](integrations/oathmcp/) | OathMCP-style clinical calculator evidence mapping |
 | [`docs/for-evaluators.md`](docs/for-evaluators.md) | Evaluator crosswalk for CHAI, AMIE, HealthAdminBench, MedCalc-Bench, OathMCP |
 | [`examples/`](examples/) | End-to-end case, candidate, record, witness, FHIR, and PROV examples |
 | [`scripts/generate_vectors.py`](scripts/generate_vectors.py) | Verifies hand-written expectations and regenerates vector files and the rule manifest |
 | [`GOVERNANCE.md`](GOVERNANCE.md) | Open specification change process and clinical-review policy |
 | [`AGENTS.md`](AGENTS.md) · [`repo-map.json`](repo-map.json) | Machine-readable repo map, commands, and invariants for contributors and coding agents |
-| [`docs/agent-boundaries.md`](docs/agent-boundaries.md) · [`docs/compatibility.md`](docs/compatibility.md) · [`docs/operations.md`](docs/operations.md) | Agent/scorer boundaries, versioning/migrations, drift and incident readiness |
+| [`docs/agent-boundaries.md`](docs/agent-boundaries.md) · [`docs/compatibility.md`](docs/compatibility.md) | Agent/scorer boundaries and versioning/migrations |
 
 ## The evidence record
 

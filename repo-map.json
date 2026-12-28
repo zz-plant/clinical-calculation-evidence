@@ -16,7 +16,6 @@
     "vectors": ".venv/bin/cce vectors",
     "self_check": ".venv/bin/cce self-check",
     "licenses": "scripts/check-licenses.py",
-    "game_day": "scripts/game-day.sh",
     "contract": "python3 scripts/contract-check.py"
   },
   "key_paths": {

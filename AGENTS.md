@@ -9,7 +9,6 @@ Deterministic, replayable, provenance-bearing verdict format for clinical calcul
 - `.venv/bin/pytest -q` — full test suite
 - `.venv/bin/cce vectors` / `cce self-check` — conformance vectors and seeded property checks
 - `./scripts/check-licenses.py` — dependency license-drift check
-- `./scripts/game-day.sh` — rollback and replay drill
 - `python3 scripts/contract-check.py` — cross-repo contract with `tear-health`
 - `python3 scripts/generate_vectors.py` — verify hand-written expectations and regenerate vectors/manifest
 
@@ -21,7 +20,7 @@ Deterministic, replayable, provenance-bearing verdict format for clinical calcul
 - `vectors/` — 16 rule suites, 128 conformance cases (language-independent contract)
 - `src/cce/` — Python reference engine, exact decimal math, replay tokens, fuzz/shrink, provenance, Inspect AI scorer
 - `integrations/inspect_ai/` — Inspect AI scorer, example task, MedCalc-style slice
-- `scripts/` — bootstrap, conformance, licenses, game-day, contract, vector generation
+- `scripts/` — bootstrap, conformance, licenses, contract, vector generation
 - `docs/` — agent boundaries, compatibility/migrations, operations
 - `repo-map.json` — machine-readable map
 
