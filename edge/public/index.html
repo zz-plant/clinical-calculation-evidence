@@ -42,7 +42,7 @@
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0f1a17"/><path d="M22 14h-8v36h8M42 14h8v36h-8" fill="none" stroke="#9be6ca" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 23h16M24 32h10M24 41h14" stroke="#9be6ca" stroke-width="3.5" stroke-linecap="round"/><circle cx="41" cy="32" r="3" fill="#c33325"/></svg>
     <div class="kicker">Clinical Calculation Evidence · isolated replay</div>
   </div>
-  <h1>Replay the verdict<br><em>in a sandbox.</em></h1>
+  <h1>Verify the math<br><em>in a sandbox.</em></h1>
   <p class="sub">Paste a <code>cce1_</code> token. A Cloudflare Container runs <code>cce replay</code> with network access disabled and returns the verdict, expected vs candidate values, and digests. The Python checker never runs on the host.</p>
 
   <div class="panel">
@@ -64,7 +64,7 @@
 </div>
 
 <script>
-const EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ";
+const EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiNjYwIn1dLCJkIjoic2hhMjU2OjRmMTFmMGQyZjliMDJlY2UwY2U5NjhmNDViMjQ0NDhmMTE1OGM1ZGNiNDQ0MmUwMDFjYTJiNGJiYzJlZmEwNTkiLCJlIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiMjk5In1dLCJpIjpbeyJuYW1lIjoiZG9zZV9wZXJfa2ciLCJ1bml0IjoibWcva2ciLCJ2YWx1ZSI6IjE1In0seyJuYW1lIjoibWF4X3NpbmdsZV9kb3NlIiwidW5pdCI6Im1nIiwidmFsdWUiOiIxMDAwIn0seyJuYW1lIjoid2VpZ2h0X2tnIiwidW5pdCI6IltsYl9hdl0iLCJ2YWx1ZSI6IjQ0In1dLCJrIjoibWlzbWF0Y2giLCJyIjoicGVkaWF0cmljX21nX2tnX2Rvc2UiLCJyYyI6WyJ2YWx1ZV9taXNtYXRjaCJdLCJzIjowLCJ2IjoiY2NlLzAuMSJ9";
 const $ = (id) => document.getElementById(id);
 const tokenEl = $("token");
 const runBtn = $("run");

@@ -27,7 +27,7 @@ manifest. Do not record a name without consent.
 ## What the reviewer gets
 
 - The rule list with citations and rounding policies: [`../rules/README.md`](../rules/README.md)
-- A browser replay inspector for a failing BMI calculation:
+- A browser replay inspector for a failing pediatric weight-based dose calculation:
   https://zz-plant.github.io/clinical-calculation-evidence/replay/
 - A live isolated replay container (Python checker, network disabled):
   https://clinical-calculation-evidence-edge.kanavj.workers.dev

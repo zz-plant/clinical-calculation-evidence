@@ -22,7 +22,7 @@ Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and v
 
 ## What it solves
 
-Healthcare runs on standard medical formulas: kidney function, weight-based drug dosing, BMI, heart rhythm intervals, and blood-clot risk scores. If an AI model or calculator returns `25.0 kg/m2` where the cited BMI formula gives `22.9`, a normal answer log only shows the wrong number. It cannot tell you whether the system mixed up units (like pounds vs. kilograms), rounded differently, used an outdated formula version, or hallucinated. Without a shared evidence format, every calculator and benchmark invents its own grading, and failures cannot be compared or replayed across tools.
+Healthcare runs on standard medical formulas: kidney function, weight-based drug dosing, BMI, heart rhythm intervals, and blood-clot risk scores. If an AI model or calculator returns `660 mg` for a 44 lb child where the cited weight-based rule gives `299 mg`, a normal answer log only shows the wrong number. It cannot tell you whether the system treated pounds as kilograms, rounded differently, used an outdated formula version, or hallucinated. Without a shared evidence format, every calculator and benchmark invents its own grading, and failures cannot be compared or replayed across tools.
 
 CCE bundles the exact inputs, units (UCUM), cited formula version, rounding rule, expected decimal result, candidate answer, pass/fail verdict, and tamper-evident digests into one record. Failing cases carry a short `cce1_` replay code so an engineer, clinician, or auditor can reopen the exact mistake offline and see where the math diverged.
 

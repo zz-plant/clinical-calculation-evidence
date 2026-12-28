@@ -6,10 +6,10 @@
 <title>Clinical Calculation Evidence (CCE)</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Clinical Calculation Evidence (CCE)">
-<meta property="og:description" content="A deterministic verdict format for clinical calculations, with replayable provenance.">
+<meta property="og:description" content="Verify the math behind clinical decisions: a deterministic verdict format for clinical calculations with replayable provenance.">
 <meta property="og:image" content="https://zz-plant.github.io/clinical-calculation-evidence/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A deterministic verdict format for clinical calculations, with replayable provenance.">
+<meta name="description" content="Verify the math behind clinical decisions: a deterministic verdict format for clinical calculations with replayable provenance.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -51,7 +51,7 @@
   </div>
   <div class="hero">
     <div>
-      <h1>Prove the number.<br><em>Replay the verdict.</em></h1>
+      <h1>Verify the math<br><em>behind clinical decisions.</em></h1>
       <p class="sub">A standard "show your work" receipt for medical math. Captures exact inputs, units, cited formula version, rounding rules, and a pass/fail verdict you can replay offline.</p>
       <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
       <div class="buttons">
@@ -62,13 +62,13 @@
       </div>
       <p class="note">CCE is an evaluation and provenance format, not medical advice, not a medical device, not clinical decision support, and not clinically validated. <a href="https://github.com/zz-plant/clinical-calculation-evidence#status-and-safety">Status and safety</a>.</p>
     </div>
-    <aside class="plate" aria-label="Example BMI verdict record">
-      <div class="plate-head"><span>Verdict record</span><span>bmi · v1.0.0</span></div>
-      <div class="plate-title">Candidate does not match the cited rule</div>
-      <div class="plate-row"><span class="k">expected</span><span class="ok">22.9 kg/m2</span></div>
-      <div class="plate-row"><span class="k">candidate</span><span class="bad">25.0 kg/m2</span></div>
+    <aside class="plate" aria-label="Example pediatric dose verdict record">
+      <div class="plate-head"><span>Verdict record</span><span>pediatric_mg_kg_dose · v1.0.0</span></div>
+      <div class="plate-title">44 lb chart weight treated as 44 kg</div>
+      <div class="plate-row"><span class="k">expected</span><span class="ok">299 mg</span></div>
+      <div class="plate-row"><span class="k">candidate</span><span class="bad">660 mg</span></div>
       <div class="plate-row"><span class="k">reason</span><span>value_mismatch</span></div>
-      <div class="plate-foot"><span>rule sha256:c146a7e7…</span><span>cce1_ replay</span></div>
+      <div class="plate-foot"><span>rule sha256:4f11f0d2…</span><span>cce1_ replay</span></div>
       <span class="stamp">FAIL · MISMATCH</span>
     </aside>
   </div>
@@ -139,33 +139,33 @@
 
   <section class="artifact" aria-labelledby="diff-title">
     <div class="artifact-head">
-      <span class="meta">RULE bmi · v1.0.0 · witness kind mismatch</span>
+      <span class="meta">RULE pediatric_mg_kg_dose · v1.0.0 · witness kind mismatch</span>
       <span class="pill">FAIL · MISMATCH</span>
     </div>
     <h2 id="diff-title">Expected vs candidate, with cited rule metadata</h2>
     <div class="diff-grid">
       <div>
-        <div class="formula">weight_kg / (height_cm / 100)^2</div>
+        <div class="formula">min(weight_kg * dose_per_kg, max_single_dose_mg)</div>
         <table class="diff">
           <thead><tr><th>Output</th><th class="num" aria-label="Expected">Exp.</th><th class="num" aria-label="Candidate">Cand.</th><th class="num" aria-label="Delta">Δ</th></tr></thead>
           <tbody>
-            <tr><td>bmi <span class="unit">kg/m2</span></td><td class="num right">22.9</td><td class="num wrong">25.0</td><td class="num wrong">+2.1</td></tr>
+            <tr><td>dose <span class="unit">mg</span></td><td class="num right">299</td><td class="num wrong">660</td><td class="num wrong">+361</td></tr>
           </tbody>
         </table>
-        <p class="cite">Inputs: height_cm 175 cm · weight_kg 70 kg. Rounding: round-half-even to 1 decimal place. Reason: <code>value_mismatch</code>.</p>
+        <p class="cite">Inputs: weight_kg 44 [lb_av] (19.958 kg) · dose_per_kg 15 mg/kg · max_single_dose 1000 mg. Rounding: round-half-even to 0 decimal places. Reason: <code>value_mismatch</code>.</p>
       </div>
       <div>
         <table class="diff kv">
           <tbody>
-            <tr><th>Rule</th><td>bmi — Body Mass Index (BMI)</td></tr>
-            <tr><th>Citation</th><td>WHO, <em>Body mass index (BMI)</em>, 2024</td></tr>
-            <tr><th>Rule digest</th><td><code>sha256:c146a7e7…</code> <span class="pill pass">matches manifest</span></td></tr>
-            <tr><th>Replay</th><td><code>cce replay cce1_…</code> · <a href="replay/">inspect token</a></td></tr>
+            <tr><th>Rule</th><td>pediatric_mg_kg_dose — Pediatric Weight-Based Single Dose</td></tr>
+            <tr><th>Citation</th><td>Lexicomp / AAP weight-based dosing convention, 2023</td></tr>
+            <tr><th>Rule digest</th><td><code>sha256:4f11f0d2…</code> <span class="pill pass">matches manifest</span></td></tr>
+            <tr><th>Replay</th><td><code>cce replay cce1_…</code> · <a href="replay/?t=cce1_eyJjIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiNjYwIn1dLCJkIjoic2hhMjU2OjRmMTFmMGQyZjliMDJlY2UwY2U5NjhmNDViMjQ0NDhmMTE1OGM1ZGNiNDQ0MmUwMDFjYTJiNGJiYzJlZmEwNTkiLCJlIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiMjk5In1dLCJpIjpbeyJuYW1lIjoiZG9zZV9wZXJfa2ciLCJ1bml0IjoibWcva2ciLCJ2YWx1ZSI6IjE1In0seyJuYW1lIjoibWF4X3NpbmdsZV9kb3NlIiwidW5pdCI6Im1nIiwidmFsdWUiOiIxMDAwIn0seyJuYW1lIjoid2VpZ2h0X2tnIiwidW5pdCI6IltsYl9hdl0iLCJ2YWx1ZSI6IjQ0In1dLCJrIjoibWlzbWF0Y2giLCJyIjoicGVkaWF0cmljX21nX2tnX2Rvc2UiLCJyYyI6WyJ2YWx1ZV9taXNtYXRjaCJdLCJzIjowLCJ2IjoiY2NlLzAuMSJ9">inspect token</a></td></tr>
           </tbody>
         </table>
       </div>
     </div>
-    <p class="artifact-foot">The witness is self-contained: inputs, expected outputs, candidate outputs, rule digest, and witness kind. <a href="replay/">Open this BMI token in the inspector</a> to decode it in the browser, or <a href="https://clinical-calculation-evidence-edge.kanavj.workers.dev">run cce replay in an isolated container</a>.</p>
+    <p class="artifact-foot">The witness is self-contained: inputs, expected outputs, candidate outputs, rule digest, and witness kind. <a href="replay/?t=cce1_eyJjIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiNjYwIn1dLCJkIjoic2hhMjU2OjRmMTFmMGQyZjliMDJlY2UwY2U5NjhmNDViMjQ0NDhmMTE1OGM1ZGNiNDQ0MmUwMDFjYTJiNGJiYzJlZmEwNTkiLCJlIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiMjk5In1dLCJpIjpbeyJuYW1lIjoiZG9zZV9wZXJfa2ciLCJ1bml0IjoibWcva2ciLCJ2YWx1ZSI6IjE1In0seyJuYW1lIjoibWF4X3NpbmdsZV9kb3NlIiwidW5pdCI6Im1nIiwidmFsdWUiOiIxMDAwIn0seyJuYW1lIjoid2VpZ2h0X2tnIiwidW5pdCI6IltsYl9hdl0iLCJ2YWx1ZSI6IjQ0In1dLCJrIjoibWlzbWF0Y2giLCJyIjoicGVkaWF0cmljX21nX2tnX2Rvc2UiLCJyYyI6WyJ2YWx1ZV9taXNtYXRjaCJdLCJzIjowLCJ2IjoiY2NlLzAuMSJ9">Open this pediatric-dose token in the inspector</a> to decode it in the browser, or <a href="https://clinical-calculation-evidence-edge.kanavj.workers.dev">run cce replay in an isolated container</a>.</p>
   </section>
 
 
@@ -187,6 +187,12 @@
 pip install -e ".[inspect]"
 <span class="c"># sample metadata: {"rule_id": "bmi", "inputs": [...]}</span>
 from cce.inspect_scorer import cce_scorer</pre>
+
+  <section class="consult" aria-labelledby="consult-title">
+    <div class="kicker">Production work</div>
+    <h2 id="consult-title">Need a calculation audit or custom rule set?</h2>
+    <p>I build scoped calculation audits, CCE rule packs, and FHIR provenance integrations for clinical AI teams. If you have a calculator, model, or FHIR pipeline to review, email <a href="mailto:kanavj@gmail.com?subject=Clinical%20calculation%20audit">kanavj@gmail.com</a> or open a GitHub issue.</p>
+  </section>
 
   <p class="note">CCE is a v0 draft (<code>cce/0.1</code>). It is not medical advice, not a medical device, not clinical decision support, and not clinically validated. The reference rules are a technical demonstration of the evidence format and remain unreviewed until clinician sign-off is recorded. Complete clinical review, regulatory assessment, and privacy/security review before any patient-care use.</p>
 

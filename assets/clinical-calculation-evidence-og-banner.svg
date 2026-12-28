@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Clinical Calculation Evidence: Prove the number. Replay the verdict.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Clinical Calculation Evidence: Verify the math behind clinical decisions.">
   <rect width="1280" height="640" fill="#e6ebe7"/>
   <!-- Clinical form grid rules -->
   <line x1="68" y1="0" x2="68" y2="640" stroke="#b8c6be" stroke-width="1"/>
@@ -12,8 +12,8 @@
   <text x="1192" y="62" text-anchor="end" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="600" letter-spacing="1.8" fill="#0d6a59">EXACT DECIMAL  ·  UCUM</text>
 
   <!-- Main headline -->
-  <text x="88" y="224" font-family="Literata, Iowan Old Style, Georgia, serif" font-size="64" font-weight="700" letter-spacing="-2" fill="#0f1a17">Prove the number.</text>
-  <text x="88" y="296" font-family="Literata, Iowan Old Style, Georgia, serif" font-size="64" font-style="italic" font-weight="600" letter-spacing="-1.6" fill="#c33325">Replay the verdict.</text>
+  <text x="88" y="224" font-family="Literata, Iowan Old Style, Georgia, serif" font-size="60" font-weight="700" letter-spacing="-2" fill="#0f1a17">Verify the math</text>
+  <text x="88" y="296" font-family="Literata, Iowan Old Style, Georgia, serif" font-size="52" font-style="italic" font-weight="600" letter-spacing="-1.4" fill="#c33325">behind clinical decisions.</text>
 
   <!-- Subhead & metadata -->
   <text x="88" y="368" font-family="Literata, Iowan Old Style, Georgia, serif" font-size="25" fill="#52615b">Exact decimal arithmetic · UCUM units · cited rounding</text>
@@ -30,15 +30,15 @@
   <rect x="848" y="194" width="184" height="32" rx="4" fill="#c33325"/>
   <text x="940" y="215" text-anchor="middle" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.2" fill="#ffffff">FAIL  ·  MISMATCH</text>
 
-  <text x="848" y="264" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="15" fill="#e9f1ec">rule bmi</text>
-  <text x="848" y="294" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" fill="#9be6ca">weight_kg / (height_cm / 100)^2</text>
+  <text x="848" y="264" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="15" fill="#e9f1ec">rule pediatric_mg_kg_dose</text>
+  <text x="848" y="294" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" fill="#9be6ca">44 [lb_av] = 19.958 kg × 15 mg/kg</text>
 
   <line x1="848" y1="322" x2="1164" y2="322" stroke="#24352f" stroke-width="1"/>
 
-  <text x="848" y="356" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14.5" fill="#9be6ca">expected   22.9 kg/m2</text>
-  <text x="848" y="384" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14.5" fill="#e9f1ec">candidate  25.0 kg/m2</text>
+  <text x="848" y="356" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14.5" fill="#9be6ca">expected   299 mg</text>
+  <text x="848" y="384" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14.5" fill="#e9f1ec">candidate  660 mg</text>
   <text x="848" y="414" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" fill="#e36d5b">reason     value_mismatch</text>
-  <text x="848" y="456" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#7d968c">round-half-even · 1 dp · WHO BMI</text>
+  <text x="848" y="456" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#7d968c">round-half-even · 0 dp · Lexicomp / AAP</text>
 
   <!-- Bottom footer -->
   <text x="88" y="596" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="600" letter-spacing="0.8" fill="#52615b">APACHE-2.0  ·  V0 DRAFT  ·  NOT CLINICALLY VALIDATED  ·  SYNTHETIC DATA ONLY</text>
