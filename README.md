@@ -161,7 +161,7 @@ Sixteen cited rules cover anthropometrics, renal function, electrolytes (includi
 | `qtc_fridericia` | ms, 1 dp, half-even | Fridericia 1920 |
 | `corrected_anion_gap` | meq/L, 1 dp, half-even | Figge et al. 1998 |
 | `corrected_calcium` | mg/dL, 1 dp, half-even | Kaku et al. 2015 (0.8 factor, after Portale 1999) |
-| `pediatric_mg_kg_dose` | mg, 0 dp, half-even | Lexicomp / AAP |
+| `pediatric_mg_kg_dose` | mg, 0 dp, half-even | Acetaminophen injection label |
 
 The full specification, domain bounds, and rounding rationale are in [`rules/README.md`](rules/README.md). Rounding is a declared **house policy** where the cited source does not specify one; that distinction is part of each rule's metadata.
 

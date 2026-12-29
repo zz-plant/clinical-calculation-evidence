@@ -100,3 +100,9 @@ def test_corrected_calcium_does_not_credit_payne_for_the_0_8_factor():
 def test_vancomycin_rule_names_the_guideline_range():
     spec = get_rule("vancomycin_loading_dose").spec()
     assert "20-35 mg/kg" in spec["rounding_policy"]
+
+
+def test_pediatric_rule_cites_a_source_with_an_address():
+    citation = get_rule("pediatric_mg_kg_dose").spec()["citation"]
+    assert citation["url"].startswith("https://dailymed.nlm.nih.gov/")
+    assert "convention" not in citation["source"]

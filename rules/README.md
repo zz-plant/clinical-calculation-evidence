@@ -27,7 +27,7 @@ All v0 rules use **round-half-even** at the declared precision, applied once at 
 | `qtc_fridericia` | `qt` ms 200–700; `heart_rate` /min 20–250 | `qtc` ms, 1 dp | Fridericia LS. *Die Systolendauer im Elektrokardiogramm…* Acta Med Scand. 1920;53:469-486. doi:10.1111/j.0954-6820.1920.tb18266.x |
 | `corrected_anion_gap` | `sodium`, `chloride`, `bicarbonate` meq/L; `albumin` g/dL 0.5–6.5 | `corrected_anion_gap` meq/L, 1 dp | Figge J, et al. *Anion gap and hypoalbuminemia.* Crit Care Med. 1998;26(11):1807-1810. doi:10.1097/00003246-199811000-00019 |
 | `corrected_calcium` | `calcium` mg/dL 3.0–20.0; `albumin` g/dL 0.5–6.5 | `corrected_calcium` mg/dL, 1 dp | Kaku Y, et al. *Approximation of Corrected Calcium Concentrations in Advanced Chronic Kidney Disease Patients with or without Dialysis Therapy.* Nephron Extra. 2015;5(2):39-49 (Formula 3, after Portale 1999). doi:10.1159/000437215 |
-| `pediatric_mg_kg_dose` | `weight_kg` kg 2.0–120.0; `dose_per_kg` mg/kg 0.1–100.0; `max_single_dose` mg 1.0–4000.0 | `dose` mg, 0 dp | Taketomo CK, et al. *Pediatric & Neonatal Dosage Handbook* (Lexicomp / AAP weight-based convention) |
+| `pediatric_mg_kg_dose` | `weight_kg` kg 2.0–120.0; `dose_per_kg` mg/kg 0.1–100.0; `max_single_dose` mg 1.0–4000.0 | `dose` mg, 0 dp | [Acetaminophen injection label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d456d07-fca2-4d43-92c0-f3b3c8b54420), section 2.3 and Table 2, as an example of a mg/kg dose with a maximum |
 
 Machine-readable specs and digests: `cce list-rules --json` and `cce show-rule RULE --json`.
 

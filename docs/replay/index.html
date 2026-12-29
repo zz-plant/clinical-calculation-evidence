@@ -51,7 +51,7 @@ const resultEl = $("result");
 const statusEl = $("status");
 const inspectBtn = $("inspect");
 
-const PEDS_EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiNjYwIn1dLCJkIjoic2hhMjU2OjRmMTFmMGQyZjliMDJlY2UwY2U5NjhmNDViMjQ0NDhmMTE1OGM1ZGNiNDQ0MmUwMDFjYTJiNGJiYzJlZmEwNTkiLCJlIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiMjk5In1dLCJpIjpbeyJuYW1lIjoiZG9zZV9wZXJfa2ciLCJ1bml0IjoibWcva2ciLCJ2YWx1ZSI6IjE1In0seyJuYW1lIjoibWF4X3NpbmdsZV9kb3NlIiwidW5pdCI6Im1nIiwidmFsdWUiOiIxMDAwIn0seyJuYW1lIjoid2VpZ2h0X2tnIiwidW5pdCI6IltsYl9hdl0iLCJ2YWx1ZSI6IjQ0In1dLCJrIjoibWlzbWF0Y2giLCJyIjoicGVkaWF0cmljX21nX2tnX2Rvc2UiLCJyYyI6WyJ2YWx1ZV9taXNtYXRjaCJdLCJzIjowLCJ2IjoiY2NlLzAuMSJ9";
+const PEDS_EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiNjYwIn1dLCJkIjoic2hhMjU2OjU1YzJmZTMzZmE4NWU5ZWM3OWU5MWYyOTg4Y2YwZGQ3MGUxYzNiMGExNWMwOGE5ZGJiM2RmMGZiNDBmOGYxYzUiLCJlIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiMjk5In1dLCJpIjpbeyJuYW1lIjoiZG9zZV9wZXJfa2ciLCJ1bml0IjoibWcva2ciLCJ2YWx1ZSI6IjE1In0seyJuYW1lIjoibWF4X3NpbmdsZV9kb3NlIiwidW5pdCI6Im1nIiwidmFsdWUiOiIxMDAwIn0seyJuYW1lIjoid2VpZ2h0X2tnIiwidW5pdCI6IltsYl9hdl0iLCJ2YWx1ZSI6IjQ0In1dLCJrIjoibWlzbWF0Y2giLCJyIjoicGVkaWF0cmljX21nX2tnX2Rvc2UiLCJyYyI6WyJ2YWx1ZV9taXNtYXRjaCJdLCJzIjowLCJ2IjoiY2NlLzAuMSJ9";
 const BMI_EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ";
 
 function escapeHtml(value) {
@@ -125,7 +125,7 @@ async function renderResult(payload, token) {
   if (kind === "mismatch") { verdict = "FAIL · MISMATCH"; }
   if (kind === "invariant_violation") { verdict = "FAIL · INVARIANT"; }
   const digestOk = rule && payload.d ? rule.rule_digest === payload.d : null;
-  const citation = rule?.citation ? `${rule.citation.authors}. ${rule.citation.title}. ${rule.citation.source}.${rule.citation.doi ? " doi:" + rule.citation.doi : ""}` : "";
+  const citation = rule?.citation ? `${rule.citation.authors}. ${rule.citation.title}. ${rule.citation.source}.${rule.citation.doi ? " doi:" + rule.citation.doi : ""}${rule.citation.url ? " " + rule.citation.url : ""}` : "";
   resultEl.classList.remove("hidden");
   resultEl.innerHTML = `
     <span class="verdict ${verdictClass}">${escapeHtml(verdict)}</span>

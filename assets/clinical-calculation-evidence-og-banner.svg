@@ -38,7 +38,7 @@
   <text x="848" y="356" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14.5" fill="#9be6ca">expected   299 mg</text>
   <text x="848" y="384" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14.5" fill="#e9f1ec">candidate  660 mg</text>
   <text x="848" y="414" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="14" fill="#e36d5b">reason     value_mismatch</text>
-  <text x="848" y="456" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#7d968c">round-half-even · 0 dp · Lexicomp / AAP</text>
+  <text x="848" y="456" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#7d968c">round-half-even · 0 dp</text>
 
   <!-- Bottom footer -->
   <text x="88" y="596" font-family="Commit Mono, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="600" letter-spacing="0.8" fill="#52615b">APACHE-2.0  ·  V0 DRAFT  ·  NOT CLINICALLY VALIDATED  ·  SYNTHETIC DATA ONLY</text>

@@ -45,8 +45,8 @@
       "provenance": "W3C PROV and FHIR Provenance mappings (see spec/mappings.md)",
       "units": "UCUM (minimal subset; see spec/mappings.md)"
     },
-    "toolchain_digest": "sha256:87bbd8c493c8d3dbfa39d7da4d5682d9950c132c8c00ae7eeb79f3b36d04b38f",
-    "verdict_digest": "sha256:f39a743e89f142c25d7f3fcafb7a40e8c1f7ee2cd689f517531673b55a0af8a3",
+    "toolchain_digest": "sha256:d91263db7608108933c0e46b904fa1150641eba50382de3f9e811a2a9808d54f",
+    "verdict_digest": "sha256:160f702afbb5c016895b05b954193d14b1e7d86188dd87966ce15ec419524aec",
     "witness_digest": null
   },
   "recorded_at": "2026-12-26T00:00:00Z",
@@ -63,7 +63,7 @@
     "case_digest": "sha256:a6e634d394d145834fcf00461f6e9456699e87fd908fb169021dc7de4e9bc32c",
     "checker": {
       "name": "cce-reference",
-      "toolchain_digest": "sha256:87bbd8c493c8d3dbfa39d7da4d5682d9950c132c8c00ae7eeb79f3b36d04b38f",
+      "toolchain_digest": "sha256:d91263db7608108933c0e46b904fa1150641eba50382de3f9e811a2a9808d54f",
       "version": "0.1.0"
     },
     "expected": [
