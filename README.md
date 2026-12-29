@@ -46,6 +46,10 @@ In a typical clinical-builder stack: Synthea gives you fake patients, a FHIR ser
 
 ## Inspect a replay token
 
+[![A failing answer opened on the replay page, with three numbered marks. 1: the cited formula, weight times dose per kilogram, up to a maximum. 2: the expected 299 mg beside the answer given, 660 mg. 3: the weight of 44 was in pounds.](assets/replay-pediatric-dose.png)](https://zz-plant.github.io/clinical-calculation-evidence/replay/)
+
+A wrong answer, opened from its code (synthetic data): **1** the formula it should follow, **2** the right dose beside the one it gave, **3** the weight, which was in pounds.
+
 Paste a `cce1_` token at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker locally with `cce replay <token>`, or run it in a network-isolated Cloudflare Container at https://clinical-calculation-evidence-edge.kanavj.workers.dev ([`docs/edge.md`](docs/edge.md)).
 
 ## For evaluators
