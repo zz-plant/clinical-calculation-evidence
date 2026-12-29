@@ -1,8 +1,8 @@
 {
   "schema_version": "cce/0.1",
   "rule_id": "corrected_calcium",
-  "rule_version": "1.0.0",
-  "rule_digest": "sha256:9530babf386aab20cdc8c45708feb8543ae7190a5b970a6399d6b0b0a12ef180",
+  "rule_version": "1.0.1",
+  "rule_digest": "sha256:509c41a31516181faabca0d149b66be9bf7f89c1f4dff051d6bbc2638b5b7f05",
   "cases": [
     {
       "case_id": "cca-normal-albumin",
