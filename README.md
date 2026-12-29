@@ -172,15 +172,15 @@ The full specification, domain bounds, and rounding rationale are in [`rules/REA
 
 ## Inspect AI integration
 
-CCE registers an `inspect_ai` package entry point (`cce._registry`) when installed with `pip install -e ".[inspect]"`:
+Install the v0.1.4 wheel with the Inspect extra in a Python 3.11.5+ environment.
 
-```python
-from cce.inspect_scorer import cce_scorer
-
-Task(dataset=samples, solver=[generate()], scorer=cce_scorer())
+```sh
+python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.4/clinical_calculation_evidence-0.1.4-py3-none-any.whl"
 ```
 
-Or invoke it directly from the Inspect AI CLI via `inspect score --scorer clinical_calculation_evidence/cce_scorer`, or run the bundled 32-case MedCalc-style slice across all 16 rules (`inspect eval integrations/inspect_ai/medcalc_slice.py --model <provider/model>`, or `python3 integrations/inspect_ai/medcalc_slice.py` offline). The scorer grades model JSON output against the CCE rule core and attaches the verdict, witness, and provenance to `Score.metadata`. See [`integrations/inspect_ai/README.md`](integrations/inspect_ai/README.md).
+The [Inspect AI guide](integrations/inspect_ai/README.md) shows how to grade the synthetic 44 lb example with `cce_scorer()`. The scorer attaches the verdict, witness, and provenance to `Score.metadata` and registers as `clinical_calculation_evidence/cce_scorer` for the Inspect CLI.
+
+From a source checkout, run the 32-case slice across all 16 rules offline with `python3 integrations/inspect_ai/medcalc_slice.py` or against a model with `inspect eval integrations/inspect_ai/medcalc_slice.py --model <provider/model>`.
 
 ## Provenance mappings
 

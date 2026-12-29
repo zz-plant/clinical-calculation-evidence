@@ -1,9 +1,9 @@
 """Example Inspect AI task using the CCE scorer.
 
-Requires the optional ``inspect-ai`` package::
+From the repository root, install the Inspect extra and run the task::
 
-    pip install "clinical-calculation-evidence[inspect]"
-    inspect eval integrations/inspect_ai/example_task.py
+    python -m pip install -e ".[inspect]"
+    inspect eval integrations/inspect_ai/example_task.py --model <provider/model>
 
 The scorer verifies model JSON output against the CCE rule core and records a
 verdict, replayable witness on failure, and provenance digests in Score.metadata.
