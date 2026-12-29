@@ -2,7 +2,7 @@
 
 # Clinical Calculation Evidence (CCE)
 
-**"Show your work" receipts for medical math: a standard pass/fail evidence format for clinical calculations, with exact decimal arithmetic, unit checks, and offline replay.**
+**"Show your work" receipts for medical math: a draft pass/fail record format for clinical calculations, with exact decimal arithmetic, unit checks, and offline replay.**
 
 [![ci](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml)
 [![rules](https://img.shields.io/badge/rules-16%20cited-3dd9b0)](rules/README.md)
@@ -16,7 +16,7 @@
 
 Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and verify CCE records alongside their existing outputs.
 
-**Adoptable today (`cce/0.1`):** the format, JSON Schema, canonical JSON, 256-bit digests, stable reason codes, 128 conformance vectors across 16 rules, exact-decimal/UCUM reference evaluator, replay tokens, Inspect AI scorer, and FHIR R4 / W3C PROV mappings.
+**What's in it now (`cce/0.1`):** the format, JSON Schema, canonical JSON, 256-bit digests, stable reason codes, 128 conformance vectors across 16 rules, exact-decimal/UCUM reference evaluator, replay tokens, Inspect AI scorer, and FHIR R4 / W3C PROV mappings.
 
 **Gated on clinical review:** 0 of 16 reference rules have recorded clinician sign-off; they remain unreviewed clinical content ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). They demonstrate the format, not validated clinical guidance. Outreach draft: [`docs/clinician-outreach.md`](docs/clinician-outreach.md).
 
