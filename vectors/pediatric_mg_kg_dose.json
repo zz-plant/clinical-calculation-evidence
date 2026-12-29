@@ -1,8 +1,8 @@
 {
   "schema_version": "cce/0.1",
   "rule_id": "pediatric_mg_kg_dose",
-  "rule_version": "1.0.0",
-  "rule_digest": "sha256:4f11f0d2f9b02ece0ce968f45b24448f1158c5dcb4442e001ca2b4bbc2efa059",
+  "rule_version": "1.0.1",
+  "rule_digest": "sha256:55c2fe33fa85e9ec79e91f2988cf0dd70e1c3b0a15c08a9dbb3df0fb40f8f1c5",
   "cases": [
     {
       "case_id": "peds-20kg",

@@ -994,15 +994,19 @@ def _corrected_ca_compute(v: dict) -> RuleResult:
 
 _PEDIATRIC_MG_KG_DOSE = Rule(
     id="pediatric_mg_kg_dose",
-    version="1.0.0",
+    version="1.0.1",
     title="Pediatric Weight-Based Single Dose (mg/kg with cap)",
     formula="min(weight_kg * dose_per_kg, max_single_dose_mg)",
     citation=Citation(
-        title="Pediatric & Neonatal Dosage Handbook: Weight-Based Single-Dose Calculation",
-        authors="Taketomo CK, Hodding JH, Kraus DM",
-        source="Lexicomp / American Academy of Pediatrics weight-based dosing convention",
-        year=2023,
-        note="Generic weight-based single-dose equation with explicit maximum single-dose cap; requires UCUM mass verification (kg vs [lb_av]).",
+        title="Acetaminophen injection prescribing information, section 2.3 and Table 2 (children 2 to 12 years)",
+        authors="Mylan Institutional LLC",
+        source="DailyMed, US National Library of Medicine, label revised March 2026",
+        year=2026,
+        url="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d456d07-fca2-4d43-92c0-f3b3c8b54420",
+        note=(
+            "One label that states a dose this way: 15 mg/kg with a maximum single dose of 15 mg/kg, up to 750 mg. "
+            "The dose per kilogram and the cap are inputs, so the rule itself is not specific to a drug."
+        ),
     ),
     rounding_policy="House policy: round-half-even to 0 decimal places (whole mg) after applying the single-dose cap.",
     inputs=(
