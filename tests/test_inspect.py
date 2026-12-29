@@ -83,6 +83,15 @@ def test_common_unit_spellings_are_read_and_wrong_units_are_not():
         assert result["reason_codes"] == [code], unit
 
 
+def test_malformed_outputs_are_scored_not_raised():
+    good = {"name": "bmi", "value": "22.86", "unit": "kg/m2"}
+    for junk in (None, "bmi", 3, {"name": ["bmi"]}, {"name": {"a": 1}}, {}):
+        text = json.dumps({"outputs": [good, junk]})
+        assert cce_scorer.score_model_text("bmi", BMI_INPUTS, text)["value"] == 1.0, junk
+        text = json.dumps({"outputs": [junk]})
+        assert cce_scorer.score_model_text("bmi", BMI_INPUTS, text)["value"] == 0.0, junk
+
+
 def test_scores_need_no_unit():
     inputs = [
         {"name": "age_years", "value": "76", "unit": "a"},

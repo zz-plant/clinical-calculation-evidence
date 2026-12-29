@@ -88,8 +88,9 @@ def normalize_outputs(rule_id: str, outputs: list) -> tuple[list, bool]:
     expected = {spec.name: spec.unit for spec in rule.outputs}
     out, changed = [], False
     for item in outputs:
-        if isinstance(item, dict) and item.get("name") in expected:
-            unit = _normalize_unit(item.get("unit"), expected[item["name"]])
+        name = item.get("name") if isinstance(item, dict) else None
+        if isinstance(name, str) and name in expected:
+            unit = _normalize_unit(item.get("unit"), expected[name])
             if unit != item.get("unit"):
                 item, changed = {**item, "unit": unit}, True
         out.append(item)
@@ -109,7 +110,11 @@ def _only_extra_decimals(record: dict) -> bool:
     case = record["case"]
     reference = evaluate_rule(case["rule_id"], case["inputs"])
     assert reference.rule is not None
-    given = {item.get("name"): item for item in reversed(record["candidate"]["outputs"])}
+    given = {
+        item["name"]: item
+        for item in reversed(record["candidate"]["outputs"])
+        if isinstance(item, dict) and isinstance(item.get("name"), str)
+    }
     for spec in reference.rule.outputs:
         item = given[spec.name]
         value = convert(parse_decimal(str(item["value"])), item["unit"], spec.unit)
