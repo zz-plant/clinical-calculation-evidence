@@ -142,7 +142,7 @@ The `provenance` block answers: **which case, which candidate, which rule versio
 
 ## Reference rules
 
-Sixteen cited rules cover anthropometrics, renal function, electrolytes (including Figge albumin-corrected anion gap and Payne corrected calcium), respiratory and cardiac calculations (both Bazett and Fridericia QTc), risk scores, and weight-based dosing (vancomycin loading dose and capped pediatric mg/kg dosing). Each declares exact inputs with UCUM units and inclusive domains, an explicit rounding policy, its citation, and its digest.
+Sixteen cited rules cover anthropometrics, renal function, electrolytes (including the Figge albumin-corrected anion gap and albumin-corrected calcium), respiratory and cardiac calculations (both Bazett and Fridericia QTc), risk scores, and weight-based dosing (vancomycin loading dose and capped pediatric mg/kg dosing). Each declares exact inputs with UCUM units and inclusive domains, an explicit rounding policy, its citation, and its digest.
 
 | Rule | Output | Citation |
 | --- | --- | --- |
@@ -160,7 +160,7 @@ Sixteen cited rules cover anthropometrics, renal function, electrolytes (includi
 | `vancomycin_loading_dose` | mg, 0 dp, half-even | Rybak et al. 2020 |
 | `qtc_fridericia` | ms, 1 dp, half-even | Fridericia 1920 |
 | `corrected_anion_gap` | meq/L, 1 dp, half-even | Figge et al. 1998 |
-| `corrected_calcium` | mg/dL, 1 dp, half-even | Payne et al. 1973 |
+| `corrected_calcium` | mg/dL, 1 dp, half-even | Kaku et al. 2015 (0.8 factor, after Portale 1999) |
 | `pediatric_mg_kg_dose` | mg, 0 dp, half-even | Lexicomp / AAP |
 
 The full specification, domain bounds, and rounding rationale are in [`rules/README.md`](rules/README.md). Rounding is a declared **house policy** where the cited source does not specify one; that distinction is part of each rule's metadata.

@@ -787,7 +787,7 @@ def _wells_compute(v: dict) -> RuleResult:
 
 _VANCO = Rule(
     id="vancomycin_loading_dose",
-    version="1.0.0",
+    version="1.0.1",
     title="Vancomycin Loading Dose (25 mg/kg, max 3000 mg)",
     formula="min(25 * weight_kg, 3000)",
     citation=Citation(
@@ -801,8 +801,9 @@ _VANCO = Rule(
         doi="10.1093/ajhp/zxaa036",
     ),
     rounding_policy=(
-        "House policy: round-half-even to 0 decimal places; the guideline specifies 25 mg/kg with a 3000 mg maximum "
-        "and does not specify rounding."
+        "House policy: 25 mg/kg, one point inside the guideline's 20-35 mg/kg range for critically ill adults "
+        "(actual body weight, 3000 mg maximum), and round-half-even to 0 decimal places. The guideline suggests "
+        "20-25 mg/kg in obesity and does not specify rounding."
     ),
     inputs=(InputSpec("weight_kg", "decimal", "Actual body weight", unit="kg", minimum=D("20"), maximum=D("300"), quantum=D("0.1")),),
     outputs=(OutputSpec("dose", "mg", 0, "half_even", "Loading dose"),),
@@ -895,7 +896,7 @@ def _qtc_fridericia_compute(v: dict) -> RuleResult:
 
 _CORRECTED_ANION_GAP = Rule(
     id="corrected_anion_gap",
-    version="1.0.0",
+    version="1.0.1",
     title="Albumin-Corrected Anion Gap (Figge)",
     formula="(sodium - (chloride + bicarbonate)) + 2.5 * (4.0 - albumin_g_dL)",
     citation=Citation(
@@ -904,6 +905,10 @@ _CORRECTED_ANION_GAP = Rule(
         source="Critical Care Medicine 1998;26(11):1807-1810",
         year=1998,
         doi="10.1097/00003246-199811000-00019",
+        note=(
+            "The paper gives the 2.5 factor (albumin in g/dL) and leaves the normal albumin to the user. "
+            "This rule uses 4.0 g/dL; a 4.4 g/dL reference adds 1.0 meq/L."
+        ),
     ),
     rounding_policy="House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
     inputs=(
@@ -941,15 +946,22 @@ def _corrected_ag_compute(v: dict) -> RuleResult:
 
 _CORRECTED_CALCIUM = Rule(
     id="corrected_calcium",
-    version="1.0.0",
-    title="Albumin-Corrected Serum Calcium (Payne)",
+    version="1.0.1",
+    title="Albumin-Corrected Serum Calcium (0.8 factor)",
     formula="calcium_mg_dL + 0.8 * (4.0 - albumin_g_dL)",
     citation=Citation(
-        title="Interpretation of serum calcium in patients with abnormal serum proteins",
-        authors="Payne RB, Little AJ, Williams RB, Milner JR",
-        source="British Medical Journal 1973;4(5893):643-646",
-        year=1973,
-        doi="10.1136/bmj.4.5893.643",
+        title=(
+            "Approximation of Corrected Calcium Concentrations in Advanced Chronic Kidney Disease Patients "
+            "with or without Dialysis Therapy"
+        ),
+        authors="Kaku Y, Ookawara S, Miyazawa H, et al.",
+        source="Nephron Extra 2015;5(2):39-49 (Formula 3, credited there to Portale 1999)",
+        year=2015,
+        doi="10.1159/000437215",
+        note=(
+            "Payne et al. 1973 (doi:10.1136/bmj.4.5893.643), often cited for this equation, published a factor "
+            "of 1.0: calcium - albumin + 4.0. At albumin 2.0 g/dL the two differ by 0.4 mg/dL."
+        ),
     ),
     rounding_policy="House policy: round-half-even to 1 decimal place; the source does not specify rounding.",
     inputs=(

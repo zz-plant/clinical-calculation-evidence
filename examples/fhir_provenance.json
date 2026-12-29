@@ -28,7 +28,7 @@
         "display": "cce-reference 0.1.0",
         "identifier": {
           "system": "urn:cce:toolchain",
-          "value": "sha256:33b776b33b058fd22a7647129e41f83102fc406ae5663afcf3345278ed6935b0"
+          "value": "sha256:87bbd8c493c8d3dbfa39d7da4d5682d9950c132c8c00ae7eeb79f3b36d04b38f"
         },
         "type": "Device"
       }
@@ -67,7 +67,7 @@
       "what": {
         "identifier": {
           "system": "urn:cce:verdict",
-          "value": "sha256:cf8da003c3e1451670b0f7e3dbffe6c7e86118e171956e091ca6a51f460cf79f"
+          "value": "sha256:fcef5dcedd1a32c98ee837a41d4612aff5dc4063ca982def14d2d97316e7c35c"
         }
       }
     },
@@ -81,7 +81,7 @@
       }
     }
   ],
-  "id": "cce-cf8da003c3e14516",
+  "id": "cce-fcef5dcedd1a32c9",
   "meta": {
     "profile": [
       "http://hl7.org/fhir/StructureDefinition/Provenance"

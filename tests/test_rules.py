@@ -87,3 +87,16 @@ def test_rule_spec_has_no_floats():
 
     for rule in list_rules():
         walk(rule.spec())
+
+
+def test_corrected_calcium_does_not_credit_payne_for_the_0_8_factor():
+    """Payne 1973 published calcium - albumin + 4.0 (factor 1.0), not 0.8."""
+    spec = get_rule("corrected_calcium").spec()
+    assert spec["parameters"]["albumin_slope"] == "0.8"
+    assert spec["citation"]["doi"] != "10.1136/bmj.4.5893.643"
+    assert "factor of 1.0" in spec["citation"]["note"]
+
+
+def test_vancomycin_rule_names_the_guideline_range():
+    spec = get_rule("vancomycin_loading_dose").spec()
+    assert "20-35 mg/kg" in spec["rounding_policy"]

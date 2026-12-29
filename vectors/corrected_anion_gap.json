@@ -1,8 +1,8 @@
 {
   "schema_version": "cce/0.1",
   "rule_id": "corrected_anion_gap",
-  "rule_version": "1.0.0",
-  "rule_digest": "sha256:02157165a7143b35049f2ecf9e9f116a3684d81d221988689406fb1e24b84cb6",
+  "rule_version": "1.0.1",
+  "rule_digest": "sha256:05160f9eac0b5d6ced3e7d68f04c9bf1a63d76aaabe0b208e39a930fac43a234",
   "cases": [
     {
       "case_id": "cag-normal-albumin",

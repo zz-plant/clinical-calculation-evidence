@@ -289,9 +289,9 @@
       ]
     },
     {
-      "rule_digest": "sha256:02157165a7143b35049f2ecf9e9f116a3684d81d221988689406fb1e24b84cb6",
+      "rule_digest": "sha256:05160f9eac0b5d6ced3e7d68f04c9bf1a63d76aaabe0b208e39a930fac43a234",
       "rule_id": "corrected_anion_gap",
-      "rule_version": "1.0.0",
+      "rule_version": "1.0.1",
       "title": "Albumin-Corrected Anion Gap (Figge)",
       "formula": "(sodium - (chloride + bicarbonate)) + 2.5 * (4.0 - albumin_g_dL)",
       "citation": {
@@ -299,7 +299,8 @@
         "authors": "Figge J, Jabor A, Kazda A, Fencl V",
         "source": "Critical Care Medicine 1998;26(11):1807-1810",
         "year": 1998,
-        "doi": "10.1097/00003246-199811000-00019"
+        "doi": "10.1097/00003246-199811000-00019",
+        "note": "The paper gives the 2.5 factor (albumin in g/dL) and leaves the normal albumin to the user. This rule uses 4.0 g/dL; a 4.4 g/dL reference adds 1.0 meq/L."
       },
       "parameters": {
         "reference_albumin_g_dL": "4.0",
@@ -355,17 +356,18 @@
       ]
     },
     {
-      "rule_digest": "sha256:9530babf386aab20cdc8c45708feb8543ae7190a5b970a6399d6b0b0a12ef180",
+      "rule_digest": "sha256:509c41a31516181faabca0d149b66be9bf7f89c1f4dff051d6bbc2638b5b7f05",
       "rule_id": "corrected_calcium",
-      "rule_version": "1.0.0",
-      "title": "Albumin-Corrected Serum Calcium (Payne)",
+      "rule_version": "1.0.1",
+      "title": "Albumin-Corrected Serum Calcium (0.8 factor)",
       "formula": "calcium_mg_dL + 0.8 * (4.0 - albumin_g_dL)",
       "citation": {
-        "title": "Interpretation of serum calcium in patients with abnormal serum proteins",
-        "authors": "Payne RB, Little AJ, Williams RB, Milner JR",
-        "source": "British Medical Journal 1973;4(5893):643-646",
-        "year": 1973,
-        "doi": "10.1136/bmj.4.5893.643"
+        "title": "Approximation of Corrected Calcium Concentrations in Advanced Chronic Kidney Disease Patients with or without Dialysis Therapy",
+        "authors": "Kaku Y, Ookawara S, Miyazawa H, et al.",
+        "source": "Nephron Extra 2015;5(2):39-49 (Formula 3, credited there to Portale 1999)",
+        "year": 2015,
+        "doi": "10.1159/000437215",
+        "note": "Payne et al. 1973 (doi:10.1136/bmj.4.5893.643), often cited for this equation, published a factor of 1.0: calcium - albumin + 4.0. At albumin 2.0 g/dL the two differ by 0.4 mg/dL."
       },
       "parameters": {
         "reference_albumin_g_dL": "4.0",
@@ -757,9 +759,9 @@
       ]
     },
     {
-      "rule_digest": "sha256:637f84d6d8a04fd2f05610a1c12df37287f346e01e5f9defc8383216469f1e66",
+      "rule_digest": "sha256:4c9efcdaf64492f6fea8702a25c91bab0ee5486a2f72ae2dd23ebf3fdd62b581",
       "rule_id": "vancomycin_loading_dose",
-      "rule_version": "1.0.0",
+      "rule_version": "1.0.1",
       "title": "Vancomycin Loading Dose (25 mg/kg, max 3000 mg)",
       "formula": "min(25 * weight_kg, 3000)",
       "citation": {
@@ -773,7 +775,7 @@
         "dose_per_kg_mg": "25",
         "max_dose_mg": "3000"
       },
-      "rounding_policy": "House policy: round-half-even to 0 decimal places; the guideline specifies 25 mg/kg with a 3000 mg maximum and does not specify rounding.",
+      "rounding_policy": "House policy: 25 mg/kg, one point inside the guideline's 20-35 mg/kg range for critically ill adults (actual body weight, 3000 mg maximum), and round-half-even to 0 decimal places. The guideline suggests 20-25 mg/kg in obesity and does not specify rounding.",
       "inputs": [
         {
           "name": "weight_kg",

@@ -1,8 +1,8 @@
 {
   "schema_version": "cce/0.1",
   "rule_id": "vancomycin_loading_dose",
-  "rule_version": "1.0.0",
-  "rule_digest": "sha256:637f84d6d8a04fd2f05610a1c12df37287f346e01e5f9defc8383216469f1e66",
+  "rule_version": "1.0.1",
+  "rule_digest": "sha256:4c9efcdaf64492f6fea8702a25c91bab0ee5486a2f72ae2dd23ebf3fdd62b581",
   "cases": [
     {
       "case_id": "vanco-80",
