@@ -7,8 +7,21 @@ The installed package exposes `cce.inspect_scorer` (registered as an `inspect_ai
 - `score_model_text(rule_id, inputs, model_text)` — parses JSON from model text
   and grades it.
 - `cce_scorer()` — an Inspect AI `Scorer` (available when `inspect-ai` is
-  installed) that returns `1.0` for a verified calculation, `0.0` otherwise, and
+  installed) that returns `1.0` for a correct calculation, `0.0` otherwise, and
   attaches the verdict, witness, and provenance to `Score.metadata`.
+
+## What scores 1.0
+
+The score says whether the calculation is right. `Score.metadata["status"]` holds the strict CCE verdict, which also requires the rule's own number of decimals.
+
+| Model answer to 70 kg, 175 cm (expected BMI 22.9) | Score | Strict verdict | `format_issues` |
+| --- | --- | --- | --- |
+| `22.9 kg/m2` | 1.0 | pass | |
+| `22.86 kg/m2` | 1.0 | fail, `precision_mismatch` | `extra_decimals` |
+| `22.9 kg/m^2` | 1.0 | pass | `unit_spelling` |
+| `23 kg/m2` | 0.0 | fail, `precision_mismatch` | |
+| `22.8 kg/m2` | 0.0 | fail, `value_mismatch` | |
+| `22.9 kg` | 0.0 | fail, `unit_mismatch` | |
 
 ## Install the signed release wheel
 
@@ -76,6 +89,8 @@ print(result["record"]["witness"]["replay_token"])
 Run `cce replay TOKEN` with the printed token. Exit code 1 is expected here because the replay reproduces the mismatch. In an Inspect evaluation, the same mismatch scores 0.0 and the token is in `Score.metadata["witness"]["replay_token"]`.
 
 See `example_task.py` for a runnable three-sample task, or `medcalc_slice.py`
-for a 32-case MedCalc-style slice covering all 16 CCE rules (runnable via
+for 32 cases covering all 16 CCE rules. Its prompts give the formula, the units and
+the number of decimals, so it tests arithmetic and unit conversion, and not whether
+a model knows the formula (runnable via
 `inspect eval integrations/inspect_ai/medcalc_slice.py --model <provider/model>`
 or offline via `python3 integrations/inspect_ai/medcalc_slice.py`).

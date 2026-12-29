@@ -18,7 +18,25 @@ import json
 import re
 from typing import Any
 
-from cce.engine import build_record
+from cce.engine import build_record, evaluate_rule
+from cce.mathx import parse_decimal, round_decimal
+from cce.rules import get_rule
+from cce.units import convert, known_unit
+
+# Spellings models use for a unit CCE already knows. Only the spelling changes:
+# a wrong unit (kg for kg/m2) is not listed and still fails.
+_UNIT_SPELLINGS = {
+    "kg/m2": "kg/m2",
+    "m2": "m2",
+    "ml/min/1.73m2": "mL/min/{1.73_m2}",
+    "ml/min/{1.73m2}": "mL/min/{1.73_m2}",
+    "ml/min/{1.73_m2}": "mL/min/{1.73_m2}",
+    "ml/min": "mL/min",
+    "meq/l": "meq/L",
+    "mmhg": "mm[Hg]",
+    "msec": "ms",
+}
+_SCORE_WORDS = {"", "point", "points", "score", "none", "unitless"}
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL | re.IGNORECASE)
 
@@ -49,6 +67,65 @@ def parse_candidate_json(text: str) -> dict | None:
     return None
 
 
+def _normalize_unit(unit: Any, expected: str) -> Any:
+    """Return the UCUM code for a unit CCE knows under another spelling."""
+    if unit is None:
+        return "1" if expected == "1" else unit
+    if not isinstance(unit, str) or known_unit(unit):
+        return unit
+    key = "".join(unit.split()).lower()
+    key = key.replace("\u00b2", "2").replace("**2", "2").replace("^2", "2")
+    if expected == "1" and key in _SCORE_WORDS:
+        return "1"
+    return _UNIT_SPELLINGS.get(key, unit)
+
+
+def normalize_outputs(rule_id: str, outputs: list) -> tuple[list, bool]:
+    """Rewrite unit spellings in model outputs. Returns (outputs, changed)."""
+    rule = get_rule(rule_id)
+    if rule is None:
+        return outputs, False
+    expected = {spec.name: spec.unit for spec in rule.outputs}
+    out, changed = [], False
+    for item in outputs:
+        if isinstance(item, dict) and item.get("name") in expected:
+            unit = _normalize_unit(item.get("unit"), expected[item["name"]])
+            if unit != item.get("unit"):
+                item, changed = {**item, "unit": unit}, True
+        out.append(item)
+    return out, changed
+
+
+def _only_extra_decimals(record: dict) -> bool:
+    """True when the answer is right and only carries more decimals than the rule reports.
+
+    The answer must equal the unrounded result at its own number of decimals
+    (compared at nine at most, so binary float noise doesn't count) and round
+    to the expected value. 22.86 counts for an expected 22.9; 22.94 and 23 don't.
+    """
+    verdict = record["verdict"]
+    if not set(verdict["reason_codes"]) <= {"precision_mismatch", "value_mismatch"}:
+        return False
+    case = record["case"]
+    reference = evaluate_rule(case["rule_id"], case["inputs"])
+    assert reference.rule is not None
+    given = {item.get("name"): item for item in reversed(record["candidate"]["outputs"])}
+    for spec in reference.rule.outputs:
+        item = given[spec.name]
+        value = convert(parse_decimal(str(item["value"])), item["unit"], spec.unit)
+        if value == reference.rounded_outputs[spec.name]:
+            continue
+        places = min(max(0, -int(value.as_tuple().exponent)), 9)
+        raw = reference.raw_outputs[spec.name]
+        if places <= spec.places or round_decimal(value, places, spec.rounding) != round_decimal(
+            raw, places, spec.rounding
+        ):
+            return False
+        if round_decimal(value, spec.places, spec.rounding) != reference.rounded_outputs[spec.name]:
+            return False
+    return True
+
+
 def score_calculation(
     rule_id: str,
     inputs: list[dict],
@@ -60,7 +137,12 @@ def score_calculation(
     """Grade a candidate calculation and return a plain dict.
 
     Returns ``{"value": 1.0|0.0, "status": ..., "reason_codes": [...],
-    "explanation": ..., "record": <full CCE record>}``.
+    "explanation": ..., "record": <full CCE record>, "format_issues": [...]}``.
+
+    ``value`` says whether the calculation is right. ``status`` is the strict
+    CCE verdict, which also requires the rule's own number of decimals. An
+    answer that is right but has extra decimals gets ``value`` 1.0, ``status``
+    ``fail`` and ``format_issues`` ``["extra_decimals"]``.
     """
     case = {
         "schema_version": "cce/0.1",
@@ -78,9 +160,11 @@ def score_calculation(
     }
     record = build_record(case, candidate)
     verdict = record["verdict"]
-    passed = verdict["status"] == "pass"
+    extra_decimals = _only_extra_decimals(record)
+    passed = verdict["status"] == "pass" or extra_decimals
     return {
         "value": 1.0 if passed else 0.0,
+        "format_issues": ["extra_decimals"] if extra_decimals else [],
         "status": verdict["status"],
         "reason_codes": verdict["reason_codes"],
         "explanation": verdict["explanation"],
@@ -114,13 +198,18 @@ def score_model_text(
         record = build_record(case, candidate)
         return {
             "value": 0.0,
+            "format_issues": [],
             "status": record["verdict"]["status"],
             "reason_codes": ["invalid_value"],
             "explanation": "model output was not parseable JSON",
             "record": record,
         }
     outputs = parsed.get("outputs") if isinstance(parsed.get("outputs"), list) else []
-    return score_calculation(rule_id, inputs, outputs, case_id=case_id)
+    outputs, respelled = normalize_outputs(rule_id, outputs)
+    result = score_calculation(rule_id, inputs, outputs, case_id=case_id)
+    if respelled:
+        result["format_issues"].append("unit_spelling")
+    return result
 
 
 try:  # Optional dependency: keep the module importable without inspect-ai.
@@ -136,7 +225,7 @@ if _HAS_INSPECT:
 
     @scorer(metrics=[accuracy(), stderr()])
     def cce_scorer() -> Scorer:
-        """Inspect AI scorer returning 1.0 for a verified calculation, else 0.0."""
+        """Inspect AI scorer returning 1.0 for a correct calculation, else 0.0."""
 
         async def score(state: TaskState, target: Target) -> Score:
             metadata: dict[str, Any] = dict(state.metadata or {})
@@ -163,6 +252,7 @@ if _HAS_INSPECT:
                 metadata={
                     "status": result["status"],
                     "reason_codes": result["reason_codes"],
+                    "format_issues": result["format_issues"],
                     "verdict": record["verdict"],
                     "witness": record.get("witness"),
                     "provenance": record["provenance"],
@@ -182,5 +272,10 @@ def build_prompt(rule_spec: dict, inputs: list[dict]) -> str:
     for item in inputs:
         unit = f" {item['unit']}" if item.get("unit") else ""
         lines.append(f"- {item['name']} = {item['value']}{unit}")
+    lines.append("Report:")
+    for output in rule_spec.get("outputs", []):
+        places = output["places"]
+        decimals = "a whole number" if places == 0 else f"{places} decimal place{'s' if places != 1 else ''}"
+        lines.append(f"- {output['name']}, unit \"{output['unit']}\", rounded to {decimals}")
     lines.append('Reply with JSON only: {"outputs":[{"name":...,"value":...,"unit":...}]}')
     return "\n".join(lines)

@@ -17,7 +17,7 @@ Use [`integrations/inspect_ai/cce_scorer.py`](../integrations/inspect_ai/cce_sco
 
 - Put `rule_id` and `inputs` in sample metadata.
 - Ask the model for `{"outputs":[{"name":...,"value":...,"unit":...}]}`.
-- The scorer returns 1.0 for a verified calculation and 0.0 otherwise, with verdict, reason codes, witness token, and provenance in `Score.metadata`.
+- The scorer returns 1.0 for a correct calculation and 0.0 otherwise, with verdict, reason codes, witness token, and provenance in `Score.metadata`.
 
 This adds calculation-level evidence and replayable failure witnesses to rubric or accuracy scoring.
 

@@ -1,4 +1,4 @@
-"""MedCalc-style 32-case Inspect AI benchmark slice graded by CCE.
+"""32-case Inspect AI task graded by CCE. Prompts include the formula.
 
 Covers all 16 CCE reference rules (2 cases per rule: a standard clinical case
 and a unit-conversion, rounding-tie, or cap-enforcement stress case).
