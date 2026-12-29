@@ -52,6 +52,69 @@ def test_score_model_text_wrong_unit_is_zero():
     assert result["reason_codes"] == ["unit_mismatch"]
 
 
+def _bmi_text(value, unit="kg/m2"):
+    return json.dumps({"outputs": [{"name": "bmi", "value": value, "unit": unit}]})
+
+
+def test_right_answer_with_extra_decimals_scores_one_and_says_so():
+    """70 kg at 175 cm is 22.857...; the rule reports 22.9."""
+    for value in ("22.86", "22.857", 22.857142857142858):
+        result = cce_scorer.score_model_text("bmi", BMI_INPUTS, _bmi_text(value))
+        assert result["value"] == 1.0, value
+        assert result["status"] == "fail", value  # the strict verdict is unchanged
+        assert result["format_issues"] == ["extra_decimals"], value
+
+
+def test_near_misses_still_score_zero():
+    for value in ("22.94", "22.85", "22.8", "23", "22.9000001", "-22.86"):
+        result = cce_scorer.score_model_text("bmi", BMI_INPUTS, _bmi_text(value))
+        assert result["value"] == 0.0, value
+        assert result["format_issues"] == [], value
+
+
+def test_common_unit_spellings_are_read_and_wrong_units_are_not():
+    for unit in ("kg/m^2", "kg/m\u00b2", "kg/m**2", "KG/M2"):
+        result = cce_scorer.score_model_text("bmi", BMI_INPUTS, _bmi_text("22.9", unit))
+        assert result["value"] == 1.0, unit
+        assert result["format_issues"] == ["unit_spelling"], unit
+    for unit, code in (("kg", "unit_mismatch"), ("lb/in2", "unknown_unit"), (None, "missing_unit")):
+        result = cce_scorer.score_model_text("bmi", BMI_INPUTS, _bmi_text("22.9", unit))
+        assert result["value"] == 0.0, unit
+        assert result["reason_codes"] == [code], unit
+
+
+def test_malformed_outputs_are_scored_not_raised():
+    good = {"name": "bmi", "value": "22.86", "unit": "kg/m2"}
+    for junk in (None, "bmi", 3, {"name": ["bmi"]}, {"name": {"a": 1}}, {}):
+        text = json.dumps({"outputs": [good, junk]})
+        assert cce_scorer.score_model_text("bmi", BMI_INPUTS, text)["value"] == 1.0, junk
+        text = json.dumps({"outputs": [junk]})
+        assert cce_scorer.score_model_text("bmi", BMI_INPUTS, text)["value"] == 0.0, junk
+
+
+def test_scores_need_no_unit():
+    inputs = [
+        {"name": "age_years", "value": "76", "unit": "a"},
+        {"name": "sex", "value": "female"},
+        *(
+            {"name": name, "value": False}
+            for name in ("chf", "hypertension", "diabetes", "stroke_tia_thromboembolism", "vascular_disease")
+        ),
+    ]
+    for item in ({"name": "score", "value": 3}, {"name": "score", "value": 3, "unit": "points"}):
+        text = json.dumps({"outputs": [item]})
+        assert cce_scorer.score_model_text("cha2ds2_vasc", inputs, text)["value"] == 1.0
+
+
+def test_prompt_names_every_output_unit_and_its_decimals():
+    from cce.rules import list_rules
+
+    for rule in list_rules():
+        prompt = cce_scorer.build_prompt(rule.spec(), [])
+        for output in rule.outputs:
+            assert f'- {output.name}, unit "{output.unit}", rounded to ' in prompt, rule.id
+
+
 def test_inspect_scorer_with_real_inspect_ai():
     import asyncio
     from types import SimpleNamespace
