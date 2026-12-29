@@ -521,6 +521,19 @@ td.num {
 }
 
 @media (max-width: 640px) {
+  #result th,
+  #result td {
+    padding: 8px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #result td .pill {
+    display: block;
+    width: fit-content;
+    margin: 4px 0 0;
+  }
+
   .wrap {
     padding: 34px 20px 60px;
   }

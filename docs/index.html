@@ -55,7 +55,7 @@
       <p class="sub">A standard "show your work" receipt for medical math. Captures exact inputs, units, cited formula version, rounding rules, and a pass/fail verdict you can replay offline.</p>
       <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
       <div class="buttons">
-        <a class="btn" href="replay/">Inspect a token</a>
+        <a class="btn" href="replay/?example=pediatric">Inspect the dose mismatch</a>
         <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence">View on GitHub</a>
         <a class="btn alt" href="https://github.com/zz-plant/clinical-calculation-evidence/releases">Releases</a>
         <a class="btn alt" href="https://zz-plant.github.io/tear-health/">Companion: tear-health</a>
@@ -160,12 +160,12 @@
             <tr><th>Rule</th><td>pediatric_mg_kg_dose — Pediatric Weight-Based Single Dose</td></tr>
             <tr><th>Citation</th><td>Lexicomp / AAP weight-based dosing convention, 2023</td></tr>
             <tr><th>Rule digest</th><td><code>sha256:4f11f0d2…</code> <span class="pill pass">matches manifest</span></td></tr>
-            <tr><th>Replay</th><td><code>cce replay cce1_…</code> · <a href="replay/?t=cce1_eyJjIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiNjYwIn1dLCJkIjoic2hhMjU2OjRmMTFmMGQyZjliMDJlY2UwY2U5NjhmNDViMjQ0NDhmMTE1OGM1ZGNiNDQ0MmUwMDFjYTJiNGJiYzJlZmEwNTkiLCJlIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiMjk5In1dLCJpIjpbeyJuYW1lIjoiZG9zZV9wZXJfa2ciLCJ1bml0IjoibWcva2ciLCJ2YWx1ZSI6IjE1In0seyJuYW1lIjoibWF4X3NpbmdsZV9kb3NlIiwidW5pdCI6Im1nIiwidmFsdWUiOiIxMDAwIn0seyJuYW1lIjoid2VpZ2h0X2tnIiwidW5pdCI6IltsYl9hdl0iLCJ2YWx1ZSI6IjQ0In1dLCJrIjoibWlzbWF0Y2giLCJyIjoicGVkaWF0cmljX21nX2tnX2Rvc2UiLCJyYyI6WyJ2YWx1ZV9taXNtYXRjaCJdLCJzIjowLCJ2IjoiY2NlLzAuMSJ9">inspect token</a></td></tr>
+            <tr><th>Replay</th><td><code>cce replay cce1_…</code> · <a href="replay/?example=pediatric">inspect token</a></td></tr>
           </tbody>
         </table>
       </div>
     </div>
-    <p class="artifact-foot">The witness is self-contained: inputs, expected outputs, candidate outputs, rule digest, and witness kind. <a href="replay/?t=cce1_eyJjIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiNjYwIn1dLCJkIjoic2hhMjU2OjRmMTFmMGQyZjliMDJlY2UwY2U5NjhmNDViMjQ0NDhmMTE1OGM1ZGNiNDQ0MmUwMDFjYTJiNGJiYzJlZmEwNTkiLCJlIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiMjk5In1dLCJpIjpbeyJuYW1lIjoiZG9zZV9wZXJfa2ciLCJ1bml0IjoibWcva2ciLCJ2YWx1ZSI6IjE1In0seyJuYW1lIjoibWF4X3NpbmdsZV9kb3NlIiwidW5pdCI6Im1nIiwidmFsdWUiOiIxMDAwIn0seyJuYW1lIjoid2VpZ2h0X2tnIiwidW5pdCI6IltsYl9hdl0iLCJ2YWx1ZSI6IjQ0In1dLCJrIjoibWlzbWF0Y2giLCJyIjoicGVkaWF0cmljX21nX2tnX2Rvc2UiLCJyYyI6WyJ2YWx1ZV9taXNtYXRjaCJdLCJzIjowLCJ2IjoiY2NlLzAuMSJ9">Open this pediatric-dose token in the inspector</a> to decode it in the browser, or <a href="https://clinical-calculation-evidence-edge.kanavj.workers.dev">run cce replay in an isolated container</a>.</p>
+    <p class="artifact-foot">The witness is self-contained: inputs, expected outputs, candidate outputs, rule digest, and witness kind. <a href="replay/?example=pediatric">Open this pediatric-dose token in the inspector</a> to decode it in the browser, or <a href="https://clinical-calculation-evidence-edge.kanavj.workers.dev">run cce replay in an isolated container</a>.</p>
   </section>
 
 
@@ -202,7 +202,7 @@ print(result["status"], result["reason_codes"])  <span class="c"># fail ['value_
   <section class="consult" aria-labelledby="consult-title">
     <div class="kicker">Production work</div>
     <h2 id="consult-title">Need a calculation audit or custom rule set?</h2>
-    <p>I build scoped calculation audits, CCE rule packs, and FHIR provenance integrations for clinical AI teams. If you have a calculator, model, or FHIR pipeline to review, email <a href="mailto:kanavj@gmail.com?subject=Clinical%20calculation%20audit">kanavj@gmail.com</a> or open a GitHub issue.</p>
+    <p>I build scoped calculation audits, CCE rule packs, and FHIR provenance integrations for clinical AI teams. If you have a calculator, model, or FHIR pipeline to review, email <a href="mailto:kanavj@gmail.com?subject=Clinical%20calculation%20audit">kanavj@gmail.com</a> or <a href="https://github.com/zz-plant/clinical-calculation-evidence/issues/new?template=feature_request.md">open a public GitHub issue</a>. Use synthetic examples only.</p>
   </section>
 
   <p class="note">CCE is a v0 draft (<code>cce/0.1</code>). It is not medical advice, not a medical device, not clinical decision support, and not clinically validated. The reference rules are a technical demonstration of the evidence format and remain unreviewed until clinician sign-off is recorded. Complete clinical review, regulatory assessment, and privacy/security review before any patient-care use.</p>
