@@ -2,29 +2,17 @@
 
 # Clinical Calculation Evidence (CCE)
 
-**"Show your work" receipts for medical math: a standard pass/fail evidence format for clinical calculations, with exact decimal arithmetic, unit checks, and offline replay.**
+Say a child weighs 44 lb, and an AI model reads that as 44 kg. At 15 mg per kilogram it answers 660 mg. The right answer is 299 mg.
 
-[![ci](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml)
-[![rules](https://img.shields.io/badge/rules-16%20cited-3dd9b0)](rules/README.md)
-[![vectors](https://img.shields.io/badge/vectors-128%20cases-121513)](vectors/README.md)
-[![inspect](https://img.shields.io/badge/inspect-token-d6422c)](https://zz-plant.github.io/clinical-calculation-evidence/replay/)
-[![schema](https://img.shields.io/badge/schema-cce%2F0.1-blue)](#versioning)
-[![license](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
-[![status](https://img.shields.io/badge/status-v0%20draft-orange)](#status-and-safety)
+If all you kept is the 660, you can't tell what went wrong. CCE keeps the whole calculation: the weight and its unit, the formula and its source, the right answer, and the answer the model gave. Open the record later and you can see that the weight was in pounds.
 
-> **Boundary:** CCE is an evaluation and provenance format, not medical advice, not a medical device, not clinical decision support, and not clinically validated. See [Status and safety](#status-and-safety).
+**[Open this mistake in your browser](https://zz-plant.github.io/clinical-calculation-evidence/replay/?example=pediatric)** · [Run it locally](#quickstart) · [Score a model](#inspect-ai-integration) · Clinicians: [check a formula](docs/clinician-review.md)
 
-Clinical calculators, AI evaluation harnesses, and FHIR pipelines can emit and verify CCE records alongside their existing outputs.
+[![The record of the wrong dose, with three numbered marks. 1: the formula, weight times dose per kilogram, up to a maximum, with its source below. 2: the expected 299 mg beside the answer given, 660 mg. 3: the weight, 44, with its unit, pounds.](assets/replay-pediatric-dose.png)](https://zz-plant.github.io/clinical-calculation-evidence/replay/?example=pediatric)
 
-**Adoptable today (`cce/0.1`):** the format, JSON Schema, canonical JSON, 256-bit digests, stable reason codes, 128 conformance vectors across 16 rules, exact-decimal/UCUM reference evaluator, replay tokens, Inspect AI scorer, and FHIR R4 / W3C PROV mappings.
+The child is made up. **1** is the formula and its source, **2** is the right answer beside the one the model gave, and **3** is the weight, in pounds.
 
-**Gated on clinical review:** 0 of 16 reference rules have recorded clinician sign-off; they remain unreviewed clinical content ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). They demonstrate the format, not validated clinical guidance. Clinicians: [review a rule](docs/clinician-review.md).
-
-## What it solves
-
-Healthcare runs on standard medical formulas: kidney function, weight-based drug dosing, BMI, heart rhythm intervals, and blood-clot risk scores. If an AI model or calculator returns `660 mg` for a 44 lb child where the cited weight-based rule gives `299 mg`, a normal answer log only shows the wrong number. It cannot tell you whether the system treated pounds as kilograms, rounded differently, used an outdated formula version, or hallucinated. Without a shared evidence format, every calculator and benchmark invents its own grading, and failures cannot be compared or replayed across tools.
-
-CCE bundles the exact inputs, units (UCUM), cited formula version, rounding rule, expected decimal result, candidate answer, pass/fail verdict, and tamper-evident digests into one record. Failing cases carry a short `cce1_` replay code so an engineer, clinician, or auditor can reopen the exact mistake offline and see where the math diverged.
+CCE comes with 16 cited formulas, from BMI and kidney function to stroke risk, and 128 test cases to run your own calculator against. It scores models through Inspect AI, and its records export to FHIR R4 and W3C PROV.
 
 ## Where it fits
 
@@ -46,17 +34,16 @@ In a typical clinical-builder stack: Synthea gives you fake patients, a FHIR ser
 
 ## Inspect a replay token
 
-[![A failing answer opened on the replay page, with three numbered marks. 1: the cited formula, weight times dose per kilogram, up to a maximum. 2: the expected 299 mg beside the answer given, 660 mg. 3: the weight of 44 was in pounds.](assets/replay-pediatric-dose.png)](https://zz-plant.github.io/clinical-calculation-evidence/replay/)
-
-A wrong answer, opened from its code (synthetic data): **1** the formula it should follow, **2** the right dose beside the one it gave, **3** the weight, which was in pounds.
-
-Paste a `cce1_` token at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker locally with `cce replay <token>`, or run it in a network-isolated Cloudflare Container at https://clinical-calculation-evidence-edge.kanavj.workers.dev ([`docs/edge.md`](docs/edge.md)).
+Every wrong answer gets a short code that starts with `cce1_`. Paste one at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker locally with `cce replay <token>`, or run it in a network-isolated Cloudflare Container at https://clinical-calculation-evidence-edge.kanavj.workers.dev ([`docs/edge.md`](docs/edge.md)).
 
 ## For evaluators
 
 Mapping to CHAI Agentic AI T&E metrics, MedCalc-Bench audit / open-book evaluation, Google AMIE medication safety, HealthAdminBench prior authorization, OathMCP, and Alterra Labs is in [`docs/for-evaluators.md`](docs/for-evaluators.md).
 
 ## Install
+
+[![ci](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/zz-plant/clinical-calculation-evidence/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
 From source:
 
@@ -199,7 +186,7 @@ For the stateful workflow around the calculation, see [tear-health](https://gith
 
 ## Status and safety
 
-CCE is a v0 draft (`cce/0.1`) and is **not medical advice, not a medical device, not clinical decision support, and not clinically validated**. The reference rules are a technical demonstration of the evidence format. CCE is an evaluation and provenance format and makes no patient-specific recommendations. Whether a particular use falls under FDA Clinical Decision Support Software guidance (re-issued Jan. 29, 2026, Docket `FDA-2017-D-6569`) or other rules is a determination each deploying team must make with counsel; complete clinical review, regulatory assessment, and privacy/security review before any patient-care use.
+CCE is a v0 draft (`cce/0.1`) and is not clinically validated. None of the 16 formulas has a clinician's sign-off yet ([issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6)). CCE is not medical advice, a medical device, or clinical decision support. Whether a particular use falls under FDA Clinical Decision Support Software guidance (re-issued Jan. 29, 2026, Docket `FDA-2017-D-6569`) or other rules is a determination each deploying team must make with counsel; complete clinical review, regulatory assessment, and privacy/security review before any patient-care use.
 
 ## Non-goals
 
