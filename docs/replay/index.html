@@ -22,7 +22,7 @@
   <h1>Paste a <em>cce1_</em> token.<br>See what failed.</h1>
   <p class="sub">A <code>cce1_</code> token is base64url JSON. It carries the rule id, inputs, expected outputs, candidate outputs, rule digest, and witness kind. Decode it here, compare the numbers, and copy the CLI command to re-execute the rule with the reference checker.</p>
 
-  <textarea id="token" spellcheck="false" autocomplete="off" placeholder="cce1_..."></textarea>
+  <textarea id="token" aria-label="CCE replay token" spellcheck="false" autocomplete="off" placeholder="cce1_..."></textarea>
   <div class="row">
     <button id="inspect">Inspect token</button>
     <button id="clear" class="alt">Clear</button>
@@ -30,7 +30,7 @@
   </div>
   <div class="examples" id="examples"></div>
 
-  <div id="result" class="card hidden" aria-live="polite"></div>
+  <div id="result" tabindex="-1" class="card hidden" aria-live="polite"></div>
 
   <h2 class="section">Re-execute locally</h2>
   <pre><span class="c"># install from source (./scripts/bootstrap.sh) or signed release wheel (PyPI pending)</span>
@@ -53,7 +53,6 @@ const inspectBtn = $("inspect");
 
 const PEDS_EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiNjYwIn1dLCJkIjoic2hhMjU2OjRmMTFmMGQyZjliMDJlY2UwY2U5NjhmNDViMjQ0NDhmMTE1OGM1ZGNiNDQ0MmUwMDFjYTJiNGJiYzJlZmEwNTkiLCJlIjpbeyJuYW1lIjoiZG9zZSIsInVuaXQiOiJtZyIsInZhbHVlIjoiMjk5In1dLCJpIjpbeyJuYW1lIjoiZG9zZV9wZXJfa2ciLCJ1bml0IjoibWcva2ciLCJ2YWx1ZSI6IjE1In0seyJuYW1lIjoibWF4X3NpbmdsZV9kb3NlIiwidW5pdCI6Im1nIiwidmFsdWUiOiIxMDAwIn0seyJuYW1lIjoid2VpZ2h0X2tnIiwidW5pdCI6IltsYl9hdl0iLCJ2YWx1ZSI6IjQ0In1dLCJrIjoibWlzbWF0Y2giLCJyIjoicGVkaWF0cmljX21nX2tnX2Rvc2UiLCJyYyI6WyJ2YWx1ZV9taXNtYXRjaCJdLCJzIjowLCJ2IjoiY2NlLzAuMSJ9";
 const BMI_EXAMPLE = "cce1_eyJjIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyNS4wIn1dLCJkIjoic2hhMjU2OmMxNDZhN2U3ZGExZTdiNzgwODdjNmYzMThmZWY4ODQzNzQ1YmRmZTE0MjZkNTUyNGM2OTkxZDQ5YzRjNjVhMzYiLCJlIjpbeyJuYW1lIjoiYm1pIiwidW5pdCI6ImtnL20yIiwidmFsdWUiOiIyMi45In1dLCJpIjpbeyJuYW1lIjoiaGVpZ2h0X2NtIiwidW5pdCI6ImNtIiwidmFsdWUiOiIxNzUifSx7Im5hbWUiOiJ3ZWlnaHRfa2ciLCJ1bml0Ijoia2ciLCJ2YWx1ZSI6IjcwIn1dLCJrIjoibWlzbWF0Y2giLCJyIjoiYm1pIiwicmMiOlsidmFsdWVfbWlzbWF0Y2giXSwicyI6MCwidiI6ImNjZS8wLjEifQ";
-const EXAMPLE = PEDS_EXAMPLE;
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -187,6 +186,7 @@ async function inspect() {
   try {
     const payload = decodeToken(token);
     const url = new URL(window.location.href);
+    url.searchParams.delete("example");
     url.searchParams.set("t", token);
     window.history.replaceState({}, "", url);
     await renderResult(payload, token);
@@ -217,6 +217,7 @@ $("clear").addEventListener("click", () => {
   resultEl.classList.add("hidden");
   statusEl.textContent = "";
   const url = new URL(window.location.href);
+  url.searchParams.delete("example");
   url.searchParams.delete("t");
   window.history.replaceState({}, "", url);
   tokenEl.focus();
@@ -225,10 +226,14 @@ tokenEl.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key === "Enter") inspect();
 });
 
-const fromQuery = new URLSearchParams(window.location.search).get("t");
+const params = new URLSearchParams(window.location.search);
+const example = params.get("example") === "pediatric" ? PEDS_EXAMPLE : null;
+const fromQuery = params.get("t") || example;
 if (fromQuery) {
   tokenEl.value = fromQuery;
-  inspect();
+  await inspect();
+  resultEl.focus({ preventScroll: true });
+  resultEl.scrollIntoView({ behavior: "instant", block: "start" });
 }
 </script>
 </body>
