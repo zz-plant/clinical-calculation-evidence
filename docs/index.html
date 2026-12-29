@@ -83,7 +83,7 @@
       </div>
       <div>
         <dt>The problem</dt>
-        <dd>An AI answers <code>25.0 kg/m2</code> for BMI where the cited formula gives <code>22.9</code>. A normal log only shows the wrong number. It does not show whether the mistake came from a unit mix-up (like pounds vs. kilograms), a rounding difference, an outdated formula, or a hallucinated answer. Evaluators cannot replay it, and auditors cannot tie it to a source.</dd>
+        <dd>In this synthetic case, the chart says <code>44 lb</code>. A model treats that as <code>44 kg</code> and calculates <code>660 mg</code> at <code>15 mg/kg</code>. Converting pounds to kilograms first gives <code>299 mg</code> after rounding. A log that saves only the answer leaves reviewers without the original weight and unit to check the calculation.</dd>
       </div>
       <div>
         <dt>Why it matters</dt>
@@ -183,10 +183,21 @@
 <span class="c">$</span> .venv/bin/cce compat       <span class="c"># shared contract fixtures</span></pre>
 
   <h2>Grade model calculations</h2>
-  <pre><span class="c"># signed release wheels work now; PyPI registry install is pending</span>
-pip install -e ".[inspect]"
-<span class="c"># sample metadata: {"rule_id": "bmi", "inputs": [...]}</span>
-from cce.inspect_scorer import cce_scorer</pre>
+  <pre>python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.4/clinical_calculation_evidence-0.1.4-py3-none-any.whl"</pre>
+  <p>Grade the synthetic dose above in Python. For an <a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/integrations/inspect_ai/README.md">Inspect AI task</a>, use the same <code>metadata</code> on the sample and pass <code>cce_scorer()</code> to the task.</p>
+  <pre>from cce.inspect_scorer import cce_scorer, score_calculation
+
+metadata = {
+    "rule_id": "pediatric_mg_kg_dose",
+    "inputs": [
+        {"name": "weight_kg", "value": "44", "unit": "[lb_av]"},
+        {"name": "dose_per_kg", "value": "15", "unit": "mg/kg"},
+        {"name": "max_single_dose", "value": "1000", "unit": "mg"},
+    ],
+}
+candidate = [{"name": "dose", "value": "660", "unit": "mg"}]
+result = score_calculation(**metadata, candidate_outputs=candidate)
+print(result["status"], result["reason_codes"])  <span class="c"># fail ['value_mismatch']</span></pre>
 
   <section class="consult" aria-labelledby="consult-title">
     <div class="kicker">Production work</div>
