@@ -125,7 +125,7 @@ async function renderResult(payload, token) {
   if (kind === "mismatch") { verdict = "FAIL · MISMATCH"; }
   if (kind === "invariant_violation") { verdict = "FAIL · INVARIANT"; }
   const digestOk = rule && payload.d ? rule.rule_digest === payload.d : null;
-  const citation = rule?.citation ? `${rule.citation.authors}. ${rule.citation.title}. ${rule.citation.source}.${rule.citation.doi ? " doi:" + rule.citation.doi : ""}` : "";
+  const citation = rule?.citation ? `${rule.citation.authors}. ${rule.citation.title}. ${rule.citation.source}.${rule.citation.doi ? " doi:" + rule.citation.doi : ""}${rule.citation.url ? " " + rule.citation.url : ""}` : "";
   resultEl.classList.remove("hidden");
   resultEl.innerHTML = `
     <span class="verdict ${verdictClass}">${escapeHtml(verdict)}</span>
