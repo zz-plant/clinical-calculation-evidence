@@ -327,6 +327,35 @@ def cmd_version(args) -> int:
     return EXIT_PASS
 
 
+def cmd_mcp(args) -> int:
+    from .mcp import run_stdio_server
+
+    run_stdio_server()
+    return EXIT_PASS
+
+
+def cmd_extract_fhir(args) -> int:
+    from .fhir_extract import extract_case_from_fhir_bundle
+
+    try:
+        bundle = _read_json(args.bundle)
+    except Exception as exc:
+        print(f"error reading bundle: {exc}", file=sys.stderr)
+        return EXIT_ERROR
+    result = extract_case_from_fhir_bundle(
+        bundle,
+        args.rule,
+        reference_date=args.reference_date,
+    )
+    if args.out:
+        Path(args.out).write_text(json.dumps(result["case"], indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if args.json or not args.out:
+        _print_json(result)
+    if result.get("status") == "invalid":
+        return EXIT_INVALID
+    return EXIT_PASS if result.get("status") == "ok" else EXIT_FAIL
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cce", description="Clinical Calculation Evidence reference tool")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -403,6 +432,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--fixtures", help="fixtures directory")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_compat)
+
+    p = sub.add_parser("mcp", help="run the zero-dependency stdio MCP server")
+    p.set_defaults(func=cmd_mcp)
+
+    p = sub.add_parser("extract-fhir", help="extract a CCE case from a synthetic FHIR R4 Bundle")
+    p.add_argument("--bundle", required=True, help="FHIR R4 Bundle JSON file")
+    p.add_argument("--rule", required=True, help="target CCE rule_id")
+    p.add_argument("--reference-date", help="ISO date (YYYY-MM-DD) for age_years calculation")
+    p.add_argument("--out", help="write extracted case JSON to this path")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_extract_fhir)
 
     p = sub.add_parser("version", help="print versions and toolchain digest")
     p.add_argument("--json", action="store_true")
