@@ -30,7 +30,22 @@ In a typical clinical-builder stack: Synthea gives you fake patients, a FHIR ser
 - **Evaluating model calculations:** score answers with the Inspect AI scorer and attach the verdict, witness, and provenance to `Score.metadata`.
 - **Explaining a wrong result:** decode a `cce1_` token to see inputs, expected and candidate outputs, rule digest, and witness kind.
 - **Emitting FHIR provenance:** map a verdict record to FHIR R4 `Provenance` or W3C PROV without inventing new vocabulary.
-- **Implementing a calculator or evaluator:** run the 128 language-independent vectors across 16 rule suites to check conformance.
+- **Exposing calculators to an MCP agent:** run `cce mcp` for a zero-dependency stdio MCP server exposing all 16 rules (`cce_evaluate`, `cce_verify`, `cce_replay`, `cce_provenance`, `cce_extract_fhir`).
+- **Pulling inputs from synthetic FHIR R4 charts:** run `cce extract-fhir --bundle FILE --rule cockcroft_gault` to map standard LOINC `Observation` quantities and `Patient` demographics into a CCE case while skipping non-final labs.
+
+## How it compares
+
+Other projects cover adjacent parts of clinical math and agentic calculation:
+
+| Tool or benchmark | Focus | Overlap with CCE | What they cover that CCE does not |
+| --- | --- | --- | --- |
+| **OathMCP** (`OATH-md/OathMCP`) | Open-source agent-native MCP server for evidence-backed clinical calculators | `cce mcp` exposes deterministic clinical calculators over stdio MCP with explicit units and citations | Broader calculator catalog and clinical app integrations |
+| **MedCalc-Bench** / **MedCalc-Bench-Verified** (NCBI/NLM) | Benchmark dataset of medical calculation questions extracted from clinical notes | `integrations/inspect_ai/medcalc_slice.py` grades calculation outputs across 16 rules | Natural-language note extraction benchmark and human-audited Q&A dataset |
+| **MedMCP-Calc** | Multi-step MCP benchmark evaluating agents on fuzzy queries, EHR lookups, and chained calculators | `cce mcp` + `cce extract-fhir` provide deterministic MCP tools and FHIR R4 extraction | Multi-step planning, fuzzy query disambiguation, and end-to-end agent orchestration scoring |
+| **EHRWorld** / **Hospilot** | Longitudinal multi-agent EHR environments for sequential clinical interventions | Companion [tear-health](https://github.com/zz-plant/tear-health) + CCE test stateful workflow and calculation boundaries | Full simulated hospital environments and long-horizon multi-agent workflows |
+| **MDCalc** / EHR-embedded calculators | Clinician-facing reference calculators with editorial boards and EHR integration | Shared cited formulas (e.g. Cockcroft-Gault, CKD-EPI 2021, CHA2DS2-VASc, Wells DVT) | Clinician editorial review, clinical decision support UX, and live EHR deployment |
+
+CCE focuses on the verification and evidence layer: exact decimal arithmetic (50-digit transcendental precision, single final round), strict UCUM unit checking, a language-independent JSON Schema with 128 conformance vectors, offline `cce1_` replay tokens, and FHIR R4 `Provenance` / W3C PROV records.
 
 ## Inspect a replay token
 
@@ -68,6 +83,8 @@ pytest                            # full test suite
 cce verify --case examples/case_bmi.json --candidate examples/candidate_bmi_wrong.json
 cce replay <token-from-output>    # re-execute a witness offline
 cce fuzz bmi --seed 0 --trials 500
+cce extract-fhir --bundle bundle.json --rule cockcroft_gault
+cce mcp                           # zero-dependency stdio MCP server
 ```
 
 The `verify` command exits `0` for `pass`, `1` for `fail`, `2` for `invalid`, and `3` for `error`.

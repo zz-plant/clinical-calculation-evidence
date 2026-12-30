@@ -14,7 +14,7 @@ A one-page map from healthcare AI evaluation and calculation frameworks to CCE a
 
 - The 16 reference rules demonstrate the evidence format; no clinician review is recorded yet.
 - CCE grades calculation outputs and evidence. It has no GUI or computer-use evaluator.
-- CCE ships a Python library, CLI, JSON Schema, and an Inspect AI scorer. The stdio MCP bridge for stateful workflow tests lives in `tear-health`.
+- CCE ships a Python library, CLI, zero-dependency stdio MCP server (`cce mcp`), FHIR R4 Bundle extractor (`cce extract-fhir`), JSON Schema, and an Inspect AI scorer. Stateful workflow fault tests live in `tear-health`.
 - Real-chart benchmarks such as ClinicianBench, PhysicianBench, and HealthAdminBench measure broader agent behavior; CCE is the calculation evidence layer their numeric actions can emit.
 
 ## Evaluator mapping
@@ -26,7 +26,7 @@ A one-page map from healthcare AI evaluation and calculation frameworks to CCE a
 | **Google AMIE / longitudinal medication safety** | `cha2ds2_vasc`, `cockcroft_gault`, `egfr_ckd_epi_2021`, `vancomycin_loading_dose`, and `pediatric_mg_kg_dose` cover common anticoagulation and dosing calculations. Residual errors in Alterra’s post-training work (creatinine clearance miscalculation, wrong condition rule, anticoagulant transitions) are the failure modes this format binds. |
 | **Alterra Labs ClinicianBench** | `cce1_` tokens decode at https://zz-plant.github.io/clinical-calculation-evidence/replay/ and re-execute locally with `cce replay <token>`. CCE rules are unreviewed; use the format and vectors, not clinical validation claims. |
 | **HealthAdminBench / prior authorization** | `RunManifest`/`DiffReceipt` and `examples/green-ci-red-cohort`: CI is green, payer cohort denial-rate delta crosses +0.04, and a diff receipt binds before/after manifests, prompt and policy hashes, cohort definition digest, and action taken. |
-| **OathMCP / clinical calculator MCP servers** | OathMCP-style tools can emit CCE records as their evidence format. |
+| **OathMCP / MedMCP-Calc / clinical calculator MCP servers** | `cce mcp` exposes all 16 rules, `cce_evaluate`, `cce_verify`, `cce_replay`, `cce_provenance`, and `cce_extract_fhir` over stdio JSON-RPC. OathMCP and MedMCP-Calc cover broader calculator catalogs and multi-step planning; CCE supplies the exact-decimal verdict, `cce1_` witness, and FHIR `Provenance` layer. |
 | **Inspect AI** | `integrations/inspect_ai/` contains a scorer, example task, and a 32-case MedCalc-style slice; the scorer attaches verdict, witness, and provenance to `Score.metadata`. |
 
 ## Commands

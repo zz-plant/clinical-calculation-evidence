@@ -1,0 +1,276 @@
+"""Zero-dependency newline-delimited JSON-RPC stdio MCP server for CCE."""
+
+from __future__ import annotations
+
+import json
+import sys
+from typing import Any, TextIO
+
+from .engine import build_record, evaluate_rule, replay_token
+from .fhir_extract import extract_case_from_fhir_bundle
+from .identity import SCHEMA_VERSION, TOOLCHAIN_DIGEST, VERSION
+from .provenance import to_fhir_provenance, to_w3c_prov
+from .rules import get_rule, list_rules
+
+PROTOCOL_VERSION = "2024-11-05"
+
+TOOLS: list[dict[str, Any]] = [
+    {
+        "name": "cce_list_rules",
+        "description": "List all CCE reference calculation rules with version, title, and SHA-256 rule digest.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "cce_show_rule",
+        "description": "Return the full specification, UCUM inputs/bounds, rounding policy, citation, and digest for one rule.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"rule_id": {"type": "string"}},
+            "required": ["rule_id"],
+        },
+    },
+    {
+        "name": "cce_evaluate",
+        "description": "Evaluate a CCE calculation rule using exact decimal arithmetic and strict UCUM unit checking.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "rule_id": {"type": "string"},
+                "inputs": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {"type": "string"},
+                            "value": {},
+                            "unit": {"type": "string"},
+                        },
+                        "required": ["name", "value"],
+                    },
+                },
+            },
+            "required": ["rule_id", "inputs"],
+        },
+    },
+    {
+        "name": "cce_verify",
+        "description": "Verify a candidate answer against a CCE case and return the full evidence record with verdict, witness, cce1_ replay token, and provenance.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "case": {"type": "object"},
+                "candidate": {"type": "object"},
+                "recorded_at": {"type": "string"},
+            },
+            "required": ["case", "candidate"],
+        },
+    },
+    {
+        "name": "cce_replay",
+        "description": "Decode and re-execute a cce1_ replay token offline.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"token": {"type": "string"}},
+            "required": ["token"],
+        },
+    },
+    {
+        "name": "cce_provenance",
+        "description": "Map a CCE evidence record to FHIR R4 Provenance or W3C PROV-JSON.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "record": {"type": "object"},
+                "format": {"type": "string", "enum": ["fhir", "prov"]},
+                "recorded": {"type": "string"},
+            },
+            "required": ["record"],
+        },
+    },
+    {
+        "name": "cce_extract_fhir",
+        "description": "Deterministically extract a CCE case from a synthetic FHIR R4 Bundle (Patient + final Observations) with source references and missing-input reporting.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "bundle": {"type": "object"},
+                "rule_id": {"type": "string"},
+                "reference_date": {"type": "string"},
+                "overrides": {"type": "array", "items": {"type": "object"}},
+            },
+            "required": ["bundle", "rule_id"],
+        },
+    },
+]
+
+_TOOL_NAMES = {tool["name"] for tool in TOOLS}
+
+
+def call_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
+    """Execute one CCE MCP tool and return its JSON-serializable payload."""
+    if name == "cce_list_rules":
+        return {
+            "schema_version": SCHEMA_VERSION,
+            "toolchain_digest": TOOLCHAIN_DIGEST,
+            "rules": [
+                {
+                    "rule_id": r.id,
+                    "rule_version": r.version,
+                    "title": r.title,
+                    "rule_digest": r.digest(),
+                }
+                for r in list_rules()
+            ],
+        }
+
+    if name == "cce_show_rule":
+        rule_id = args.get("rule_id")
+        if not isinstance(rule_id, str) or not rule_id:
+            return {"status": "invalid", "error": "rule_id is required"}
+        rule = get_rule(rule_id)
+        if rule is None:
+            return {"status": "invalid", "error": f"unknown rule: {rule_id}"}
+        return {"rule_digest": rule.digest(), **rule.spec()}
+
+    if name == "cce_evaluate":
+        rule_id = args.get("rule_id")
+        raw_inputs = args.get("inputs")
+        if not isinstance(rule_id, str) or not rule_id:
+            return {"status": "invalid", "reason_codes": ["unknown_rule"], "messages": ["rule_id is required"]}
+        res = evaluate_rule(rule_id, raw_inputs)
+        if res.status != "ok" or res.rule is None:
+            return {
+                "status": res.status,
+                "reason_codes": res.reason_codes,
+                "messages": res.messages,
+                **({"rule_version": res.rule.version, "rule_digest": res.rule.digest()} if res.rule else {}),
+            }
+        return {
+            "status": "ok",
+            "schema_version": SCHEMA_VERSION,
+            "rule_id": res.rule.id,
+            "rule_version": res.rule.version,
+            "rule_digest": res.rule.digest(),
+            "toolchain_digest": TOOLCHAIN_DIGEST,
+            "expected": res.expected_outputs,
+            "steps": res.steps,
+        }
+
+    if name == "cce_verify":
+        case = args.get("case")
+        candidate = args.get("candidate")
+        recorded_at = args.get("recorded_at")
+        return build_record(
+            case,
+            candidate,
+            recorded_at=recorded_at if isinstance(recorded_at, str) else None,
+        )
+
+    if name == "cce_replay":
+        token = args.get("token")
+        if not isinstance(token, str) or not token:
+            return {"status": "invalid", "error": "token is required"}
+        return replay_token(token)
+
+    if name == "cce_provenance":
+        record = args.get("record")
+        if not isinstance(record, dict):
+            return {"status": "invalid", "error": "record must be an object"}
+        fmt = args.get("format", "fhir")
+        recorded = args.get("recorded")
+        recorded_str = recorded if isinstance(recorded, str) else None
+        if fmt == "prov":
+            return to_w3c_prov(record, generated_at=recorded_str)
+        return to_fhir_provenance(record, recorded=recorded_str)
+
+    if name == "cce_extract_fhir":
+        bundle = args.get("bundle")
+        rule_id = args.get("rule_id")
+        if not isinstance(bundle, dict) or not isinstance(rule_id, str):
+            return {"status": "invalid", "error": "bundle (object) and rule_id (string) are required"}
+        ref_date = args.get("reference_date")
+        overrides = args.get("overrides")
+        return extract_case_from_fhir_bundle(
+            bundle,
+            rule_id,
+            reference_date=ref_date if isinstance(ref_date, str) else None,
+            overrides=overrides if isinstance(overrides, list) else None,
+        )
+
+    raise KeyError(f"unknown tool: {name}")
+
+
+def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
+    """Handle one JSON-RPC 2.0 MCP request object."""
+    req_id = request.get("id")
+    method = request.get("method", "")
+    if not isinstance(method, str):
+        return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32600, "message": "invalid request"}}
+    if method.startswith("notifications/"):
+        return None
+    if method == "initialize":
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "result": {
+                "protocolVersion": PROTOCOL_VERSION,
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": "cce-mcp", "version": VERSION},
+            },
+        }
+    if method == "ping":
+        return {"jsonrpc": "2.0", "id": req_id, "result": {}}
+    if method == "tools/list":
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
+    if method == "tools/call":
+        params = request.get("params") or {}
+        if not isinstance(params, dict):
+            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "params must be an object"}}
+        tool_name = params.get("name")
+        raw_args = params.get("arguments")
+        args = raw_args if isinstance(raw_args, dict) else {}
+        if not isinstance(tool_name, str) or tool_name not in _TOOL_NAMES:
+            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": f"unknown tool: {tool_name}"}}
+        try:
+            payload = call_tool(tool_name, args)
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {
+                    "content": [{"type": "text", "text": json.dumps(payload, sort_keys=True, ensure_ascii=False)}]
+                },
+            }
+        except Exception as exc:  # pragma: no cover - defensive
+            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32603, "message": str(exc)}}
+
+    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"method not found: {method}"}}
+
+
+def run_stdio_server(stdin: TextIO | None = None, stdout: TextIO | None = None) -> None:
+    """Run the CCE MCP server over newline-delimited JSON-RPC on stdio."""
+    inp = stdin or sys.stdin
+    out = stdout or sys.stdout
+    for line in inp:
+        trimmed = line.strip()
+        if not trimmed:
+            continue
+        try:
+            req = json.loads(trimmed)
+        except json.JSONDecodeError:
+            resp: dict[str, Any] | None = {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32700, "message": "parse error"},
+            }
+        else:
+            if not isinstance(req, dict):
+                resp = {
+                    "jsonrpc": "2.0",
+                    "id": None,
+                    "error": {"code": -32600, "message": "invalid request"},
+                }
+            else:
+                resp = handle_request(req)
+        if resp is not None:
+            out.write(json.dumps(resp, ensure_ascii=False) + "\n")
+            out.flush()
