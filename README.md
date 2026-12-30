@@ -1,4 +1,4 @@
-![Clinical Calculation Evidence](assets/clinical-calculation-evidence-og-banner.svg)
+![Clinical Calculation Evidence](assets/social-preview.png)
 
 # Clinical Calculation Evidence (CCE)
 
