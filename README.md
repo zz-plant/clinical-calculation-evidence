@@ -110,4 +110,4 @@ CCE is a draft (`cce/0.1`). It is not medical advice, a medical device, clinical
 
 ## Contributing
 
-[Contribution guide](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Compatibility](docs/compatibility.md) · [Apache 2.0 license](LICENSE)
+[Contribution guide](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Compatibility](docs/compatibility.md) · [Security architecture](docs/security-architecture.md) · [SARIF CI example](examples/ci/cce-sarif-gate.yml) · [Apache 2.0 license](LICENSE)
