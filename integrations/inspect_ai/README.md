@@ -28,7 +28,7 @@ The score says whether the calculation is right. `Score.metadata["status"]` hold
 Use Python 3.11.5 or later in a virtual environment. The Inspect extra installs the scorer dependencies.
 
 ```sh
-python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.4/clinical_calculation_evidence-0.1.4-py3-none-any.whl"
+python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.6/clinical_calculation_evidence-0.1.6-py3-none-any.whl"
 ```
 
 ## Usage
