@@ -34,10 +34,10 @@ The verdict is `fail` with reason `value_mismatch`. The replay token carries the
 
 ## Quickstart
 
-In a Python 3.11.5+ virtual environment, install the [signed v0.1.5 release](https://github.com/zz-plant/clinical-calculation-evidence/releases/tag/v0.1.5) with the Inspect AI extra.
+In a Python 3.11.5+ virtual environment, install the [signed v0.1.6 release](https://github.com/zz-plant/clinical-calculation-evidence/releases/tag/v0.1.6) with the Inspect AI extra.
 
 ```sh
-python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.5/clinical_calculation_evidence-0.1.5-py3-none-any.whl"
+python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.6/clinical_calculation_evidence-0.1.6-py3-none-any.whl"
 ```
 
 Run the same example in Python. Measurements are decimal strings.
