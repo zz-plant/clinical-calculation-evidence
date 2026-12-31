@@ -1,4 +1,4 @@
-![Clinical Calculation Evidence](assets/social-preview.png)
+![Can you prove the dose is right?](assets/social-preview.png)
 
 # Clinical Calculation Evidence (CCE)
 
@@ -205,9 +205,19 @@ From a source checkout, run the 32-case slice across all 16 rules offline with `
 
 Field-by-field mappings are in [`spec/mappings.md`](spec/mappings.md). No new unit syntax or provenance vocabulary is invented.
 
-## Companion: stateful workflow verification
+## Where this fits
 
-For the stateful workflow around the calculation, see [tear-health](https://github.com/zz-plant/tear-health): ten stateful checks (`HC-01` through `HC-10`) with synthetic FHIR R4 bundles, guard intercepts, sealed receipts, and `tpbt2_` replay. For example, `HC-06` blocks an unresolved creatinine `LOINC:2160-0` before any `cockcroft_gault` or `egfr_ckd_epi_2021` calculation runs.
+| Project | Question |
+| --- | --- |
+| [CCE](https://github.com/zz-plant/clinical-calculation-evidence) | Did the calculation use the right units, formula and rounding? |
+| [tear-health](https://github.com/zz-plant/tear-health) | Did the agent recheck the chart before acting on a stale result? |
+| [cedar-never-allow](https://github.com/zz-plant/cedar-never-allow) | Could a Cedar policy permit an action that should always be denied? |
+
+[Compare six synthetic dose orders](https://github.com/zz-plant/clinical-calculation-evidence/tree/main/examples/paired-dose) to see how a calculation can fail even when a workflow check passes.
+
+## Calculation audits and custom rule packs
+
+Send one synthetic calculation, the rule you use and the output you expect. [Scope a verification audit](mailto:kanav@kanav.net?subject=Calculation%20audits%20and%20custom%20rule%20packs&body=Calculation%20%28synthetic%20only%29%3A%0ARule%20and%20units%3A%0AExpected%20output%3A%0A%0ANo%20patient%20data%20or%20credentials.) or email [kanav@kanav.net](mailto:kanav@kanav.net). Keep patient data and credentials out of the request.
 
 ## Status and safety
 
