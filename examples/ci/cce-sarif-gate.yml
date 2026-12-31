@@ -1,0 +1,51 @@
+# Example GitHub Actions workflow: run CCE conformance, verify a synthetic
+# calculation record, check rule-digest drift against a baseline manifest, and
+# upload SARIF 2.1.0 findings to GitHub Code Scanning.
+#
+# Copy into .github/workflows/cce-sarif-gate.yml and point --case / --candidate
+# at your own synthetic evaluation outputs (zero PHI).
+
+name: cce-sarif-gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CCE
+        run: pip install clinical-calculation-evidence
+
+      - name: Run conformance vectors
+        run: cce vectors
+
+      - name: Check rule manifest compatibility against baseline
+        run: cce diff-rules --baseline rules/manifest.json --fail-on-rotation
+
+      - name: Verify synthetic candidate and emit SARIF 2.1.0
+        continue-on-error: true
+        run: |
+          cce verify \
+            --case examples/case_bmi.json \
+            --candidate examples/candidate_bmi_wrong.json \
+            --out cce-record.json || true
+          cce sarif --record cce-record.json --out cce-results.sarif
+
+      - name: Upload SARIF 2.1.0 findings
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: cce-results.sarif
+          category: clinical-calculation-evidence

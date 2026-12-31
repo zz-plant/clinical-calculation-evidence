@@ -375,6 +375,59 @@ def cmd_extract_fhir(args) -> int:
     return EXIT_PASS if result.get("status") == "ok" else EXIT_FAIL
 
 
+def _load_tokens_file(path: str) -> list[str]:
+    text = Path(path).read_text(encoding="utf-8").strip()
+    if not text:
+        return []
+    if text.startswith("[") or text.startswith("{"):
+        parsed = json.loads(text)
+        if isinstance(parsed, list):
+            return [str(t) for t in parsed]
+        if isinstance(parsed, dict) and isinstance(parsed.get("tokens"), list):
+            return [str(t) for t in parsed["tokens"]]
+        raise ValueError("JSON tokens file must be a list of strings or an object with a 'tokens' list")
+    return [line.strip() for line in text.splitlines() if line.strip() and not line.strip().startswith("#")]
+
+
+def cmd_diff_rules(args) -> int:
+    from .release_diff import diff_rule_manifests
+
+    try:
+        baseline = _read_json(args.baseline)
+        tokens = _load_tokens_file(args.tokens) if args.tokens else None
+        report = diff_rule_manifests(baseline, tokens=tokens)
+    except Exception as exc:
+        print(f"error diffing rules: {exc}", file=sys.stderr)
+        return EXIT_ERROR
+
+    if args.json:
+        _print_json(report)
+    else:
+        s = report["summary"]
+        print(
+            f"rules: {s['unchanged']} unchanged, {s['rotated']} rotated, "
+            f"{s['added']} added, {s['removed']} removed "
+            f"(package {report['package_version']})"
+        )
+        for item in report["rotated"]:
+            compat = "replay ok" if item["replay_compatible"] else "legacy replay tokens reject"
+            print(
+                f"  rotated  {item['rule_id']}  {item['baseline_version']} -> {item['current_version']}  ({compat})"
+            )
+        for item in report["added"]:
+            print(f"  added    {item['rule_id']}  {item['current_version']}")
+        for item in report["removed"]:
+            print(f"  removed  {item['rule_id']}  {item['baseline_version']}")
+        if s["tokens_checked"]:
+            print(f"tokens: {s['tokens_accepted']}/{s['tokens_checked']} accepted, {s['tokens_rejected']} rejected")
+
+    if args.fail_on_rotation and (
+        report["summary"]["has_breaking_replay_changes"] or report["summary"]["tokens_rejected"] > 0
+    ):
+        return EXIT_FAIL
+    return EXIT_PASS
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cce", description="Clinical Calculation Evidence reference tool")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -469,6 +522,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", help="write extracted case JSON to this path")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_extract_fhir)
+
+    p = sub.add_parser("diff-rules", help="compare a baseline rules/manifest.json against the current rule core")
+    p.add_argument("--baseline", required=True, help="baseline rules/manifest.json file")
+    p.add_argument("--tokens", help="optional newline-delimited or JSON file of cce1_ replay tokens to verify")
+    p.add_argument("--fail-on-rotation", action="store_true", help="exit 1 if any rule digest rotated, rule was removed, or token failed replay")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_diff_rules)
 
     p = sub.add_parser("version", help="print versions and toolchain digest")
     p.add_argument("--json", action="store_true")
