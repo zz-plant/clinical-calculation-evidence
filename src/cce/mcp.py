@@ -12,17 +12,29 @@ from .identity import SCHEMA_VERSION, TOOLCHAIN_DIGEST, VERSION
 from .provenance import to_fhir_provenance, to_w3c_prov
 from .rules import get_rule, list_rules
 
-PROTOCOL_VERSION = "2024-11-05"
+PROTOCOL_VERSION = "2026-07-28"
+SUPPORTED_PROTOCOL_VERSIONS = (
+    "2026-07-28",
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05",
+)
+_SUPPORTED_SET = frozenset(SUPPORTED_PROTOCOL_VERSIONS)
+_META_PROTOCOL_KEY = "io.modelcontextprotocol/protocolVersion"
+_READ_ONLY_ANNOTATIONS = {"readOnlyHint": True, "idempotentHint": True, "destructiveHint": False}
 
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "cce_list_rules",
         "description": "List all CCE reference calculation rules with version, title, and SHA-256 rule digest.",
+        "annotations": _READ_ONLY_ANNOTATIONS,
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
         "name": "cce_show_rule",
         "description": "Return the full specification, UCUM inputs/bounds, rounding policy, citation, and digest for one rule.",
+        "annotations": _READ_ONLY_ANNOTATIONS,
         "inputSchema": {
             "type": "object",
             "properties": {"rule_id": {"type": "string"}},
@@ -32,6 +44,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "cce_evaluate",
         "description": "Evaluate a CCE calculation rule using exact decimal arithmetic and strict UCUM unit checking.",
+        "annotations": _READ_ONLY_ANNOTATIONS,
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -55,6 +68,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "cce_verify",
         "description": "Verify a candidate answer against a CCE case and return the full evidence record with verdict, witness, cce1_ replay token, and provenance.",
+        "annotations": _READ_ONLY_ANNOTATIONS,
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -68,6 +82,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "cce_replay",
         "description": "Decode and re-execute a cce1_ replay token offline.",
+        "annotations": _READ_ONLY_ANNOTATIONS,
         "inputSchema": {
             "type": "object",
             "properties": {"token": {"type": "string"}},
@@ -77,6 +92,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "cce_provenance",
         "description": "Map a CCE evidence record to FHIR R4 Provenance or W3C PROV-JSON.",
+        "annotations": _READ_ONLY_ANNOTATIONS,
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -90,6 +106,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "cce_extract_fhir",
         "description": "Deterministically extract a CCE case from a synthetic FHIR R4 Bundle (Patient + final Observations) with source references and missing-input reporting.",
+        "annotations": _READ_ONLY_ANNOTATIONS,
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -201,19 +218,44 @@ def call_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
 
 
 def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
-    """Handle one JSON-RPC 2.0 MCP request object."""
+    """Handle one JSON-RPC 2.0 MCP request object (dual-era 2026-07-28 + legacy)."""
     req_id = request.get("id")
     method = request.get("method", "")
     if not isinstance(method, str):
         return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32600, "message": "invalid request"}}
     if method.startswith("notifications/"):
         return None
-    if method == "initialize":
+    params_obj = request.get("params")
+    if isinstance(params_obj, dict) and isinstance(params_obj.get("_meta"), dict):
+        declared = params_obj["_meta"].get(_META_PROTOCOL_KEY)
+        if declared is not None and (not isinstance(declared, str) or declared not in _SUPPORTED_SET):
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {
+                    "code": -32022,
+                    "message": f"unsupported protocol version: {declared}",
+                    "data": {"supportedProtocolVersions": list(SUPPORTED_PROTOCOL_VERSIONS)},
+                },
+            }
+    if method == "server/discover":
         return {
             "jsonrpc": "2.0",
             "id": req_id,
             "result": {
-                "protocolVersion": PROTOCOL_VERSION,
+                "supportedProtocolVersions": list(SUPPORTED_PROTOCOL_VERSIONS),
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": "cce-mcp", "version": VERSION},
+            },
+        }
+    if method == "initialize":
+        requested = params_obj.get("protocolVersion") if isinstance(params_obj, dict) else None
+        negotiated = requested if isinstance(requested, str) and requested in _SUPPORTED_SET else PROTOCOL_VERSION
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "result": {
+                "protocolVersion": negotiated,
                 "capabilities": {"tools": {}},
                 "serverInfo": {"name": "cce-mcp", "version": VERSION},
             },
@@ -237,7 +279,8 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "result": {
-                    "content": [{"type": "text", "text": json.dumps(payload, sort_keys=True, ensure_ascii=False)}]
+                    "content": [{"type": "text", "text": json.dumps(payload, sort_keys=True, ensure_ascii=False)}],
+                    "structuredContent": payload,
                 },
             }
         except Exception as exc:  # pragma: no cover - defensive

@@ -59,9 +59,31 @@ def _synthetic_bundle() -> dict:
 
 
 def test_mcp_initialize_list_and_evaluate():
+    discover = handle_request({"jsonrpc": "2.0", "id": 0, "method": "server/discover"})
+    assert discover is not None
+    assert "2026-07-28" in discover["result"]["supportedProtocolVersions"]
+
     init = handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
     assert init is not None
     assert init["result"]["serverInfo"]["name"] == "cce-mcp"
+    assert init["result"]["protocolVersion"] == "2026-07-28"
+
+    init_legacy = handle_request(
+        {"jsonrpc": "2.0", "id": 11, "method": "initialize", "params": {"protocolVersion": "2024-11-05"}}
+    )
+    assert init_legacy is not None
+    assert init_legacy["result"]["protocolVersion"] == "2024-11-05"
+
+    bad_ver = handle_request(
+        {
+            "jsonrpc": "2.0",
+            "id": 12,
+            "method": "tools/list",
+            "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "1999-01-01"}},
+        }
+    )
+    assert bad_ver is not None
+    assert bad_ver["error"]["code"] == -32022
 
     listed = handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     assert listed is not None
@@ -70,6 +92,7 @@ def test_mcp_initialize_list_and_evaluate():
     assert "cce_verify" in tool_names
     assert "cce_replay" in tool_names
     assert "cce_extract_fhir" in tool_names
+    assert all(t["annotations"]["readOnlyHint"] is True for t in listed["result"]["tools"])
 
     eval_resp = handle_request(
         {
@@ -93,6 +116,7 @@ def test_mcp_initialize_list_and_evaluate():
     payload = json.loads(eval_resp["result"]["content"][0]["text"])
     assert payload["status"] == "ok"
     assert payload["expected"] == [{"name": "dose", "value": "299", "unit": "mg"}]
+    assert eval_resp["result"]["structuredContent"] == payload
 
 
 def test_mcp_verify_replay_and_provenance():
