@@ -14,6 +14,8 @@ The child is made up. **1** is the formula and its source, **2** is the right an
 
 CCE comes with 16 cited formulas, from BMI and kidney function to stroke risk, and 128 test cases to run your own calculator against. It scores models through Inspect AI, and its records export to FHIR R4 and W3C PROV.
 
+[Compare six synthetic orders with tear-health](examples/paired-dose/). The workflow guard lets 350 mg through even though the formula gives 299 mg. The example checks the proposed value and the final order separately.
+
 ## Where it fits
 
 | Layer | Role |
