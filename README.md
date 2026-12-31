@@ -7,6 +7,8 @@
 
 [Inspect a dose mismatch](https://zz-plant.github.io/clinical-calculation-evidence/replay/?example=pediatric) · [Run in a container](https://cce.kanav.net/) · [Read the spec](spec/spec.md) · [Review a rule](rules/README.md#review-one-rule)
 
+[Read a sample calculation audit](https://zz-plant.github.io/clinical-calculation-evidence/sample-report.html) · [Download the one-page PDF](docs/sample-report.pdf)
+
 ## Can you prove the dose is right?
 
 A synthetic chart says **44 lb**. The model treats the number as kilograms. Both answers look like doses in mg, so checking the output unit alone misses the mistake.
