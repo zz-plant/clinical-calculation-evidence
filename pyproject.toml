@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clinical-calculation-evidence"
-version = "0.1.6"
+version = "0.1.7"
 description = "Clinical Calculation Evidence (CCE): a deterministic, replayable, provenance-bearing verdict format for clinical calculations."
 readme = "README.md"
 requires-python = ">=3.11.5"

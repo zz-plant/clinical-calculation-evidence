@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses semantic versioning for the package, with independent versions for the schema (`cce/0.1`) and rules.
 
+## [0.1.7](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.6...v0.1.7) (2026-12-31)
+
+
+### Documentation
+
+* **inspect:** update release wheel URL to v0.1.6 ([#38](https://github.com/zz-plant/clinical-calculation-evidence/issues/38)) ([7871633](https://github.com/zz-plant/clinical-calculation-evidence/commit/78716334fba52e192f914cd3fe6f017cba7ac5f4))
+* point release links at v0.1.6 ([3d4ab18](https://github.com/zz-plant/clinical-calculation-evidence/commit/3d4ab18862a2a137aede2655d95a5b2546747b2e))
+
 ## [0.1.6](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.5...v0.1.6) (2026-12-31)
 
 
