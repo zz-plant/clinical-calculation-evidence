@@ -23,6 +23,8 @@ The verdict is `fail` with reason `value_mismatch`. The replay token carries the
 
 > Synthetic evaluation only. The 16 reference rules await clinician review. This example tests arithmetic and provides no dosing guidance. [Status and safety](#status-and-safety)
 
+**Terms:** A **CCE record** is the calculation receipt. A **witness** is the failing case plus its `cce1_` replay code. **UCUM** is the standard medical unit-code system (`mg/kg`, `[lb_av]`). **Provenance** means where the number came from: rule version, inputs, checker and digests. **MCP** is the Model Context Protocol.
+
 <details>
 <summary>See the formula, verdict and original input</summary>
 
@@ -32,10 +34,10 @@ The verdict is `fail` with reason `value_mismatch`. The replay token carries the
 
 ## Quickstart
 
-In a Python 3.11.5+ virtual environment, install the [signed v0.1.4 release](https://github.com/zz-plant/clinical-calculation-evidence/releases/tag/v0.1.4) with the Inspect AI extra.
+In a Python 3.11.5+ virtual environment, install the [signed v0.1.5 release](https://github.com/zz-plant/clinical-calculation-evidence/releases/tag/v0.1.5) with the Inspect AI extra.
 
 ```sh
-python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.4/clinical_calculation_evidence-0.1.4-py3-none-any.whl"
+python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.5/clinical_calculation_evidence-0.1.5-py3-none-any.whl"
 ```
 
 Run the same example in Python. Measurements are decimal strings.
@@ -61,13 +63,13 @@ Run `cce vectors` to check all 128 synthetic cases. Those tests measure conforma
 
 ## Inspect AI integration
 
-Import `cce_scorer` from `cce.inspect_scorer` and pass `scorer=cce_scorer()` to your task. Inspect stores the record in `Score.metadata`. The [runnable task](integrations/inspect_ai/README.md) uses the same 44 lb input.
+Inspect AI is an open-source LLM evaluation framework. Import `cce_scorer` from `cce.inspect_scorer` and pass `scorer=cce_scorer()` to your task. Inspect stores the record in `Score.metadata`. The [runnable task](integrations/inspect_ai/README.md) uses the same 44 lb input.
 
 ## Use CCE in your pipeline
 
 | Goal | Start here |
 | --- | --- |
-| Reproduce a failure | `cce replay <token>` runs a `cce1_` witness offline. [Inspect a complete record](examples/record_bmi_wrong.json). |
+| Reproduce a failure | `cce replay <token>` runs a `cce1_` worked example offline. [Inspect a complete record](examples/record_bmi_wrong.json). |
 | Implement a checker | [JSON Schema](schema/cce-v0.schema.json) · [vectors](vectors/) · [adoption guide](spec/adopting.md) |
 | Compare implementations | [Twelve clincalc cases](integrations/clincalc/) show six matches, three precision differences, two value differences and one rejected input. |
 | Connect a chart | [FHIR R4 and W3C PROV mappings](spec/mappings.md) · [synthetic FHIR example](examples/fhir_provenance.json) |
@@ -75,7 +77,7 @@ Import `cce_scorer` from `cce.inspect_scorer` and pass `scorer=cce_scorer()` to 
 
 ### Run the latest source
 
-Use a checkout for the current MCP, SARIF, OpenTelemetry and model tool adapters. These commands run from the repository root after setup.
+Use a checkout for the current adapters: MCP (Model Context Protocol), SARIF (code-scanning reports), OpenTelemetry (trace export) and model tools. These commands run from the repository root after setup.
 
 ```sh
 git clone https://github.com/zz-plant/clinical-calculation-evidence

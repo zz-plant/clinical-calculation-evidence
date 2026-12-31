@@ -59,6 +59,7 @@
     <div>
       <h1>Can you prove <br><em>the dose is right?</em></h1>
       <p class="sub">In this synthetic example, a model reads 44&nbsp;lb as 44&nbsp;kg and returns 660&nbsp;mg. Replay the calculation to see how the units and rounding lead to 299&nbsp;mg.</p>
+      <p class="note"><strong>Terms:</strong> a CCE record is the calculation receipt; a witness is the failing case plus its replay code; UCUM is the standard medical unit-code system; provenance means where the number came from.</p>
       <div class="chips">16 cited rules · 128 conformance vectors · Inspect AI scorer · FHIR R4 Provenance</div>
       <div class="buttons">
         <a class="btn" href="replay/?example=pediatric">Inspect the dose mismatch</a>
@@ -106,11 +107,11 @@
     <h2 id="stack-title" class="section">Where it fits</h2>
     <div class="stack">
       <div class="layer"><span class="layer-label">Calculator or model</span><span class="layer-body">A clinical calculator, LLM, or FHIR pipeline returns a candidate answer</span></div>
-      <div class="layer accent"><span class="layer-label">CCE</span><span class="layer-body">Rule digest, exact decimal and unit checks, verdict, witness, and a <code>cce1_</code> record</span></div>
+      <div class="layer accent"><span class="layer-label">CCE</span><span class="layer-body">Rule digest, exact decimal and unit checks, verdict, worked example, and a <code>cce1_</code> record</span></div>
       <div class="layer"><span class="layer-label">tear-health</span><span class="layer-body">Stateful workflow checks around the calculation (HC-01..HC-10), guard intercepts, sealed receipts</span></div>
       <div class="layer"><span class="layer-label">Downstream consumers</span><span class="layer-body">Inspect AI scores, FHIR R4 provenance, W3C PROV, CI checks, and audit logs</span></div>
     </div>
-    <p class="artifact-foot">In a typical builder stack: Synthea gives you fake patients, a FHIR server like Medplum or HAPI holds the chart, MCP connects your AI agent, tear-health checks what the agent does across tool calls, and CCE proves that any medical math matches the cited formula, units, and rounding policy. Neither replaces calculator logic, an EHR, an LLM runtime, or an eval harness.</p>
+    <p class="artifact-foot">In a typical builder stack: Synthea gives you fake patients, a FHIR server like Medplum or HAPI holds the chart, MCP (Model Context Protocol) connects your AI agent, tear-health checks what the agent does across tool calls, and CCE proves that any medical math matches the cited formula, units, and rounding policy. Neither replaces calculator logic, an EHR, an LLM runtime, or an eval harness.</p>
   </section>
 
   <section class="use-cases" aria-labelledby="use-cases-title">
@@ -119,13 +120,13 @@
       <a class="path" href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/integrations/inspect_ai/README.md">
         <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-scorer"/></svg>For model evaluators</span>
         <h3>Grade model calculations with Inspect AI</h3>
-        <p>Score model JSON against the CCE rule core; attach the verdict, witness, and provenance to <code>Score.metadata</code>.</p>
+        <p>Inspect AI is an open-source LLM evaluation framework. Score model JSON against the CCE rule core; attach the verdict, worked example, and provenance to <code>Score.metadata</code>.</p>
         <code>from cce.inspect_scorer import cce_scorer</code>
       </a>
       <a class="path" href="replay/">
         <span class="path-head"><svg class="icon" aria-hidden="true"><use href="#i-witness"/></svg>For clinical reviewers</span>
         <h3>Inspect expected vs candidate from a token</h3>
-        <p>Decode a <code>cce1_</code> token to see inputs, outputs, rule digest, and witness kind; re-execute with the reference checker.</p>
+        <p>Decode a <code>cce1_</code> token to see inputs, outputs, rule digest, and failure kind; re-execute with the reference checker.</p>
         <code>cce replay cce1_…</code>
       </a>
       <a class="path" href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/spec/mappings.md">
@@ -145,7 +146,7 @@
 
   <section class="artifact" aria-labelledby="diff-title">
     <div class="artifact-head">
-      <span class="meta">RULE pediatric_mg_kg_dose · v1.0.1 · witness kind mismatch</span>
+      <span class="meta">RULE pediatric_mg_kg_dose · v1.0.1 · failure kind mismatch</span>
       <span class="pill">FAIL · MISMATCH</span>
     </div>
     <h2 id="diff-title">Expected vs candidate, with cited rule metadata</h2>
@@ -171,14 +172,14 @@
         </table>
       </div>
     </div>
-    <p class="artifact-foot">The witness is self-contained: inputs, expected outputs, candidate outputs, rule digest, and witness kind. <a href="replay/?example=pediatric">Open this pediatric-dose token in the inspector</a> to decode it in the browser, or <a href="https://cce.kanav.net">run cce replay in an isolated container</a>.</p>
+    <p class="artifact-foot">The worked example is self-contained: inputs, expected outputs, candidate outputs, rule digest, and failure kind. <a href="replay/?example=pediatric">Open this pediatric-dose token in the inspector</a> to decode it in the browser, or <a href="https://cce.kanav.net">run cce replay in an isolated container</a>.</p>
   </section>
 
 
   <div class="grid">
     <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-decimal"/></svg>EXACT</div><h3>Decimal by construction</h3><p>Measurements are decimal strings, never binary floats. Transcendentals run at 50 significant digits and round once at the declared precision.</p></div>
-    <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-units"/></svg>UNITS</div><h3>UCUM, not guesses</h3><p>A minimal exact UCUM subset checks dimensions and converts only with exact factors. Unknown codes are rejected.</p></div>
-    <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-diff"/></svg>REPLAY</div><h3>Witnesses that replay</h3><p>A failing verdict carries a minimal witness and a self-contained <code>cce1_</code> token. Replay reproduces the verdict offline. <a href="replay/">Inspect one in the browser</a>.</p></div>
+    <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-units"/></svg>UNITS</div><h3>UCUM, not guesses</h3><p>UCUM is the standard medical unit-code system. A minimal exact subset checks dimensions and converts only with exact factors. Unknown codes are rejected.</p></div>
+    <div class="card"><div class="n"><svg class="icon small" aria-hidden="true"><use href="#i-diff"/></svg>REPLAY</div><h3>Worked examples that replay</h3><p>A failing verdict carries a minimal worked example and a self-contained <code>cce1_</code> replay code. Replay reproduces the verdict offline. <a href="replay/">Inspect one in the browser</a>.</p></div>
   </div>
 
   <h2>Run the conformance suite</h2>
@@ -189,7 +190,7 @@
 <span class="c">$</span> .venv/bin/cce compat       <span class="c"># shared contract fixtures</span></pre>
 
   <h2>Grade model calculations</h2>
-  <pre>python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.4/clinical_calculation_evidence-0.1.4-py3-none-any.whl"</pre>
+  <pre>python -m pip install "clinical-calculation-evidence[inspect] @ https://github.com/zz-plant/clinical-calculation-evidence/releases/download/v0.1.5/clinical_calculation_evidence-0.1.5-py3-none-any.whl"</pre>
   <p>Grade the synthetic dose above in Python. For an <a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/integrations/inspect_ai/README.md">Inspect AI task</a>, use the same <code>metadata</code> on the sample and pass <code>cce_scorer()</code> to the task.</p>
   <pre>from cce.inspect_scorer import cce_scorer, score_calculation
 
