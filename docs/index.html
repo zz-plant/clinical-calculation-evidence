@@ -199,6 +199,8 @@ candidate = [{"name": "dose", "value": "660", "unit": "mg"}]
 result = score_calculation(**metadata, candidate_outputs=candidate)
 print(result["status"], result["reason_codes"])  <span class="c"># fail ['value_mismatch']</span></pre>
 
+  <p class="note"><a href="https://github.com/zz-plant/clinical-calculation-evidence/tree/main/examples/paired-dose">Why did 350 mg pass the workflow check?</a> Compare six synthetic runs with tear-health to see which calculations matched and which orders the guard blocked.</p>
+
   <section class="consult" aria-labelledby="consult-title">
     <div class="kicker">Production work</div>
     <h2 id="consult-title">Need a calculation audit or custom rule set?</h2>
