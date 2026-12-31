@@ -49,3 +49,42 @@ These six scope notes document known clinical conventions that institutions freq
 3. Add hand-written cases to [`scripts/generate_vectors.py`](../scripts/generate_vectors.py) and regenerate vectors.
 4. Run `cce vectors`, `cce self-check`, and `pytest`.
 5. Request clinician review. Until reviewed, do not describe the rule as clinically validated.
+
+## Review one rule
+
+Pick one of these three starting points for [issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6).
+Check the cited source in [the manifest](manifest.json) against the implementation and the linked synthetic cases.
+
+| Rule | Review question |
+| --- | --- |
+| [Pediatric single dose](../vectors/pediatric_mg_kg_dose.json) | Does the rule convert pounds before applying the supplied dose per kg, cap and final rounding? Which drug-specific assumptions are outside its scope? |
+| [Cockcroft–Gault](../vectors/cockcroft_gault.json) | When does the actual-weight assumption fail? Are the input domains and clearance units clear? |
+| [CKD-EPI 2021](../vectors/egfr_ckd_epi_2021.json) | Do the adult-only scope, coefficient boundaries and indexed output agree with the cited equation? |
+
+[Submit a scoped review](https://github.com/zz-plant/clinical-calculation-evidence/issues/new?template=clinical_review.md).
+Use synthetic examples only. Include a counterexample if the implementation or its limits need revision.
+
+### Maintainer record
+
+Confirm the reviewer's qualifications, explicit decision and public evidence before adding an entry to
+[reviews.json](reviews.json). Copy this template, filling every field. Use `changes_requested` for
+outstanding concerns. Use `signed_off` only for the clinician's stated scope.
+
+```json
+{
+  "rule_id": "<id>",
+  "rule_version": "<version>",
+  "rule_digest": "sha256:<64 hexadecimal digits>",
+  "reviewer_role": "<clinical specialty and role>",
+  "date": "YYYY-MM-DD",
+  "scope": "<specific assessment and exclusions>",
+  "decision": "changes_requested",
+  "evidence": "https://github.com/zz-plant/clinical-calculation-evidence/issues/<review issue>"
+}
+```
+
+Append decisions in chronological order. The last decision for an exact rule ID, version and digest
+sets the badge. Previous reviews stay on file when a rule changes. Run
+`python3 scripts/review_status.py` and commit the updated site with the review record.
+Update any overall review counts in the README and evaluator guide in the same PR.
+A scoped review does not establish clinical validation. Review metadata stays outside the rule digest.
