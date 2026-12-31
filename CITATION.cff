@@ -3,7 +3,7 @@ message: "If you use Clinical Calculation Evidence in research, please cite this
 title: "Clinical Calculation Evidence (CCE)"
 abstract: "A deterministic, replayable, provenance-bearing verdict format for clinical calculations."
 type: software
-version: 0.1.5
+version: 0.1.6
 license: Apache-2.0
 date-released: 2026-12-31
 authors:
