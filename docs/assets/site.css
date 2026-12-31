@@ -1207,3 +1207,22 @@ td.num {
   .fit { grid-template-columns: 1fr; gap: 2px; }
   .fit dd { margin-bottom: 12px; }
 }
+
+.reviews { list-style: none; padding: 0; }
+.reviews li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.reviews .badge {
+  font: 600 0.8rem var(--font-mono);
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  color: var(--muted);
+}
+.consult summary { cursor: pointer; }
+.consult details { margin-bottom: 16px; }

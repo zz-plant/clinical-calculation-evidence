@@ -97,7 +97,7 @@
       </div>
       <div>
         <dt>Current status</dt>
-        <dd><strong>What’s in it now:</strong> the format, JSON Schema, 128 test cases, exact-decimal/UCUM checker, replay codes, Inspect AI scorer, and FHIR/PROV mappings. <strong>Awaiting clinician sign-off:</strong> the 16 example rules are unreviewed clinical content (<a href="https://github.com/zz-plant/clinical-calculation-evidence/issues/6">issue #6</a>).</dd>
+        <dd><strong>What’s in it now:</strong> the format, JSON Schema, 128 test cases, exact-decimal/UCUM checker, replay codes, Inspect AI scorer, and FHIR/PROV mappings. <a href="#clinical-review">Check the clinical review status of each rule</a>.</dd>
       </div>
     </dl>
   </section>
@@ -206,6 +206,36 @@ result = score_calculation(**metadata, candidate_outputs=candidate)
 print(result["status"], result["reason_codes"])  <span class="c"># fail ['value_mismatch']</span></pre>
 
   <p class="note"><a href="https://github.com/zz-plant/clinical-calculation-evidence/tree/main/examples/paired-dose">Why did 350 mg pass the workflow check?</a> Compare six synthetic runs with tear-health to see which calculations matched and which orders the guard blocked.</p>
+
+  <section class="consult" aria-labelledby="clinical-review">
+    <h2 id="clinical-review">Clinical review by rule</h2>
+    <p>Clinicians can start with one of these three rules. Each link opens its synthetic test cases. A review covers only the version and scope the reviewer assessed.</p>
+  <!-- review-status:start -->
+    <ul class="reviews">
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/pediatric_mg_kg_dose.json">Pediatric Weight-Based Single Dose (mg/kg with cap) v1.0.1</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/cockcroft_gault.json">Creatinine Clearance (Cockcroft-Gault) v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/egfr_ckd_epi_2021.json">eGFR (CKD-EPI 2021 creatinine, race-free) v1.0.0</a><span class="badge">Unreviewed</span></li>
+    </ul>
+    <details><summary>Other reference rules (13)</summary>
+    <ul class="reviews">
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/anion_gap.json">Serum Anion Gap v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/bmi.json">Body Mass Index (BMI) v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/bsa_mosteller.json">Body Surface Area (Mosteller) v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/cha2ds2_vasc.json">CHA2DS2-VASc Score v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/corrected_anion_gap.json">Albumin-Corrected Anion Gap (Figge) v1.0.1</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/corrected_calcium.json">Albumin-Corrected Serum Calcium (0.8 factor) v1.0.1</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/ideal_body_weight_devine.json">Ideal Body Weight (Devine) v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/mean_arterial_pressure.json">Mean Arterial Pressure (MAP) v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/pao2_fio2_ratio.json">PaO2/FiO2 Ratio v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/qtc_bazett.json">QTc (Bazett) v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/qtc_fridericia.json">QTc (Fridericia) v1.0.0</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/vancomycin_loading_dose.json">Vancomycin Loading Dose (25 mg/kg, max 3000 mg) v1.0.1</a><span class="badge">Unreviewed</span></li>
+      <li><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/vectors/wells_dvt.json">Wells Score for DVT v1.0.0</a><span class="badge">Unreviewed</span></li>
+    </ul>
+    </details>
+  <!-- review-status:end -->
+    <p><a href="https://github.com/zz-plant/clinical-calculation-evidence/tree/main/rules#review-one-rule">Read the review questions</a> · <a href="https://github.com/zz-plant/clinical-calculation-evidence/issues/new?template=clinical_review.md">Submit a review</a></p>
+  </section>
 
   <section class="consult" aria-labelledby="fit-title">
     <h2 id="fit-title">Where this fits</h2>
