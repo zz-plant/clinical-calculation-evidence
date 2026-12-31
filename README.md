@@ -47,6 +47,8 @@ Other projects cover adjacent parts of clinical math and agentic calculation:
 | **EHRWorld** / **Hospilot** | Longitudinal multi-agent EHR environments for sequential clinical interventions | Companion [tear-health](https://github.com/zz-plant/tear-health) + CCE test stateful workflow and calculation boundaries | Full simulated hospital environments and long-horizon multi-agent workflows |
 | **MDCalc** / EHR-embedded calculators | Clinician-facing reference calculators with editorial boards and EHR integration | Shared cited formulas (e.g. Cockcroft-Gault, CKD-EPI 2021, CHA2DS2-VASc, Wells DVT) | Clinician editorial review, clinical decision support UX, and live EHR deployment |
 
+[Compare clincalc 0.6.1 with CCE](integrations/clincalc/) on twelve synthetic cases. Inspect the six matches, five numerical or precision differences and one rejected input.
+
 CCE focuses on the verification and evidence layer: exact decimal arithmetic (50-digit transcendental precision, single final round), strict UCUM unit checking, a language-independent JSON Schema with 128 conformance vectors, offline `cce1_` replay tokens, and FHIR R4 `Provenance` / W3C PROV records.
 
 ## Inspect a replay token
