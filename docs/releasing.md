@@ -41,4 +41,4 @@ The `compat` workflow checks out `zz-plant/tear-health` at the SHA pinned in `.g
 
 ## Social preview
 
-Upload `assets/social-preview.png` (1280×640, rendered from `assets/clinical-calculation-evidence-og-banner.svg`) under GitHub repo Settings → General → Social preview. The landing page at `docs/index.html` is the homepage URL.
+Upload `assets/social-preview.png` (1280×640, rendered in Chromium from `assets/social-preview.html` once the local fonts load) under GitHub repo Settings → General → Social preview. The landing page at `docs/index.html` is the homepage URL.
