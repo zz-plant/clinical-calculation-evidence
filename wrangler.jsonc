@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "clinical-calculation-evidence-edge",
+  "workers_dev": true,
+  "routes": [{ "pattern": "cce.kanav.net", "custom_domain": true }],
   "main": "edge/src/index.ts",
   "compatibility_date": "2026-12-27",
   "compatibility_flags": ["nodejs_compat"],
@@ -40,6 +42,6 @@
   "vars": {
     "TURNSTILE_ACTION": "cce-replay",
     "TURNSTILE_SITEKEY": "0x4AAAAAAHEklzXKXquVBL7p",
-    "TURNSTILE_HOSTNAMES": "clinical-calculation-evidence-edge.kanavj.workers.dev"
+    "TURNSTILE_HOSTNAMES": "clinical-calculation-evidence-edge.kanavj.workers.dev,cce.kanav.net"
   }
 }

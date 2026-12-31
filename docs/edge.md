@@ -1,6 +1,8 @@
 # Isolated edge replay
 
-Live demo: https://clinical-calculation-evidence-edge.kanavj.workers.dev
+Live demo: https://cce.kanav.net
+
+The [workers.dev address](https://clinical-calculation-evidence-edge.kanavj.workers.dev) remains available. Keep both hostnames on the Turnstile widget and in `TURNSTILE_HOSTNAMES` when deploying.
 
 The optional Cloudflare Worker in this repo runs `cce replay <token> --json` inside a network-isolated Python container. The browser inspector on the static site decodes and compares a token; this Worker executes the reference checker off the host and returns the verdict, expected vs candidate values, and digests.
 
@@ -9,7 +11,7 @@ The optional Cloudflare Worker in this repo runs `cce replay <token> --json` ins
 - **Worker** (`edge/src/index.ts`): validates the `cce1_` token, verifies Turnstile, and calls the `ReplaySandbox` Durable Object.
 - **ReplaySandbox** (`edge/src/index.ts`): starts the Python 3.12 container from `Dockerfile` with `enableInternet: false`, runs `python3 -m cce.cli replay <token> --json` via argv (no shell), and summarizes stdout.
 - **Container** (`Dockerfile`): copies `src/`, `rules/`, `schema/`, and `vectors/` into `/app` with `PYTHONPATH=/app/src`. No network is needed at runtime.
-- **Demo page** (`edge/public/index.html`): prefilled BMI token, Turnstile widget, and a verdict plate.
+- **Demo page** (`edge/public/index.html`): prefilled pediatric dose token, Turnstile widget, and a verdict plate.
 
 ## Local development
 

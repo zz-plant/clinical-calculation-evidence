@@ -53,7 +53,7 @@ CCE focuses on the verification and evidence layer: exact decimal arithmetic (50
 
 ## Inspect a replay token
 
-Every wrong answer gets a short code that starts with `cce1_`. Paste one at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker locally with `cce replay <token>`, or run it in a network-isolated Cloudflare Container at https://clinical-calculation-evidence-edge.kanavj.workers.dev ([`docs/edge.md`](docs/edge.md)).
+Every wrong answer gets a short code that starts with `cce1_`. Paste one at [zz-plant.github.io/clinical-calculation-evidence/replay](https://zz-plant.github.io/clinical-calculation-evidence/replay/) to decode the rule, inputs, expected outputs, candidate outputs, and rule digest. Re-execute the Python reference checker locally with `cce replay <token>`, or run it in a network-isolated Cloudflare Container at https://cce.kanav.net ([`docs/edge.md`](docs/edge.md)).
 
 ## For evaluators
 
