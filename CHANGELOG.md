@@ -2,6 +2,49 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses semantic versioning for the package, with independent versions for the schema (`cce/0.1`) and rules.
 
+## [0.1.5](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.4...v0.1.5) (2026-12-31)
+
+
+### Features
+
+* add stdio MCP server, FHIR R4 Bundle extractor, and landscape comparison ([#23](https://github.com/zz-plant/clinical-calculation-evidence/issues/23)) ([7785070](https://github.com/zz-plant/clinical-calculation-evidence/commit/7785070620a939b0e76ec2689e47788f201a51a0))
+* add TypeScript conformance runner for vector suites ([#9](https://github.com/zz-plant/clinical-calculation-evidence/issues/9)) ([3022337](https://github.com/zz-plant/clinical-calculation-evidence/commit/30223372ac4664207b12cd097ce43581bb35a9d2)), refs [#5](https://github.com/zz-plant/clinical-calculation-evidence/issues/5)
+* **cli:** add rule manifest diff command, zero-PHI security architecture doc, and SARIF CI example ([#35](https://github.com/zz-plant/clinical-calculation-evidence/issues/35)) ([5c7336e](https://github.com/zz-plant/clinical-calculation-evidence/commit/5c7336e4004cfbfb950de66116592045265a92ca))
+* **edge:** add network-isolated CCE replay container Worker ([67f0d81](https://github.com/zz-plant/clinical-calculation-evidence/commit/67f0d81f63677c9ae19a8505a34e93d59c929436))
+* **edge:** serve the demo at cce.kanav.net ([#31](https://github.com/zz-plant/clinical-calculation-evidence/issues/31)) ([428694e](https://github.com/zz-plant/clinical-calculation-evidence/commit/428694e4e8ef921775648ff39f61a878fb5e6f74))
+* **integrations:** add Streamable HTTP MCP, SARIF 2.1.0, OTel attributes, and OpenAI/Anthropic tool adapters ([#26](https://github.com/zz-plant/clinical-calculation-evidence/issues/26)) ([9219235](https://github.com/zz-plant/clinical-calculation-evidence/commit/9219235077b14b417f6231b14b720c1604f6456f))
+* **integrations:** compare clincalc results on twelve CCE vectors ([#28](https://github.com/zz-plant/clinical-calculation-evidence/issues/28)) ([4004425](https://github.com/zz-plant/clinical-calculation-evidence/commit/4004425e31274ca6d69753f3c8b76c70cb073db4))
+* **mcp:** upgrade MCP server to dual-era 2026-07-28 and add Python 3.13 CI ([#25](https://github.com/zz-plant/clinical-calculation-evidence/issues/25)) ([f052c02](https://github.com/zz-plant/clinical-calculation-evidence/commit/f052c02764c6b4dee58998d9157bc1c737261c11))
+* **review:** track clinical review by rule version and digest ([#30](https://github.com/zz-plant/clinical-calculation-evidence/issues/30)) ([69aaa0e](https://github.com/zz-plant/clinical-calculation-evidence/commit/69aaa0e1ba1380755eb8db21ea52d8c9398e847b))
+
+
+### Bug Fixes
+
+* **inspect:** score the calculation, not the unit spelling or extra decimals ([#19](https://github.com/zz-plant/clinical-calculation-evidence/issues/19)) ([b9b03c5](https://github.com/zz-plant/clinical-calculation-evidence/commit/b9b03c53da2656aaaafa0cef95d3d3a4ca70307f))
+* **mcp:** return standard discovery and version negotiation fields ([#32](https://github.com/zz-plant/clinical-calculation-evidence/issues/32)) ([36f37a6](https://github.com/zz-plant/clinical-calculation-evidence/commit/36f37a6469a6ad76969912dab241d45ad1be008a))
+* **rules:** cite a source people can open for the pediatric dose rule ([#20](https://github.com/zz-plant/clinical-calculation-evidence/issues/20)) ([e6dfd31](https://github.com/zz-plant/clinical-calculation-evidence/commit/e6dfd31be05826300fd51e88882c2db9061d1151))
+* **rules:** cite the right source for corrected calcium and state the vancomycin range ([#18](https://github.com/zz-plant/clinical-calculation-evidence/issues/18)) ([ac9f220](https://github.com/zz-plant/clinical-calculation-evidence/commit/ac9f220b655c3d4213baab42cbdc51fdf99f3b54))
+* **tests:** add repo root to pytest path for scripts imports ([d452635](https://github.com/zz-plant/clinical-calculation-evidence/commit/d4526350bcb0c261103ca9c8c353a01eaf021ba7))
+
+
+### Documentation
+
+* add scoped clinician-engineer outreach draft ([bc36810](https://github.com/zz-plant/clinical-calculation-evidence/commit/bc368107d00cb0d6331a74c0b32a3c00d220e8dc))
+* anchor stack framing in concrete clinical-builder tools ([913690d](https://github.com/zz-plant/clinical-calculation-evidence/commit/913690d19d181618d742126a3b638b04eec196da))
+* clarify lay explanations in README and landing page ([5775004](https://github.com/zz-plant/clinical-calculation-evidence/commit/5775004cf527f0dbb08e1ef59080ab98ada8fa15))
+* cut moat padding, fix stack layers, and tighten copy ([d78c070](https://github.com/zz-plant/clinical-calculation-evidence/commit/d78c070a4dbbd6145c5748f13d03c17227367b37))
+* **example:** compare CCE verdicts with HC-08 order outcomes ([#27](https://github.com/zz-plant/clinical-calculation-evidence/issues/27)) ([70b4cf2](https://github.com/zz-plant/clinical-calculation-evidence/commit/70b4cf253cb2e0e3ae54e90c11a8272ad495ab6a))
+* **inspect:** run the pediatric example from the signed wheel ([#15](https://github.com/zz-plant/clinical-calculation-evidence/issues/15)) ([80deedf](https://github.com/zz-plant/clinical-calculation-evidence/commit/80deedfc1c60a603ef76fd65f49841e065695235))
+* link isolated replay demo from landing page ([a2ab738](https://github.com/zz-plant/clinical-calculation-evidence/commit/a2ab7386e657075faff994a42ffa6547224436cb))
+* open the README with the wrong dose ([#22](https://github.com/zz-plant/clinical-calculation-evidence/issues/22)) ([a84ce58](https://github.com/zz-plant/clinical-calculation-evidence/commit/a84ce5842b69b813c01f092bd56adf10c55d273b))
+* publish a replayable dose audit and regression plan ([#34](https://github.com/zz-plant/clinical-calculation-evidence/issues/34)) ([f7209b0](https://github.com/zz-plant/clinical-calculation-evidence/commit/f7209b0f4e717f2dcc28b08dfb35310639680985))
+* **readme:** lead with the runnable pediatric dose mismatch ([#33](https://github.com/zz-plant/clinical-calculation-evidence/issues/33)) ([3daa460](https://github.com/zz-plant/clinical-calculation-evidence/commit/3daa46066189e3fcdddb65a69b7b156ead2cf903))
+* **site:** align hero with social preview and feature pediatric dose example ([4036d67](https://github.com/zz-plant/clinical-calculation-evidence/commit/4036d67d93cec0fb6c0777dd62c177040e0033d3))
+* **site:** align the dose headline, social card and audit path ([#29](https://github.com/zz-plant/clinical-calculation-evidence/issues/29)) ([515351b](https://github.com/zz-plant/clinical-calculation-evidence/commit/515351b2dc6306a301018277010a787a8d4c56ec))
+* **site:** open the pediatric verdict directly from the landing page ([#13](https://github.com/zz-plant/clinical-calculation-evidence/issues/13)) ([1ae8ed4](https://github.com/zz-plant/clinical-calculation-evidence/commit/1ae8ed4488580977078681ba309de99a069ceec4))
+* **site:** reproduce the pediatric dose mismatch with the v0.1.4 wheel ([#12](https://github.com/zz-plant/clinical-calculation-evidence/issues/12)) ([15cc2d5](https://github.com/zz-plant/clinical-calculation-evidence/commit/15cc2d54ce151187e182ea50ddcbe1d0fa43b260))
+* turn the outreach draft into a page for reviewers ([#21](https://github.com/zz-plant/clinical-calculation-evidence/issues/21)) ([262d5e2](https://github.com/zz-plant/clinical-calculation-evidence/commit/262d5e27f51f7b8fccc7260d42f01c1daaa19f1b))
+
 ## [0.1.4](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.3...v0.1.4) (2026-12-27)
 
 
