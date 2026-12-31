@@ -1,0 +1,13 @@
+rule,case,expected,unit,returned,places,reason,error
+bmi,bmi-typical,22.9,kg/m2,22.9,1,value_match,
+bmi,bmi-tie-20.05,20.0,kg/m2,20.1,1,value_mismatch,
+bmi,bmi-tie-20.15,20.2,kg/m2,20.2,1,value_match,
+bmi,bmi-domain-min,11.1,kg/m2,,,input_rejected,invalid input: weight_kg must be finite and between 20 and 500
+cockcroft_gault,cg-male,97.2,mL/min,97.2,1,value_match,
+cockcroft_gault,cg-female,82.6,mL/min,82.6,1,value_match,
+cockcroft_gault,cg-low-bound,0.0,mL/min,0.0,1,value_match,
+egfr_ckd_epi_2021,egfr-60m,86.2,mL/min/{1.73_m2},86,0,precision_mismatch,
+egfr_ckd_epi_2021,egfr-50f,89.7,mL/min/{1.73_m2},90,0,precision_mismatch,
+egfr_ckd_epi_2021,egfr-70m-scr1.2,65.1,mL/min/{1.73_m2},65,0,precision_mismatch,
+qtc_bazett,qtc-hr60,400.0,ms,400.0,1,value_match,
+qtc_bazett,qtc-hr100,516.4,ms,516.0,1,value_mismatch,
