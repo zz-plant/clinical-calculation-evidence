@@ -218,7 +218,7 @@ def call_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
     raise KeyError(f"unknown tool: {name}")
 
 
-def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
+def handle_request(request: dict[str, Any], *, http_version: str | None = None) -> dict[str, Any] | None:
     """Handle one JSON-RPC 2.0 MCP request object (dual-era 2026-07-28 + legacy)."""
     req_id = request.get("id")
     method = request.get("method", "")
@@ -227,6 +227,7 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
     if method.startswith("notifications/"):
         return None
     params_obj = request.get("params")
+    declared = None
     if isinstance(params_obj, dict) and isinstance(params_obj.get("_meta"), dict):
         declared = params_obj["_meta"].get(_META_PROTOCOL_KEY)
         if declared is not None and (not isinstance(declared, str) or declared not in _SUPPORTED_SET):
@@ -236,17 +237,21 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
                 "error": {
                     "code": -32022,
                     "message": f"unsupported protocol version: {declared}",
-                    "data": {"supportedProtocolVersions": list(SUPPORTED_PROTOCOL_VERSIONS)},
+                    "data": {"supported": list(SUPPORTED_PROTOCOL_VERSIONS), "requested": declared},
                 },
             }
+    complete = {"resultType": "complete"} if (declared or http_version) == PROTOCOL_VERSION else {}
     if method == "server/discover":
         return {
             "jsonrpc": "2.0",
             "id": req_id,
             "result": {
-                "supportedProtocolVersions": list(SUPPORTED_PROTOCOL_VERSIONS),
+                "resultType": "complete",
+                "supportedVersions": list(SUPPORTED_PROTOCOL_VERSIONS),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "cce-mcp", "version": VERSION},
+                "_meta": {"io.modelcontextprotocol/serverInfo": {"name": "cce-mcp", "version": VERSION}},
+                "ttlMs": 3600000,
+                "cacheScope": "public",
             },
         }
     if method == "initialize":
@@ -262,9 +267,9 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
             },
         }
     if method == "ping":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": complete}
     if method == "tools/list":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {**complete, "tools": TOOLS}}
     if method == "tools/call":
         params = request.get("params") or {}
         if not isinstance(params, dict):
@@ -280,6 +285,7 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
                 "jsonrpc": "2.0",
                 "id": req_id,
                 "result": {
+                    **complete,
                     "content": [{"type": "text", "text": json.dumps(payload, sort_keys=True, ensure_ascii=False)}],
                     "structuredContent": payload,
                 },
@@ -367,7 +373,7 @@ def create_http_server(host: str = "127.0.0.1", port: int = 8765) -> ThreadingHT
                         "error": {
                             "code": -32022,
                             "message": f"unsupported protocol version: {header_ver}",
-                            "data": {"supportedProtocolVersions": list(SUPPORTED_PROTOCOL_VERSIONS)},
+                            "data": {"supported": list(SUPPORTED_PROTOCOL_VERSIONS), "requested": header_ver},
                         },
                     },
                 )
@@ -388,7 +394,7 @@ def create_http_server(host: str = "127.0.0.1", port: int = 8765) -> ThreadingHT
                     {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request"}},
                 )
                 return
-            resp = handle_request(req)
+            resp = handle_request(req, http_version=header_ver)
             proto = header_ver or PROTOCOL_VERSION
             if resp is None:
                 self.send_response(202)
