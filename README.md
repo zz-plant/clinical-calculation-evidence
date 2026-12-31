@@ -85,7 +85,11 @@ cce replay <token-from-output>    # re-execute a witness offline
 cce fuzz bmi --seed 0 --trials 500
 cce extract-fhir --bundle bundle.json --rule cockcroft_gault
 cce mcp                           # zero-dependency stdio MCP server
+cce mcp --http-port 8765          # Streamable HTTP MCP (POST /mcp)
+cce sarif --record examples/record_bmi_wrong.json
 ```
+
+For OpenAI / Anthropic tool-calling schemas (`openai_tools()`, `anthropic_tools()`, `dispatch_tool_call()`) and OpenTelemetry GenAI span attributes (`to_otel_attributes()`), import from `cce.integrations`.
 
 The `verify` command exits `0` for `pass`, `1` for `fail`, `2` for `invalid`, and `3` for `error`.
 

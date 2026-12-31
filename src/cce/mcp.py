@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, TextIO
 
 from .engine import build_record, evaluate_rule, replay_token
@@ -317,3 +318,96 @@ def run_stdio_server(stdin: TextIO | None = None, stdout: TextIO | None = None) 
         if resp is not None:
             out.write(json.dumps(resp, ensure_ascii=False) + "\n")
             out.flush()
+
+
+def create_http_server(host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+    """Create a zero-dependency Streamable HTTP MCP server (`POST /mcp` +
+    `GET /healthz`) supporting `MCP-Protocol-Version` header negotiation.
+    """
+
+    class CceMcpHttpHandler(BaseHTTPRequestHandler):
+        def log_message(self, format: str, *args: Any) -> None:  # pragma: no cover - quiet
+            return
+
+        def _send_json(self, status: int, body: dict[str, Any], proto: str = PROTOCOL_VERSION) -> None:
+            raw = json.dumps(body, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("MCP-Protocol-Version", proto)
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self) -> None:
+            if self.path == "/healthz":
+                self._send_json(
+                    200,
+                    {
+                        "status": "ok",
+                        "server": "cce-mcp",
+                        "version": VERSION,
+                        "protocolVersion": PROTOCOL_VERSION,
+                        "supportedProtocolVersions": list(SUPPORTED_PROTOCOL_VERSIONS),
+                    },
+                )
+                return
+            self._send_json(404, {"error": "not found"})
+
+        def do_POST(self) -> None:
+            if self.path not in ("/mcp", "/"):
+                self._send_json(404, {"error": "not found"})
+                return
+            header_ver = self.headers.get("MCP-Protocol-Version")
+            if header_ver and header_ver not in _SUPPORTED_SET:
+                self._send_json(
+                    400,
+                    {
+                        "jsonrpc": "2.0",
+                        "id": None,
+                        "error": {
+                            "code": -32022,
+                            "message": f"unsupported protocol version: {header_ver}",
+                            "data": {"supportedProtocolVersions": list(SUPPORTED_PROTOCOL_VERSIONS)},
+                        },
+                    },
+                )
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length)
+            try:
+                req = json.loads(raw.decode("utf-8"))
+            except Exception:
+                self._send_json(
+                    400,
+                    {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}},
+                )
+                return
+            if not isinstance(req, dict):
+                self._send_json(
+                    400,
+                    {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request"}},
+                )
+                return
+            resp = handle_request(req)
+            proto = header_ver or PROTOCOL_VERSION
+            if resp is None:
+                self.send_response(202)
+                self.send_header("MCP-Protocol-Version", proto)
+                self.end_headers()
+                return
+            self._send_json(200, resp, proto=proto)
+
+    return ThreadingHTTPServer((host, port), CceMcpHttpHandler)
+
+
+def run_http_server(host: str = "127.0.0.1", port: int = 8765) -> None:
+    """Run the CCE Streamable HTTP MCP server until interrupted."""
+    server = create_http_server(host=host, port=port)
+    bound_host, bound_port = server.server_address[:2]
+    print(f"listening on http://{bound_host}:{bound_port}/mcp (Streamable HTTP MCP)", file=sys.stderr)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:  # pragma: no cover
+        pass
+    finally:
+        server.server_close()

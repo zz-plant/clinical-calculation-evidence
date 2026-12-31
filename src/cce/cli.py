@@ -328,9 +328,28 @@ def cmd_version(args) -> int:
 
 
 def cmd_mcp(args) -> int:
-    from .mcp import run_stdio_server
+    from .mcp import run_http_server, run_stdio_server
 
+    if args.http_port is not None:
+        run_http_server(host=args.http_host, port=args.http_port)
+        return EXIT_PASS
     run_stdio_server()
+    return EXIT_PASS
+
+
+def cmd_sarif(args) -> int:
+    from .integrations import record_to_sarif
+
+    try:
+        doc = _read_json(args.record)
+    except Exception as exc:
+        print(f"error reading record: {exc}", file=sys.stderr)
+        return EXIT_ERROR
+    sarif = record_to_sarif(doc)
+    if args.out:
+        Path(args.out).write_text(json.dumps(sarif, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    else:
+        _print_json(sarif)
     return EXIT_PASS
 
 
@@ -433,8 +452,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_compat)
 
-    p = sub.add_parser("mcp", help="run the zero-dependency stdio MCP server")
+    p = sub.add_parser("mcp", help="run the zero-dependency stdio or Streamable HTTP MCP server")
+    p.add_argument("--http-port", type=int, default=None, help="serve Streamable HTTP MCP on this port instead of stdio")
+    p.add_argument("--http-host", default="127.0.0.1", help="host interface for --http-port (default 127.0.0.1)")
     p.set_defaults(func=cmd_mcp)
+
+    p = sub.add_parser("sarif", help="export a CCE evidence record as SARIF 2.1.0")
+    p.add_argument("--record", required=True, help="CCE evidence record JSON file")
+    p.add_argument("--out", help="write SARIF 2.1.0 JSON to this path")
+    p.set_defaults(func=cmd_sarif)
 
     p = sub.add_parser("extract-fhir", help="extract a CCE case from a synthetic FHIR R4 Bundle")
     p.add_argument("--bundle", required=True, help="FHIR R4 Bundle JSON file")
