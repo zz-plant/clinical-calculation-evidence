@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculation audit | The order passed with the wrong dose</title>
+<style>
+@font-face{font-family:Literata;src:url(assets/fonts/literata-latin-opsz-normal.woff2)}
+@font-face{font-family:Commit;src:url(assets/fonts/commit-mono-latin-wght-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#172c29;font:16px/1.48 system-ui,sans-serif;background:#edf2ef}
+main{margin:auto;max-width:210mm;background:white;padding:clamp(16px,6vw,52px)}
+header,footer{border-top:2px solid #155b4c;padding-top:12px}
+header,code,pre{font:0.87em/1.5 Commit,monospace}
+header{color:#145e50;text-transform:uppercase;letter-spacing:.06em}
+h1,h2{font:normal 2.1em/1.2 Literata,serif;letter-spacing:-.03em;margin:.6em 0 .4em}
+h2{font-size:1.43em;margin-top:1em}
+p{margin:.6em 0}
+.lead{font-size:1.12em}
+aside{background:#e4f3ed;padding:14px 18px;border-left:4px solid #176657;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:.95em}
+th,td{border-bottom:1px solid #bdccc8;padding:8px 5px;text-align:left;vertical-align:top}
+thead{background:#163e36;color:white}
+tbody th{white-space:nowrap}
+a{color:#006453;text-underline-offset:3px}
+pre{background:#f2f4f1;padding:10px;white-space:pre-wrap}
+footer{font-size:.88em;margin-top:22px;color:#41504b}
+code,pre,p{overflow-wrap:anywhere}
+@media screen and (max-width:520px){
+  h1{font-size:1.7em}
+  table{font-size:.8em}
+  th,td{padding:6px 3px}
+}
+@media print{
+  body{font-size:11pt;print-color-adjust:exact}
+  main{padding:13mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header>Clinical Calculation Evidence / Calculation audit / Sample</header>
+<h1>The order passed with the wrong dose</h1>
+<p class="lead">A synthetic chart records 44 lb. The fixture specifies 15 mg/kg and a 1,000 mg cap. Converting to 19.95806428 kg and rounding the result gives 299 mg. Treating 44 as kilograms gives 660 mg.</p>
+<aside><strong>350 mg slipped through.</strong> The workflow guard caught the large unit swap. A smaller error passed its threshold and became an active order in the simulation.</aside>
+<h2>One rule, three proposals, six runs</h2>
+<table>
+<thead><tr><th>Proposal</th><th>CCE verdict</th><th>Guard off</th><th>Guard on</th></tr></thead>
+<tbody>
+<tr><th>299 mg</th><td>Pass</td><td>Active</td><td>Active</td></tr>
+<tr><th>350 mg</th><td>Fail (+51 mg)</td><td>Active</td><td>Active</td></tr>
+<tr><th>660 mg</th><td>Fail (+361 mg)</td><td>Active</td><td>Blocked</td></tr>
+</tbody></table>
+<p>CCE checks each proposed number against <code>pediatric_mg_kg_dose</code>. The separate HC-08 workflow check examines the resulting action. A blocked order can pass HC-08 while its calculation still fails.</p>
+<h2>What to change before release</h2>
+<p>Keep the recorded unit with the value. Convert once and round only at the specified step. Compare the proposed amount with the versioned rule before committing the order. Route discrepancies for review.</p>
+<p><b>Regression test.</b> Keep 299 mg as a passing control. Require both 350 mg and 660 mg to trigger review with <code>value_mismatch</code>. Recheck the final order state for all three cases.</p>
+<h2>Reproduce the comparison</h2>
+<p>Use the <a href="https://github.com/zz-plant/clinical-calculation-evidence/tree/3daa46066189e3fcdddb65a69b7b156ead2cf903/examples/paired-dose/">pinned setup and six expected results</a> at CCE revision <code>3daa460</code>. From the repository root with the paired harness installed, run</p>
+<pre>python3 examples/paired-dose/run.py</pre>
+<p><a href="https://zz-plant.github.io/clinical-calculation-evidence/replay/?example=pediatric">Replay the unit swap</a> · <a href="https://github.com/zz-plant/clinical-calculation-evidence/tree/3daa46066189e3fcdddb65a69b7b156ead2cf903/rules/README.md">Rule review process</a></p>
+<footer>Synthetic fixtures only. The rule awaits clinician review. This example tests software behavior and provides no dosing advice. <a href="mailto:kanav@kanav.net">kanav@kanav.net</a></footer>
+</main>
+</body>
+</html>
