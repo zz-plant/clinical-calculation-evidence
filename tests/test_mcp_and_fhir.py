@@ -61,7 +61,11 @@ def _synthetic_bundle() -> dict:
 def test_mcp_initialize_list_and_evaluate():
     discover = handle_request({"jsonrpc": "2.0", "id": 0, "method": "server/discover"})
     assert discover is not None
-    assert "2026-07-28" in discover["result"]["supportedProtocolVersions"]
+    info = discover["result"]
+    assert "2026-07-28" in info["supportedVersions"]
+    assert info["resultType"] == "complete"
+    assert info["cacheScope"] == "public" and info["ttlMs"] > 0
+    assert info["_meta"]["io.modelcontextprotocol/serverInfo"]["name"] == "cce-mcp"
 
     init = handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
     assert init is not None
@@ -84,6 +88,7 @@ def test_mcp_initialize_list_and_evaluate():
     )
     assert bad_ver is not None
     assert bad_ver["error"]["code"] == -32022
+    assert bad_ver["error"]["data"] == {"supported": info["supportedVersions"], "requested": "1999-01-01"}
 
     listed = handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     assert listed is not None
@@ -188,3 +193,15 @@ def test_extract_fhir_cli(tmp_path, capsys):
     saved = json.loads(out_path.read_text(encoding="utf-8"))
     assert saved["rule_id"] == "cockcroft_gault"
     assert len(saved["inputs"]) == 4
+
+
+def test_result_discriminator_depends_on_declared_version():
+    for method in ("ping", "tools/list", "tools/call"):
+        params = {"name": "cce_list_rules"} if method == "tools/call" else {}
+        request = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+        assert "resultType" not in handle_request(request)["result"]
+        assert handle_request(request, http_version="2026-07-28")["result"]["resultType"] == "complete"
+        params["_meta"] = {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}
+        assert handle_request(request)["result"]["resultType"] == "complete"
+        params["_meta"]["io.modelcontextprotocol/protocolVersion"] = "2025-11-25"
+        assert "resultType" not in handle_request(request)["result"]

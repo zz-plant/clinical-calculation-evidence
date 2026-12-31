@@ -106,7 +106,7 @@ def test_streamable_http_mcp_roundtrip():
             assert resp.status == 200
             assert resp.headers.get("MCP-Protocol-Version") == PROTOCOL_VERSION
             body = json.loads(resp.read().decode("utf-8"))
-            assert "2026-07-28" in body["result"]["supportedProtocolVersions"]
+            assert "2026-07-28" in body["result"]["supportedVersions"]
 
         bad_req = urllib.request.Request(
             f"http://127.0.0.1:{port}/mcp",
@@ -121,6 +121,8 @@ def test_streamable_http_mcp_roundtrip():
             assert err.code == 400
             payload = json.loads(err.read().decode("utf-8"))
             assert payload["error"]["code"] == -32022
+            assert payload["error"]["data"]["requested"] == "1999-01-01"
+            assert PROTOCOL_VERSION in payload["error"]["data"]["supported"]
     finally:
         server.shutdown()
         server.server_close()
