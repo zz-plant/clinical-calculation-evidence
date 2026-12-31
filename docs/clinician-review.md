@@ -1,10 +1,10 @@
 # Review a rule
 
-For licensed clinicians and physician-engineers. Two rules take about 30 minutes. The format and the test cases are engineering work; the citations, rounding, input limits and expected results need a clinician to check them. All data is made up.
+For licensed clinicians and physician-engineers. The format and the test cases are engineering work; the citations, rounding, input limits and expected results need a clinician to check them. All data is made up.
 
 ## What to check
 
-Pick two rules, or any of these:
+Pick one rule to review.
 
 - `egfr_ckd_epi_2021`: do the citation, input limits, rounding and expected result match the 2021 CKD-EPI equation as your practice uses it?
 - `cockcroft_gault`: are the units, sex coefficient, rounding and input limits right for adult creatinine clearance?
@@ -19,4 +19,4 @@ Pick two rules, or any of these:
 
 ## How to record it
 
-Write what you checked and what should change in [issue #6](https://github.com/zz-plant/clinical-calculation-evidence/issues/6) or a pull request, with your role and the date. Your name goes into [`GOVERNANCE.md`](../GOVERNANCE.md) and the rule manifest only if you agree to it.
+Use the [review template](https://github.com/zz-plant/clinical-calculation-evidence/issues/new?template=clinical_review.md) to record the version, digest, your role, date, scope and decision. Include only synthetic cases. See [the review process](../rules/README.md#review-one-rule) for how the public status is recorded separately from the rule manifest.
