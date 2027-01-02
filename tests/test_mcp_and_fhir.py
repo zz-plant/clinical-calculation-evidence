@@ -205,3 +205,36 @@ def test_result_discriminator_depends_on_declared_version():
         assert handle_request(request)["result"]["resultType"] == "complete"
         params["_meta"]["io.modelcontextprotocol/protocolVersion"] = "2025-11-25"
         assert "resultType" not in handle_request(request)["result"]
+
+
+def test_extract_fhir_flags_conflicting_same_timestamp_units():
+    bundle = {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+            {
+                "resource": {
+                    "resourceType": "Observation",
+                    "id": "obs-wt-lb",
+                    "status": "final",
+                    "effectiveDateTime": "2026-12-29T08:00:00Z",
+                    "code": {"coding": [{"system": "http://loinc.org", "code": "29463-7"}]},
+                    "valueQuantity": {"value": 44, "code": "[lb_av]"},
+                }
+            },
+            {
+                "resource": {
+                    "resourceType": "Observation",
+                    "id": "obs-wt-kg",
+                    "status": "final",
+                    "effectiveDateTime": "2026-12-29T08:00:00Z",
+                    "code": {"coding": [{"system": "http://loinc.org", "code": "29463-7"}]},
+                    "valueQuantity": {"value": 44, "code": "kg"},
+                }
+            },
+        ],
+    }
+    extracted = extract_case_from_fhir_bundle(bundle, "pediatric_mg_kg_dose")
+    assert extracted["status"] == "conflict"
+    assert len(extracted["conflicting_observations"]) == 1
+    assert extracted["conflicting_observations"][0]["input"] == "weight_kg"

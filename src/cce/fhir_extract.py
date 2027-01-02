@@ -120,6 +120,7 @@ def extract_case_from_fhir_bundle(
 
     patient: dict[str, Any] | None = None
     best_obs: dict[str, tuple[str, dict[str, Any], str]] = {}  # input_name -> (effective_ts, obs, loinc)
+    seen_final: dict[str, list[tuple[str, dict[str, Any], str]]] = {}
     latest_obs_date: date | None = None
     skipped: list[dict[str, Any]] = []
 
@@ -172,9 +173,40 @@ def extract_case_from_fhir_bundle(
             latest_obs_date = eff_date
 
         for target, code in matched_inputs:
+            seen_final.setdefault(target, []).append((eff, res, code))
             prev = best_obs.get(target)
             if prev is None or eff >= prev[0]:
                 best_obs[target] = (eff, res, code)
+
+    conflicting: list[dict[str, Any]] = []
+    for target, entries in seen_final.items():
+        if len(entries) < 2:
+            continue
+        latest_ts = max(e[0] for e in entries)
+        at_latest = [e for e in entries if e[0] == latest_ts]
+        distinct_pairs = {
+            (
+                _decimal_string(obs["valueQuantity"].get("value")),
+                str(obs["valueQuantity"].get("code") or obs["valueQuantity"].get("unit")),
+            )
+            for _, obs, _ in at_latest
+        }
+        if len(distinct_pairs) > 1:
+            conflicting.append(
+                {
+                    "input": target,
+                    "effectiveDateTime": latest_ts,
+                    "observations": [
+                        {
+                            "reference": f"Observation/{obs.get('id', 'unknown')}",
+                            "loinc": code,
+                            "value": _decimal_string(obs["valueQuantity"].get("value")),
+                            "unit": str(obs["valueQuantity"].get("code") or obs["valueQuantity"].get("unit")),
+                        }
+                        for _, obs, code in at_latest
+                    ],
+                }
+            )
 
     extracted: dict[str, dict[str, Any]] = {}
     sources: dict[str, dict[str, Any]] = {}
@@ -221,9 +253,10 @@ def extract_case_from_fhir_bundle(
 
     inputs = [extracted[name] for name in required_names if name in extracted]
     missing = [name for name in required_names if name not in extracted]
+    status = "conflict" if conflicting else ("ok" if not missing else "incomplete")
 
     return {
-        "status": "ok" if not missing else "incomplete",
+        "status": status,
         "case": {
             "rule_id": rule.id,
             "rule_version": rule.version,
@@ -232,4 +265,5 @@ def extract_case_from_fhir_bundle(
         "sources": sources,
         "missing_inputs": missing,
         "skipped_observations": skipped,
+        "conflicting_observations": conflicting,
     }
