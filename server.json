@@ -6,12 +6,12 @@
     "url": "https://github.com/zz-plant/clinical-calculation-evidence",
     "source": "github"
   },
-  "version": "0.1.7",
+  "version": "0.1.8",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "clinical-calculation-evidence",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "transport": {
         "type": "stdio"
       },

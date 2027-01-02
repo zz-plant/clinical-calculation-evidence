@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses semantic versioning for the package, with independent versions for the schema (`cce/0.1`) and rules.
 
+## [0.1.8](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.7...v0.1.8) (2027-01-02)
+
+
+### Features
+
+* add MCP registry manifest, llms.txt, and authoring guide ([#41](https://github.com/zz-plant/clinical-calculation-evidence/issues/41)) ([e316f48](https://github.com/zz-plant/clinical-calculation-evidence/commit/e316f48c489fec80b1a0484131a43cac4d06b5a9))
+* flag conflicting same-timestamp FHIR units and add governance map ([#39](https://github.com/zz-plant/clinical-calculation-evidence/issues/39)) ([839f221](https://github.com/zz-plant/clinical-calculation-evidence/commit/839f22126ec4d60f2ea782a8cff75ea4416206d4))
+
+
+### Documentation
+
+* add paired MCP config and edge front-door navigation ([#42](https://github.com/zz-plant/clinical-calculation-evidence/issues/42)) ([ccecd7a](https://github.com/zz-plant/clinical-calculation-evidence/commit/ccecd7a01576afea3d1b9a954edf6bfa35fc703d))
+
 ## [0.1.7](https://github.com/zz-plant/clinical-calculation-evidence/compare/v0.1.6...v0.1.7) (2026-12-31)
 
 
