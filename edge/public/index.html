@@ -10,7 +10,11 @@
   * { box-sizing: border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font-family: Georgia, "Iowan Old Style", serif; line-height:1.5; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 64px; }
-  .masthead { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .masthead { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+  .masthead-left { display:flex; align-items:center; gap:10px; }
+  .nav { display:flex; flex-wrap:wrap; gap:12px; font-family: ui-monospace, Menlo, monospace; font-size:.7rem; letter-spacing:.04em; color:var(--muted); }
+  .nav strong { color:var(--ink); }
+  a { color: inherit; }
   .masthead svg { width:30px; height:30px; border-radius:6px; }
   .kicker { font-family: ui-monospace, Menlo, monospace; font-size:.68rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
   h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height:.98; letter-spacing:-.03em; margin: 14px 0 12px; font-weight:760; }
@@ -39,11 +43,19 @@
 <body>
 <div class="wrap">
   <div class="masthead">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0f1a17"/><path d="M22 14h-8v36h8M42 14h8v36h-8" fill="none" stroke="#9be6ca" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 23h16M24 32h10M24 41h14" stroke="#9be6ca" stroke-width="3.5" stroke-linecap="round"/><circle cx="41" cy="32" r="3" fill="#c33325"/></svg>
-    <div class="kicker">Clinical Calculation Evidence · isolated replay</div>
+    <div class="masthead-left">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0f1a17"/><path d="M22 14h-8v36h8M42 14h8v36h-8" fill="none" stroke="#9be6ca" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 23h16M24 32h10M24 41h14" stroke="#9be6ca" stroke-width="3.5" stroke-linecap="round"/><circle cx="41" cy="32" r="3" fill="#c33325"/></svg>
+      <div class="kicker">Clinical Calculation Evidence · isolated replay</div>
+    </div>
+    <nav class="nav" aria-label="Project navigation">
+      <strong>Container replay</strong>
+      <a href="https://zz-plant.github.io/clinical-calculation-evidence/">Full overview &amp; 16 rules</a>
+      <a href="https://zz-plant.github.io/clinical-calculation-evidence/replay/">Browser inspector</a>
+      <a href="https://github.com/zz-plant/clinical-calculation-evidence">GitHub</a>
+    </nav>
   </div>
   <h1>Verify the math<br><em>in a sandbox.</em></h1>
-  <p class="sub">Paste a <code>cce1_</code> token. A Cloudflare Container runs <code>cce replay</code> with network access disabled and returns the verdict, expected vs candidate values, and digests. The Python checker never runs on the host.</p>
+  <p class="sub">Interactive container demo for CCE's offline token replay. Paste a <code>cce1_</code> token to run <code>cce replay</code> inside a network-isolated Python container and inspect expected vs. candidate values and digests, or visit the <a href="https://zz-plant.github.io/clinical-calculation-evidence/">full overview</a> for all 16 rules and 128 conformance vectors.</p>
 
   <div class="panel">
     <div class="plate-head"><span>Isolated replay · Python 3.12 container</span><span>network disabled</span></div>
@@ -57,6 +69,14 @@
   </div>
 
   <div id="result" class="panel hidden" aria-live="polite"></div>
+
+  <div class="panel">
+    <div class="plate-head"><span>What CCE covers (and how it pairs with tear-health)</span><span>cce/0.1</span></div>
+    <p style="margin:12px 0 8px;font-size:.9rem;">CCE checks exact decimal math, UCUM unit conversion, and rounding across 16 reference clinical rules (128 conformance vectors) and flags incomplete or conflicting FHIR observations before scoring. Pair it with <a href="https://zz-plant.github.io/tear-health/">tear-health</a> to cover both chart state/order gating and exact numeric dosing.</p>
+    <pre style="margin-top:8px;">cce vectors
+cce mcp --http-port 8765</pre>
+    <p style="margin:10px 0 0;font-size:.82rem;"><a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/docs/governance-receipts.md">Governance &amp; DiffReceipts</a> · <a href="https://github.com/zz-plant/clinical-calculation-evidence/blob/main/docs/authoring-rules.md">Author custom rules</a> · <a href="https://zz-plant.github.io/clinical-calculation-evidence/llms.txt">llms.txt</a></p>
+  </div>
 
   <p class="note">Synthetic data only. The 16 reference rules are unreviewed clinical content. <a href="https://zz-plant.github.io/clinical-calculation-evidence/">Back to CCE</a> · <a href="https://zz-plant.github.io/clinical-calculation-evidence/replay/">Browser token inspector</a>.</p>
 

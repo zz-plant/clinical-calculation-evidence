@@ -98,7 +98,24 @@ Run `cce mcp` over stdio or `cce mcp --http-port 8765` for local HTTP. See [the 
 | [tear-health](https://github.com/zz-plant/tear-health) | Did the agent recheck the chart before acting on a stale result? |
 | [cedar-never-allow](https://github.com/zz-plant/cedar-never-allow) | Could a Cedar policy permit an action that should always be denied? |
 
-[Compare six synthetic dose orders](https://github.com/zz-plant/clinical-calculation-evidence/tree/main/examples/paired-dose) to see how a calculation can fail even when a workflow check passes.
+[Compare six synthetic dose orders](https://github.com/zz-plant/clinical-calculation-evidence/tree/main/examples/paired-dose) to see how `350 mg` for a `44 lb` child passes `tear-health`'s coarse unit-swap check while failing `CCE`'s exact `299 mg` rule.
+
+Run both MCP servers side by side (`cce` for exact decimal and UCUM math; `tear-health-fhir` for chart state and order gating):
+
+```json
+{
+  "mcpServers": {
+    "cce": {
+      "command": "cce",
+      "args": ["mcp"]
+    },
+    "tear-health-fhir": {
+      "command": "bun",
+      "args": ["run", "/path/to/tear-health/src/cli/index.ts", "fhir-mcp", "--base-url", "https://hapi.fhir.org/baseR4", "--state-url", "http://127.0.0.1:9000/state"]
+    }
+  }
+}
+```
 
 ## Calculation audits and custom rule packs
 
