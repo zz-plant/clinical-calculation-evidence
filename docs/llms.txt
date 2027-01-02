@@ -1,0 +1,26 @@
+# Clinical Calculation Evidence (CCE)
+
+> Deterministic, replayable, provenance-bearing verdict format and MCP server for clinical calculations (`cce/0.1`). Synthetic evaluation only; rules await clinician review and are not medical advice or clinical decision support.
+
+## Quickstart
+
+- Run all 128 conformance vectors across 16 rules: `cce vectors`
+- Run seeded property checks: `cce self-check`
+- Start the MCP server (stdio): `cce mcp`
+- Start the MCP server (Streamable HTTP + `/healthz`): `cce mcp --http-port 8765`
+- Replay a failing calculation offline: `cce replay <cce1_token>`
+
+## Core Documentation
+
+- [Normative Specification](https://github.com/zz-plant/clinical-calculation-evidence/blob/main/spec/spec.md)
+- [JSON Schema (`cce-v0.schema.json`)](https://github.com/zz-plant/clinical-calculation-evidence/blob/main/schema/cce-v0.schema.json)
+- [Authoring Custom Rules & Conformance Vectors](https://github.com/zz-plant/clinical-calculation-evidence/blob/main/docs/authoring-rules.md)
+- [Governance & Procurement Mapping (Records & DiffReceipts)](https://github.com/zz-plant/clinical-calculation-evidence/blob/main/docs/governance-receipts.md)
+- [Messy & Incomplete FHIR R4 Example](https://github.com/zz-plant/clinical-calculation-evidence/tree/main/examples/messy-fhir)
+- [FHIR R4 & W3C PROV Mappings](https://github.com/zz-plant/clinical-calculation-evidence/blob/main/spec/mappings.md)
+- [Inspect AI Integration](https://github.com/zz-plant/clinical-calculation-evidence/tree/main/integrations/inspect_ai)
+- [Evaluator Guide](https://github.com/zz-plant/clinical-calculation-evidence/blob/main/docs/for-evaluators.md)
+
+## Companion Project
+
+- [tear-health](https://zz-plant.github.io/tear-health/llms.txt): Stateful clinical AI verification harness and out-of-process FHIR R4 MCP proxy.
